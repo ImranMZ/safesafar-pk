@@ -1,0 +1,370 @@
+[
+  {
+    "id": "SS-UNIT-01",
+    "call_sign": "Safar-01",
+    "city_code": "LHR",
+    "city_label": "Lahore",
+    "officer_name": "Demo Officer 01",
+    "vehicle": "Demo Patrol Van",
+    "status": "standby",
+    "base_lat": 31.5204,
+    "base_lng": 74.3807,
+    "route": [
+      {
+        "lat": 31.5204,
+        "lng": 74.3807
+      },
+      {
+        "lat": 31.535122,
+        "lng": 74.3697
+      },
+      {
+        "lat": 31.535122,
+        "lng": 74.3477
+      },
+      {
+        "lat": 31.5204,
+        "lng": 74.3367
+      },
+      {
+        "lat": 31.505678,
+        "lng": 74.3477
+      },
+      {
+        "lat": 31.505678,
+        "lng": 74.3697
+      },
+      {
+        "lat": 31.5204,
+        "lng": 74.3807
+      }
+    ],
+    "avg_speed_kmh": 24,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "SS-UNIT-02",
+    "call_sign": "Safar-02",
+    "city_code": "FSD",
+    "city_label": "Faisalabad",
+    "officer_name": "Demo Officer 02",
+    "vehicle": "Demo Patrol Van",
+    "status": "on_duty",
+    "base_lat": 31.45702,
+    "base_lng": 73.155263,
+    "route": [
+      {
+        "lat": 31.45702,
+        "lng": 73.155263
+      },
+      {
+        "lat": 31.46727,
+        "lng": 73.137712
+      },
+      {
+        "lat": 31.46065,
+        "lng": 73.117449
+      },
+      {
+        "lat": 31.44378,
+        "lng": 73.114737
+      },
+      {
+        "lat": 31.43353,
+        "lng": 73.132288
+      },
+      {
+        "lat": 31.44015,
+        "lng": 73.152551
+      },
+      {
+        "lat": 31.45702,
+        "lng": 73.155263
+      }
+    ],
+    "avg_speed_kmh": 28,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "SS-UNIT-03",
+    "call_sign": "Safar-03",
+    "city_code": "RWP",
+    "city_label": "Rawalpindi",
+    "officer_name": "Demo Officer 03",
+    "vehicle": "Demo Patrol Van",
+    "status": "on_duty",
+    "base_lat": 33.577295,
+    "base_lng": 73.032228,
+    "route": [
+      {
+        "lat": 33.577295,
+        "lng": 73.032228
+      },
+      {
+        "lat": 33.581455,
+        "lng": 73.010896
+      },
+      {
+        "lat": 33.56926,
+        "lng": 72.995569
+      },
+      {
+        "lat": 33.552905,
+        "lng": 73.001572
+      },
+      {
+        "lat": 33.548745,
+        "lng": 73.022904
+      },
+      {
+        "lat": 33.56094,
+        "lng": 73.038231
+      },
+      {
+        "lat": 33.577295,
+        "lng": 73.032228
+      }
+    ],
+    "avg_speed_kmh": 32,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "SS-UNIT-04",
+    "call_sign": "Safar-04",
+    "city_code": "MUL",
+    "city_label": "Multan",
+    "officer_name": "Demo Officer 04",
+    "vehicle": "Demo Patrol Van",
+    "status": "standby",
+    "base_lat": 30.173345,
+    "base_lng": 71.532872,
+    "route": [
+      {
+        "lat": 30.173345,
+        "lng": 71.532872
+      },
+      {
+        "lat": 30.170757,
+        "lng": 71.511128
+      },
+      {
+        "lat": 30.154912,
+        "lng": 71.503156
+      },
+      {
+        "lat": 30.141655,
+        "lng": 71.516928
+      },
+      {
+        "lat": 30.144243,
+        "lng": 71.538672
+      },
+      {
+        "lat": 30.160088,
+        "lng": 71.546644
+      },
+      {
+        "lat": 30.173345,
+        "lng": 71.532872
+      }
+    ],
+    "avg_speed_kmh": 36,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "SS-UNIT-05",
+    "call_sign": "Safar-05",
+    "city_code": "GRW",
+    "city_label": "Gujranwala",
+    "officer_name": "Demo Officer 05",
+    "vehicle": "Demo Patrol Van",
+    "status": "on_duty",
+    "base_lat": 32.204693,
+    "base_lng": 74.193858,
+    "route": [
+      {
+        "lat": 32.204693,
+        "lng": 74.193858
+      },
+      {
+        "lat": 32.195766,
+        "lng": 74.175134
+      },
+      {
+        "lat": 32.178774,
+        "lng": 74.175777
+      },
+      {
+        "lat": 32.170707,
+        "lng": 74.195142
+      },
+      {
+        "lat": 32.179634,
+        "lng": 74.213866
+      },
+      {
+        "lat": 32.196626,
+        "lng": 74.213223
+      },
+      {
+        "lat": 32.204693,
+        "lng": 74.193858
+      }
+    ],
+    "avg_speed_kmh": 24,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "SS-UNIT-06",
+    "call_sign": "Safar-06",
+    "city_code": "SKT",
+    "city_label": "Sialkot",
+    "officer_name": "Demo Officer 06",
+    "vehicle": "Demo Patrol Van",
+    "status": "on_duty",
+    "base_lat": 32.509958,
+    "base_lng": 74.513745,
+    "route": [
+      {
+        "lat": 32.509958,
+        "lng": 74.513745
+      },
+      {
+        "lat": 32.496102,
+        "lng": 74.500998
+      },
+      {
+        "lat": 32.480644,
+        "lng": 74.510153
+      },
+      {
+        "lat": 32.479042,
+        "lng": 74.532055
+      },
+      {
+        "lat": 32.492898,
+        "lng": 74.544802
+      },
+      {
+        "lat": 32.508356,
+        "lng": 74.535647
+      },
+      {
+        "lat": 32.509958,
+        "lng": 74.513745
+      }
+    ],
+    "avg_speed_kmh": 28,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "SS-UNIT-07",
+    "call_sign": "Safar-07",
+    "city_code": "BWP",
+    "city_label": "Bahawalpur",
+    "officer_name": "Demo Officer 07",
+    "vehicle": "Demo Patrol Van",
+    "status": "standby",
+    "base_lat": 29.407083,
+    "base_lng": 71.667377,
+    "route": [
+      {
+        "lat": 29.407083,
+        "lng": 71.667377
+      },
+      {
+        "lat": 29.390485,
+        "lng": 71.662619
+      },
+      {
+        "lat": 29.379002,
+        "lng": 71.678842
+      },
+      {
+        "lat": 29.384117,
+        "lng": 71.699823
+      },
+      {
+        "lat": 29.400715,
+        "lng": 71.704581
+      },
+      {
+        "lat": 29.412198,
+        "lng": 71.688358
+      },
+      {
+        "lat": 29.407083,
+        "lng": 71.667377
+      }
+    ],
+    "avg_speed_kmh": 32,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "SS-UNIT-08",
+    "call_sign": "Safar-08",
+    "city_code": "SGH",
+    "city_label": "Sargodha",
+    "officer_name": "Demo Officer 08",
+    "vehicle": "Demo Patrol Van",
+    "status": "on_duty",
+    "base_lat": 32.089295,
+    "base_lng": 72.650371,
+    "route": [
+      {
+        "lat": 32.089295,
+        "lng": 72.650371
+      },
+      {
+        "lat": 32.072576,
+        "lng": 72.654353
+      },
+      {
+        "lat": 32.066881,
+        "lng": 72.675082
+      },
+      {
+        "lat": 32.077905,
+        "lng": 72.691829
+      },
+      {
+        "lat": 32.094624,
+        "lng": 72.687847
+      },
+      {
+        "lat": 32.100319,
+        "lng": 72.667118
+      },
+      {
+        "lat": 32.089295,
+        "lng": 72.650371
+      }
+    ],
+    "avg_speed_kmh": 36,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "1.0.0"
+  }
+]

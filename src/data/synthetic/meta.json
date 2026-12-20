@@ -1,0 +1,125 @@
+{
+  "name": "SafeSafar Synthetic Universe",
+  "version": "1.0.0",
+  "generated_at": "2026-12-21",
+  "seed": 20261221,
+  "synthetic": true,
+  "districts": [
+    {
+      "code": "LHR",
+      "label": "Lahore",
+      "district": "Lahore",
+      "lat": 31.5204,
+      "lng": 74.3587
+    },
+    {
+      "code": "FSD",
+      "label": "Faisalabad",
+      "district": "Faisalabad",
+      "lat": 31.4504,
+      "lng": 73.135
+    },
+    {
+      "code": "RWP",
+      "label": "Rawalpindi",
+      "district": "Rawalpindi",
+      "lat": 33.5651,
+      "lng": 73.0169
+    },
+    {
+      "code": "MUL",
+      "label": "Multan",
+      "district": "Multan",
+      "lat": 30.1575,
+      "lng": 71.5249
+    },
+    {
+      "code": "GRW",
+      "label": "Gujranwala",
+      "district": "Gujranwala",
+      "lat": 32.1877,
+      "lng": 74.1945
+    },
+    {
+      "code": "SKT",
+      "label": "Sialkot",
+      "district": "Sialkot",
+      "lat": 32.4945,
+      "lng": 74.5229
+    },
+    {
+      "code": "BWP",
+      "label": "Bahawalpur",
+      "district": "Bahawalpur",
+      "lat": 29.3956,
+      "lng": 71.6836
+    },
+    {
+      "code": "SGH",
+      "label": "Sargodha",
+      "district": "Sargodha",
+      "lat": 32.0836,
+      "lng": 72.6711
+    },
+    {
+      "code": "SHK",
+      "label": "Sheikhupura",
+      "district": "Sheikhupura",
+      "lat": 31.7167,
+      "lng": 73.985
+    },
+    {
+      "code": "RYK",
+      "label": "Rahim Yar Khan",
+      "district": "Rahim Yar Khan",
+      "lat": 28.4202,
+      "lng": 70.2952
+    },
+    {
+      "code": "DKG",
+      "label": "Dera Ghazi Khan",
+      "district": "Dera Ghazi Khan",
+      "lat": 30.0561,
+      "lng": 70.6348
+    },
+    {
+      "code": "GJT",
+      "label": "Gujrat",
+      "district": "Gujrat",
+      "lat": 32.5731,
+      "lng": 74.0789
+    }
+  ],
+  "disclaimers": {
+    "record": "SYNTHETIC DEMONSTRATION — NOT A REAL INCIDENT",
+    "mapPoint": "SYNTHETIC MAP POINT — NOT A REAL INCIDENT LOCATION",
+    "hazard": "SYNTHETIC DATA — NOT A REAL HAZARD, REPORT, OR INCIDENT LOCATION",
+    "facility": "SYNTHETIC FACILITY — NOT A REAL HOSPITAL, POLICE STATION, PHARMACY OR RESCUE STATION",
+    "exhibition": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "patrol": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "notification": "SYNTHETIC NOTIFICATION — DEMO CONTENT"
+  },
+  "record_counts": {
+    "city_scenarios": 48,
+    "city_map_points": 48,
+    "punjab_scenarios": 144,
+    "punjab_map_points": 144,
+    "hazards": 240,
+    "exhibition": 100,
+    "facilities": 96,
+    "patrol_units": 8,
+    "notifications": 20
+  },
+  "permitted_use": [
+    "development",
+    "quality_assurance",
+    "presentation_with_visible_disclaimer"
+  ],
+  "prohibited_use": [
+    "live_incident_feed",
+    "real_world_crime_statistics",
+    "safety_scoring",
+    "crime_prediction_training_or_validation",
+    "real_emergency_response"
+  ]
+}

@@ -1,0 +1,2822 @@
+[
+  {
+    "id": "EXH-01-JRN",
+    "scenario_id": "SCN-01",
+    "workflow_group": "journey",
+    "feature": "journey",
+    "record_type": "journey_plan",
+    "city_label": "Lahore",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-11T16:03:00+05:00",
+    "title": "Ayesha's journey across Lahore",
+    "status": "in_progress",
+    "summary": "Ayesha plans a walking trip from DEMO-AREA-03 toward DEMO-AREA-04 in Lahore. Fictional scenario for interface demonstration.",
+    "related_ids": [
+      "EXH-01-RIDE"
+    ],
+    "payload": {
+      "person": "Ayesha",
+      "origin_label": "DEMO-AREA-03, Lahore",
+      "destination_label": "DEMO-AREA-04, Lahore",
+      "mode": "walking",
+      "distance_km": 4.57,
+      "duration_min": 19,
+      "route_source": "simulated"
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-01-RIDE",
+    "scenario_id": "SCN-01",
+    "workflow_group": "ride_safety",
+    "feature": "ride_safety",
+    "record_type": "monitored_ride",
+    "city_label": "Lahore",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-11T16:13:00+05:00",
+    "title": "Safe Arrival monitoring for Ayesha",
+    "status": "deviation_flagged",
+    "summary": "Simulated ride-monitoring session sharing a demo position along the planned route. No device location is used.",
+    "related_ids": [
+      "EXH-01-JRN",
+      "EXH-01-SOS"
+    ],
+    "payload": {
+      "person": "Ayesha",
+      "expected_minutes": 23,
+      "progress_percent": 48,
+      "check_in": "overdue",
+      "deviation_km": 1.15
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-01-SOS",
+    "scenario_id": "SCN-01",
+    "workflow_group": "sos",
+    "feature": "sos",
+    "record_type": "sos_preview",
+    "city_label": "Lahore",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-11T16:23:00+05:00",
+    "title": "SOS preview for Ayesha",
+    "status": "not_activated",
+    "summary": "Preview of the consent-based sharing screen. Nothing is sent and no responder is dispatched in the demo.",
+    "related_ids": [
+      "EXH-01-RIDE",
+      "EXH-01-FAC"
+    ],
+    "payload": {
+      "person": "Ayesha",
+      "contacts_count": 2,
+      "share_channel": "web_share",
+      "dispatch": false,
+      "note": "No alert is dispatched in this demo."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-01-FAC",
+    "scenario_id": "SCN-01",
+    "workflow_group": "facility",
+    "feature": "facility",
+    "record_type": "synthetic_facility",
+    "city_label": "Lahore",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-11T17:33:00+05:00",
+    "title": "Nearby synthetic facility: Demo Police Post",
+    "status": "synthetic_reference",
+    "summary": "A generated facility example in Lahore used to illustrate nearby-help results.",
+    "related_ids": [
+      "EXH-01-SOS",
+      "EXH-01-ASST"
+    ],
+    "payload": {
+      "name": "Demo Police Post",
+      "category": "police",
+      "distance_km": 1.4,
+      "city": "Lahore",
+      "note": "Synthetic facility — not a real address or phone number."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-01-ASST",
+    "scenario_id": "SCN-01",
+    "workflow_group": "assistance",
+    "feature": "assistance",
+    "record_type": "assistance_request",
+    "city_label": "Lahore",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-11T17:43:00+05:00",
+    "title": "Assistance request: route support",
+    "status": "assigned",
+    "summary": "Simulated consent-based help request raised by Ayesha from DEMO-AREA-02, Lahore.",
+    "related_ids": [
+      "EXH-01-FAC",
+      "EXH-01-PAT"
+    ],
+    "payload": {
+      "person": "Ayesha",
+      "service_type": "police",
+      "zone": "DEMO-AREA-02",
+      "assigned_unit": "Safar-02",
+      "eta_min": 7
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-01-PAT",
+    "scenario_id": "SCN-01",
+    "workflow_group": "patrol",
+    "feature": "patrol",
+    "record_type": "patrol_assignment",
+    "city_label": "Lahore",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-11T17:53:00+05:00",
+    "title": "Patrol unit Safar-02 response (simulated)",
+    "status": "en_route",
+    "summary": "A fictional patrol unit is shown moving along a generated route for the live-map demonstration.",
+    "related_ids": [
+      "EXH-01-ASST",
+      "EXH-01-COMM"
+    ],
+    "payload": {
+      "unit_id": "SS-UNIT-02",
+      "call_sign": "Safar-02",
+      "city": "Lahore",
+      "last_ping_min_ago": 2
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-01-COMM",
+    "scenario_id": "SCN-01",
+    "workflow_group": "community",
+    "feature": "community",
+    "record_type": "community_report",
+    "city_label": "Lahore",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-11T18:03:00+05:00",
+    "title": "Community observation: harassment (fictional)",
+    "status": "under_review",
+    "summary": "A fictional community observation submitted from DEMO-AREA-02, Lahore to demonstrate the simulated review queue.",
+    "related_ids": [
+      "EXH-01-PAT",
+      "EXH-01-MOD"
+    ],
+    "payload": {
+      "reporter": "Ayesha",
+      "category": "harassment",
+      "zone": "DEMO-AREA-02",
+      "description": "Fictional harassment scenario used to demonstrate sensitive-report handling and privacy workflows.",
+      "priority": "sensitive"
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-01-MOD",
+    "scenario_id": "SCN-01",
+    "workflow_group": "moderation",
+    "feature": "moderation",
+    "record_type": "moderation_review",
+    "city_label": "Lahore",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-11T18:13:00+05:00",
+    "title": "Moderation review (simulated)",
+    "status": "under_review",
+    "summary": "A fictional reviewer works through a simulated verification checklist. No real report is reviewed.",
+    "related_ids": [
+      "EXH-01-COMM",
+      "EXH-01-NOTIF"
+    ],
+    "payload": {
+      "reviewer": "Demo moderator",
+      "checklist": {
+        "first_hand_basis": "fictional",
+        "time_checked": true,
+        "location_checked": true,
+        "corroboration": "not_applicable",
+        "privacy_reviewed": true
+      },
+      "note": "Synthetic review note for workflow demonstration."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-01-NOTIF",
+    "scenario_id": "SCN-01",
+    "workflow_group": "notification",
+    "feature": "notification",
+    "record_type": "in_app_notification",
+    "city_label": "Lahore",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-11T18:23:00+05:00",
+    "title": "Demo notification for Ayesha",
+    "status": "read",
+    "summary": "An in-app notification example connected to the fictional Lahore scenario.",
+    "related_ids": [
+      "EXH-01-MOD",
+      "EXH-01-ADMIN",
+      "EXH-01-COMM"
+    ],
+    "payload": {
+      "channel": "in_app",
+      "message": "Your simulated request in Lahore has a demo status update.",
+      "read": true
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-01-ADMIN",
+    "scenario_id": "SCN-01",
+    "workflow_group": "admin",
+    "feature": "admin",
+    "record_type": "admin_audit_event",
+    "city_label": "Lahore",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-11T19:33:00+05:00",
+    "title": "Admin audit event (simulated)",
+    "status": "recorded",
+    "summary": "A fictional audit entry recording a demo dataset or role action.",
+    "related_ids": [
+      "EXH-01-NOTIF",
+      "EXH-01-COMM"
+    ],
+    "payload": {
+      "actor": "Demo admin",
+      "action": "role_review",
+      "target": "SCN-01",
+      "note": "Synthetic audit entry — no operational effect."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-02-JRN",
+    "scenario_id": "SCN-02",
+    "workflow_group": "journey",
+    "feature": "journey",
+    "record_type": "journey_plan",
+    "city_label": "Faisalabad",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-12T16:06:00+05:00",
+    "title": "Bilal's journey across Faisalabad",
+    "status": "planned",
+    "summary": "Bilal plans a cycling trip from DEMO-AREA-04 toward DEMO-AREA-01 in Faisalabad. Fictional scenario for interface demonstration.",
+    "related_ids": [
+      "EXH-02-RIDE"
+    ],
+    "payload": {
+      "person": "Bilal",
+      "origin_label": "DEMO-AREA-04, Faisalabad",
+      "destination_label": "DEMO-AREA-01, Faisalabad",
+      "mode": "cycling",
+      "distance_km": 5.94,
+      "duration_min": 26,
+      "route_source": "simulated"
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-02-RIDE",
+    "scenario_id": "SCN-02",
+    "workflow_group": "ride_safety",
+    "feature": "ride_safety",
+    "record_type": "monitored_ride",
+    "city_label": "Faisalabad",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-12T16:16:00+05:00",
+    "title": "Safe Arrival monitoring for Bilal",
+    "status": "arrived_safely",
+    "summary": "Simulated ride-monitoring session sharing a demo position along the planned route. No device location is used.",
+    "related_ids": [
+      "EXH-02-JRN",
+      "EXH-02-SOS"
+    ],
+    "payload": {
+      "person": "Bilal",
+      "expected_minutes": 28,
+      "progress_percent": 61,
+      "check_in": "confirmed",
+      "deviation_km": 0
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-02-SOS",
+    "scenario_id": "SCN-02",
+    "workflow_group": "sos",
+    "feature": "sos",
+    "record_type": "sos_preview",
+    "city_label": "Faisalabad",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-12T16:26:00+05:00",
+    "title": "SOS preview for Bilal",
+    "status": "not_activated",
+    "summary": "Preview of the consent-based sharing screen. Nothing is sent and no responder is dispatched in the demo.",
+    "related_ids": [
+      "EXH-02-RIDE",
+      "EXH-02-FAC"
+    ],
+    "payload": {
+      "person": "Bilal",
+      "contacts_count": 3,
+      "share_channel": "copy_link",
+      "dispatch": false,
+      "note": "No alert is dispatched in this demo."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-02-FAC",
+    "scenario_id": "SCN-02",
+    "workflow_group": "facility",
+    "feature": "facility",
+    "record_type": "synthetic_facility",
+    "city_label": "Faisalabad",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-12T17:36:00+05:00",
+    "title": "Nearby synthetic facility: Sehat Demo Pharmacy",
+    "status": "synthetic_reference",
+    "summary": "A generated facility example in Faisalabad used to illustrate nearby-help results.",
+    "related_ids": [
+      "EXH-02-SOS",
+      "EXH-02-ASST"
+    ],
+    "payload": {
+      "name": "Sehat Demo Pharmacy",
+      "category": "pharmacy",
+      "distance_km": 2.2,
+      "city": "Faisalabad",
+      "note": "Synthetic facility — not a real address or phone number."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-02-ASST",
+    "scenario_id": "SCN-02",
+    "workflow_group": "assistance",
+    "feature": "assistance",
+    "record_type": "assistance_request",
+    "city_label": "Faisalabad",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-12T17:46:00+05:00",
+    "title": "Assistance request: safety escort",
+    "status": "pending",
+    "summary": "Simulated consent-based help request raised by Bilal from DEMO-AREA-03, Faisalabad.",
+    "related_ids": [
+      "EXH-02-FAC",
+      "EXH-02-PAT"
+    ],
+    "payload": {
+      "person": "Bilal",
+      "service_type": "rescue",
+      "zone": "DEMO-AREA-03",
+      "assigned_unit": null,
+      "eta_min": 8
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-02-PAT",
+    "scenario_id": "SCN-02",
+    "workflow_group": "patrol",
+    "feature": "patrol",
+    "record_type": "patrol_assignment",
+    "city_label": "Faisalabad",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-12T17:56:00+05:00",
+    "title": "Patrol unit Safar-03 response (simulated)",
+    "status": "on_duty",
+    "summary": "A fictional patrol unit is shown moving along a generated route for the live-map demonstration.",
+    "related_ids": [
+      "EXH-02-ASST",
+      "EXH-02-COMM"
+    ],
+    "payload": {
+      "unit_id": "SS-UNIT-03",
+      "call_sign": "Safar-03",
+      "city": "Faisalabad",
+      "last_ping_min_ago": 3
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-02-COMM",
+    "scenario_id": "SCN-02",
+    "workflow_group": "community",
+    "feature": "community",
+    "record_type": "community_report",
+    "city_label": "Faisalabad",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-12T18:06:00+05:00",
+    "title": "Community observation: assault (fictional)",
+    "status": "approved",
+    "summary": "A fictional community observation submitted from DEMO-AREA-03, Faisalabad to demonstrate the simulated review queue.",
+    "related_ids": [
+      "EXH-02-PAT",
+      "EXH-02-MOD"
+    ],
+    "payload": {
+      "reporter": "Bilal",
+      "category": "assault",
+      "zone": "DEMO-AREA-03",
+      "description": "Fictional assault scenario used to demonstrate severity labels and review states.",
+      "priority": "standard"
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-02-MOD",
+    "scenario_id": "SCN-02",
+    "workflow_group": "moderation",
+    "feature": "moderation",
+    "record_type": "moderation_review",
+    "city_label": "Faisalabad",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-12T18:16:00+05:00",
+    "title": "Moderation review (simulated)",
+    "status": "approved",
+    "summary": "A fictional reviewer works through a simulated verification checklist. No real report is reviewed.",
+    "related_ids": [
+      "EXH-02-COMM",
+      "EXH-02-NOTIF"
+    ],
+    "payload": {
+      "reviewer": "Demo moderator",
+      "checklist": {
+        "first_hand_basis": "fictional",
+        "time_checked": true,
+        "location_checked": true,
+        "corroboration": "single_source",
+        "privacy_reviewed": true
+      },
+      "note": "Synthetic review note for workflow demonstration."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-02-NOTIF",
+    "scenario_id": "SCN-02",
+    "workflow_group": "notification",
+    "feature": "notification",
+    "record_type": "in_app_notification",
+    "city_label": "Faisalabad",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-12T18:26:00+05:00",
+    "title": "Demo notification for Bilal",
+    "status": "unread",
+    "summary": "An in-app notification example connected to the fictional Faisalabad scenario.",
+    "related_ids": [
+      "EXH-02-MOD",
+      "EXH-02-ADMIN",
+      "EXH-02-COMM"
+    ],
+    "payload": {
+      "channel": "in_app",
+      "message": "Your simulated request in Faisalabad has a demo status update.",
+      "read": false
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-02-ADMIN",
+    "scenario_id": "SCN-02",
+    "workflow_group": "admin",
+    "feature": "admin",
+    "record_type": "admin_audit_event",
+    "city_label": "Faisalabad",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-12T19:36:00+05:00",
+    "title": "Admin audit event (simulated)",
+    "status": "recorded",
+    "summary": "A fictional audit entry recording a demo dataset or role action.",
+    "related_ids": [
+      "EXH-02-NOTIF",
+      "EXH-02-COMM"
+    ],
+    "payload": {
+      "actor": "Demo admin",
+      "action": "patrol_assignment",
+      "target": "SCN-02",
+      "note": "Synthetic audit entry — no operational effect."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-03-JRN",
+    "scenario_id": "SCN-03",
+    "workflow_group": "journey",
+    "feature": "journey",
+    "record_type": "journey_plan",
+    "city_label": "Rawalpindi",
+    "fictional_zone": "DEMO-AREA-04",
+    "occurred_at": "2026-12-13T16:09:00+05:00",
+    "title": "Sana's journey across Rawalpindi",
+    "status": "completed",
+    "summary": "Sana plans a driving trip from DEMO-AREA-01 toward DEMO-AREA-02 in Rawalpindi. Fictional scenario for interface demonstration.",
+    "related_ids": [
+      "EXH-03-RIDE"
+    ],
+    "payload": {
+      "person": "Sana",
+      "origin_label": "DEMO-AREA-01, Rawalpindi",
+      "destination_label": "DEMO-AREA-02, Rawalpindi",
+      "mode": "driving",
+      "distance_km": 7.31,
+      "duration_min": 33,
+      "route_source": "simulated"
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-03-RIDE",
+    "scenario_id": "SCN-03",
+    "workflow_group": "ride_safety",
+    "feature": "ride_safety",
+    "record_type": "monitored_ride",
+    "city_label": "Rawalpindi",
+    "fictional_zone": "DEMO-AREA-04",
+    "occurred_at": "2026-12-13T16:19:00+05:00",
+    "title": "Safe Arrival monitoring for Sana",
+    "status": "on_track",
+    "summary": "Simulated ride-monitoring session sharing a demo position along the planned route. No device location is used.",
+    "related_ids": [
+      "EXH-03-JRN",
+      "EXH-03-SOS"
+    ],
+    "payload": {
+      "person": "Sana",
+      "expected_minutes": 33,
+      "progress_percent": 74,
+      "check_in": "confirmed",
+      "deviation_km": 0
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-03-SOS",
+    "scenario_id": "SCN-03",
+    "workflow_group": "sos",
+    "feature": "sos",
+    "record_type": "sos_preview",
+    "city_label": "Rawalpindi",
+    "fictional_zone": "DEMO-AREA-04",
+    "occurred_at": "2026-12-13T16:29:00+05:00",
+    "title": "SOS preview for Sana",
+    "status": "not_activated",
+    "summary": "Preview of the consent-based sharing screen. Nothing is sent and no responder is dispatched in the demo.",
+    "related_ids": [
+      "EXH-03-RIDE",
+      "EXH-03-FAC"
+    ],
+    "payload": {
+      "person": "Sana",
+      "contacts_count": 1,
+      "share_channel": "whatsapp_link",
+      "dispatch": false,
+      "note": "No alert is dispatched in this demo."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-03-FAC",
+    "scenario_id": "SCN-03",
+    "workflow_group": "facility",
+    "feature": "facility",
+    "record_type": "synthetic_facility",
+    "city_label": "Rawalpindi",
+    "fictional_zone": "DEMO-AREA-04",
+    "occurred_at": "2026-12-13T17:39:00+05:00",
+    "title": "Nearby synthetic facility: Demo Rescue Station",
+    "status": "synthetic_reference",
+    "summary": "A generated facility example in Rawalpindi used to illustrate nearby-help results.",
+    "related_ids": [
+      "EXH-03-SOS",
+      "EXH-03-ASST"
+    ],
+    "payload": {
+      "name": "Demo Rescue Station",
+      "category": "rescue",
+      "distance_km": 3,
+      "city": "Rawalpindi",
+      "note": "Synthetic facility — not a real address or phone number."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-03-ASST",
+    "scenario_id": "SCN-03",
+    "workflow_group": "assistance",
+    "feature": "assistance",
+    "record_type": "assistance_request",
+    "city_label": "Rawalpindi",
+    "fictional_zone": "DEMO-AREA-04",
+    "occurred_at": "2026-12-13T17:49:00+05:00",
+    "title": "Assistance request: rescue information",
+    "status": "resolved",
+    "summary": "Simulated consent-based help request raised by Sana from DEMO-AREA-04, Rawalpindi.",
+    "related_ids": [
+      "EXH-03-FAC",
+      "EXH-03-PAT"
+    ],
+    "payload": {
+      "person": "Sana",
+      "service_type": "safety",
+      "zone": "DEMO-AREA-04",
+      "assigned_unit": "Safar-04",
+      "eta_min": 9
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-03-PAT",
+    "scenario_id": "SCN-03",
+    "workflow_group": "patrol",
+    "feature": "patrol",
+    "record_type": "patrol_assignment",
+    "city_label": "Rawalpindi",
+    "fictional_zone": "DEMO-AREA-04",
+    "occurred_at": "2026-12-13T17:59:00+05:00",
+    "title": "Patrol unit Safar-04 response (simulated)",
+    "status": "on_scene",
+    "summary": "A fictional patrol unit is shown moving along a generated route for the live-map demonstration.",
+    "related_ids": [
+      "EXH-03-ASST",
+      "EXH-03-COMM"
+    ],
+    "payload": {
+      "unit_id": "SS-UNIT-04",
+      "call_sign": "Safar-04",
+      "city": "Rawalpindi",
+      "last_ping_min_ago": 4
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-03-COMM",
+    "scenario_id": "SCN-03",
+    "workflow_group": "community",
+    "feature": "community",
+    "record_type": "community_report",
+    "city_label": "Rawalpindi",
+    "fictional_zone": "DEMO-AREA-04",
+    "occurred_at": "2026-12-13T18:09:00+05:00",
+    "title": "Community observation: robbery (fictional)",
+    "status": "rejected",
+    "summary": "A fictional community observation submitted from DEMO-AREA-04, Rawalpindi to demonstrate the simulated review queue.",
+    "related_ids": [
+      "EXH-03-PAT",
+      "EXH-03-MOD"
+    ],
+    "payload": {
+      "reporter": "Sana",
+      "category": "robbery",
+      "zone": "DEMO-AREA-04",
+      "description": "Fictional robbery scenario used to demonstrate report categorisation and review workflows.",
+      "priority": "sensitive"
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-03-MOD",
+    "scenario_id": "SCN-03",
+    "workflow_group": "moderation",
+    "feature": "moderation",
+    "record_type": "moderation_review",
+    "city_label": "Rawalpindi",
+    "fictional_zone": "DEMO-AREA-04",
+    "occurred_at": "2026-12-13T18:19:00+05:00",
+    "title": "Moderation review (simulated)",
+    "status": "rejected",
+    "summary": "A fictional reviewer works through a simulated verification checklist. No real report is reviewed.",
+    "related_ids": [
+      "EXH-03-COMM",
+      "EXH-03-NOTIF"
+    ],
+    "payload": {
+      "reviewer": "Demo moderator",
+      "checklist": {
+        "first_hand_basis": "fictional",
+        "time_checked": true,
+        "location_checked": true,
+        "corroboration": "not_applicable",
+        "privacy_reviewed": true
+      },
+      "note": "Synthetic review note for workflow demonstration."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-03-NOTIF",
+    "scenario_id": "SCN-03",
+    "workflow_group": "notification",
+    "feature": "notification",
+    "record_type": "in_app_notification",
+    "city_label": "Rawalpindi",
+    "fictional_zone": "DEMO-AREA-04",
+    "occurred_at": "2026-12-13T18:29:00+05:00",
+    "title": "Demo notification for Sana",
+    "status": "read",
+    "summary": "An in-app notification example connected to the fictional Rawalpindi scenario.",
+    "related_ids": [
+      "EXH-03-MOD",
+      "EXH-03-ADMIN",
+      "EXH-03-COMM"
+    ],
+    "payload": {
+      "channel": "in_app",
+      "message": "Your simulated request in Rawalpindi has a demo status update.",
+      "read": true
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-03-ADMIN",
+    "scenario_id": "SCN-03",
+    "workflow_group": "admin",
+    "feature": "admin",
+    "record_type": "admin_audit_event",
+    "city_label": "Rawalpindi",
+    "fictional_zone": "DEMO-AREA-04",
+    "occurred_at": "2026-12-13T19:39:00+05:00",
+    "title": "Admin audit event (simulated)",
+    "status": "recorded",
+    "summary": "A fictional audit entry recording a demo dataset or role action.",
+    "related_ids": [
+      "EXH-03-NOTIF",
+      "EXH-03-COMM"
+    ],
+    "payload": {
+      "actor": "Demo admin",
+      "action": "dataset_review",
+      "target": "SCN-03",
+      "note": "Synthetic audit entry — no operational effect."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-04-JRN",
+    "scenario_id": "SCN-04",
+    "workflow_group": "journey",
+    "feature": "journey",
+    "record_type": "journey_plan",
+    "city_label": "Multan",
+    "fictional_zone": "DEMO-AREA-01",
+    "occurred_at": "2026-12-14T16:12:00+05:00",
+    "title": "Hamza's journey across Multan",
+    "status": "in_progress",
+    "summary": "Hamza plans a walking trip from DEMO-AREA-02 toward DEMO-AREA-03 in Multan. Fictional scenario for interface demonstration.",
+    "related_ids": [
+      "EXH-04-RIDE"
+    ],
+    "payload": {
+      "person": "Hamza",
+      "origin_label": "DEMO-AREA-02, Multan",
+      "destination_label": "DEMO-AREA-03, Multan",
+      "mode": "walking",
+      "distance_km": 8.68,
+      "duration_min": 40,
+      "route_source": "simulated"
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-04-RIDE",
+    "scenario_id": "SCN-04",
+    "workflow_group": "ride_safety",
+    "feature": "ride_safety",
+    "record_type": "monitored_ride",
+    "city_label": "Multan",
+    "fictional_zone": "DEMO-AREA-01",
+    "occurred_at": "2026-12-14T16:22:00+05:00",
+    "title": "Safe Arrival monitoring for Hamza",
+    "status": "deviation_flagged",
+    "summary": "Simulated ride-monitoring session sharing a demo position along the planned route. No device location is used.",
+    "related_ids": [
+      "EXH-04-JRN",
+      "EXH-04-SOS"
+    ],
+    "payload": {
+      "person": "Hamza",
+      "expected_minutes": 38,
+      "progress_percent": 87,
+      "check_in": "overdue",
+      "deviation_km": 0.8
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-04-SOS",
+    "scenario_id": "SCN-04",
+    "workflow_group": "sos",
+    "feature": "sos",
+    "record_type": "sos_preview",
+    "city_label": "Multan",
+    "fictional_zone": "DEMO-AREA-01",
+    "occurred_at": "2026-12-14T16:32:00+05:00",
+    "title": "SOS preview for Hamza",
+    "status": "preview_ready",
+    "summary": "Preview of the consent-based sharing screen. Nothing is sent and no responder is dispatched in the demo.",
+    "related_ids": [
+      "EXH-04-RIDE",
+      "EXH-04-FAC"
+    ],
+    "payload": {
+      "person": "Hamza",
+      "contacts_count": 2,
+      "share_channel": "web_share",
+      "dispatch": false,
+      "note": "No alert is dispatched in this demo."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-04-FAC",
+    "scenario_id": "SCN-04",
+    "workflow_group": "facility",
+    "feature": "facility",
+    "record_type": "synthetic_facility",
+    "city_label": "Multan",
+    "fictional_zone": "DEMO-AREA-01",
+    "occurred_at": "2026-12-14T17:42:00+05:00",
+    "title": "Nearby synthetic facility: City Care Demo Hospital",
+    "status": "synthetic_reference",
+    "summary": "A generated facility example in Multan used to illustrate nearby-help results.",
+    "related_ids": [
+      "EXH-04-SOS",
+      "EXH-04-ASST"
+    ],
+    "payload": {
+      "name": "City Care Demo Hospital",
+      "category": "hospital",
+      "distance_km": 3.8,
+      "city": "Multan",
+      "note": "Synthetic facility — not a real address or phone number."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-04-ASST",
+    "scenario_id": "SCN-04",
+    "workflow_group": "assistance",
+    "feature": "assistance",
+    "record_type": "assistance_request",
+    "city_label": "Multan",
+    "fictional_zone": "DEMO-AREA-01",
+    "occurred_at": "2026-12-14T17:52:00+05:00",
+    "title": "Assistance request: medical guidance",
+    "status": "assigned",
+    "summary": "Simulated consent-based help request raised by Hamza from DEMO-AREA-01, Multan.",
+    "related_ids": [
+      "EXH-04-FAC",
+      "EXH-04-PAT"
+    ],
+    "payload": {
+      "person": "Hamza",
+      "service_type": "medical",
+      "zone": "DEMO-AREA-01",
+      "assigned_unit": "Safar-05",
+      "eta_min": 10
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-04-PAT",
+    "scenario_id": "SCN-04",
+    "workflow_group": "patrol",
+    "feature": "patrol",
+    "record_type": "patrol_assignment",
+    "city_label": "Multan",
+    "fictional_zone": "DEMO-AREA-01",
+    "occurred_at": "2026-12-14T17:02:00+05:00",
+    "title": "Patrol unit Safar-05 response (simulated)",
+    "status": "en_route",
+    "summary": "A fictional patrol unit is shown moving along a generated route for the live-map demonstration.",
+    "related_ids": [
+      "EXH-04-ASST",
+      "EXH-04-COMM"
+    ],
+    "payload": {
+      "unit_id": "SS-UNIT-05",
+      "call_sign": "Safar-05",
+      "city": "Multan",
+      "last_ping_min_ago": 5
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-04-COMM",
+    "scenario_id": "SCN-04",
+    "workflow_group": "community",
+    "feature": "community",
+    "record_type": "community_report",
+    "city_label": "Multan",
+    "fictional_zone": "DEMO-AREA-01",
+    "occurred_at": "2026-12-14T18:12:00+05:00",
+    "title": "Community observation: road safety (fictional)",
+    "status": "pending",
+    "summary": "A fictional community observation submitted from DEMO-AREA-01, Multan to demonstrate the simulated review queue.",
+    "related_ids": [
+      "EXH-04-PAT",
+      "EXH-04-MOD"
+    ],
+    "payload": {
+      "reporter": "Hamza",
+      "category": "road_safety",
+      "zone": "DEMO-AREA-01",
+      "description": "Fictional road-safety hazard scenario used to demonstrate non-crime observation workflows.",
+      "priority": "standard"
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-04-MOD",
+    "scenario_id": "SCN-04",
+    "workflow_group": "moderation",
+    "feature": "moderation",
+    "record_type": "moderation_review",
+    "city_label": "Multan",
+    "fictional_zone": "DEMO-AREA-01",
+    "occurred_at": "2026-12-14T18:22:00+05:00",
+    "title": "Moderation review (simulated)",
+    "status": "awaiting_review",
+    "summary": "A fictional reviewer works through a simulated verification checklist. No real report is reviewed.",
+    "related_ids": [
+      "EXH-04-COMM",
+      "EXH-04-NOTIF"
+    ],
+    "payload": {
+      "reviewer": "Demo moderator",
+      "checklist": {
+        "first_hand_basis": "fictional",
+        "time_checked": true,
+        "location_checked": true,
+        "corroboration": "single_source",
+        "privacy_reviewed": true
+      },
+      "note": "Synthetic review note for workflow demonstration."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-04-NOTIF",
+    "scenario_id": "SCN-04",
+    "workflow_group": "notification",
+    "feature": "notification",
+    "record_type": "in_app_notification",
+    "city_label": "Multan",
+    "fictional_zone": "DEMO-AREA-01",
+    "occurred_at": "2026-12-14T18:32:00+05:00",
+    "title": "Demo notification for Hamza",
+    "status": "unread",
+    "summary": "An in-app notification example connected to the fictional Multan scenario.",
+    "related_ids": [
+      "EXH-04-MOD",
+      "EXH-04-ADMIN",
+      "EXH-04-COMM"
+    ],
+    "payload": {
+      "channel": "in_app",
+      "message": "Your simulated request in Multan has a demo status update.",
+      "read": false
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-04-ADMIN",
+    "scenario_id": "SCN-04",
+    "workflow_group": "admin",
+    "feature": "admin",
+    "record_type": "admin_audit_event",
+    "city_label": "Multan",
+    "fictional_zone": "DEMO-AREA-01",
+    "occurred_at": "2026-12-14T19:42:00+05:00",
+    "title": "Admin audit event (simulated)",
+    "status": "recorded",
+    "summary": "A fictional audit entry recording a demo dataset or role action.",
+    "related_ids": [
+      "EXH-04-NOTIF",
+      "EXH-04-COMM"
+    ],
+    "payload": {
+      "actor": "Demo admin",
+      "action": "role_review",
+      "target": "SCN-04",
+      "note": "Synthetic audit entry — no operational effect."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-05-JRN",
+    "scenario_id": "SCN-05",
+    "workflow_group": "journey",
+    "feature": "journey",
+    "record_type": "journey_plan",
+    "city_label": "Gujranwala",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-15T16:15:00+05:00",
+    "title": "Zainab's journey across Gujranwala",
+    "status": "planned",
+    "summary": "Zainab plans a cycling trip from DEMO-AREA-03 toward DEMO-AREA-04 in Gujranwala. Fictional scenario for interface demonstration.",
+    "related_ids": [
+      "EXH-05-RIDE"
+    ],
+    "payload": {
+      "person": "Zainab",
+      "origin_label": "DEMO-AREA-03, Gujranwala",
+      "destination_label": "DEMO-AREA-04, Gujranwala",
+      "mode": "cycling",
+      "distance_km": 10.05,
+      "duration_min": 47,
+      "route_source": "simulated"
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-05-RIDE",
+    "scenario_id": "SCN-05",
+    "workflow_group": "ride_safety",
+    "feature": "ride_safety",
+    "record_type": "monitored_ride",
+    "city_label": "Gujranwala",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-15T16:25:00+05:00",
+    "title": "Safe Arrival monitoring for Zainab",
+    "status": "arrived_safely",
+    "summary": "Simulated ride-monitoring session sharing a demo position along the planned route. No device location is used.",
+    "related_ids": [
+      "EXH-05-JRN",
+      "EXH-05-SOS"
+    ],
+    "payload": {
+      "person": "Zainab",
+      "expected_minutes": 21,
+      "progress_percent": 45,
+      "check_in": "confirmed",
+      "deviation_km": 0
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-05-SOS",
+    "scenario_id": "SCN-05",
+    "workflow_group": "sos",
+    "feature": "sos",
+    "record_type": "sos_preview",
+    "city_label": "Gujranwala",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-15T16:35:00+05:00",
+    "title": "SOS preview for Zainab",
+    "status": "not_activated",
+    "summary": "Preview of the consent-based sharing screen. Nothing is sent and no responder is dispatched in the demo.",
+    "related_ids": [
+      "EXH-05-RIDE",
+      "EXH-05-FAC"
+    ],
+    "payload": {
+      "person": "Zainab",
+      "contacts_count": 3,
+      "share_channel": "copy_link",
+      "dispatch": false,
+      "note": "No alert is dispatched in this demo."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-05-FAC",
+    "scenario_id": "SCN-05",
+    "workflow_group": "facility",
+    "feature": "facility",
+    "record_type": "synthetic_facility",
+    "city_label": "Gujranwala",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-15T17:45:00+05:00",
+    "title": "Nearby synthetic facility: Demo Police Post",
+    "status": "synthetic_reference",
+    "summary": "A generated facility example in Gujranwala used to illustrate nearby-help results.",
+    "related_ids": [
+      "EXH-05-SOS",
+      "EXH-05-ASST"
+    ],
+    "payload": {
+      "name": "Demo Police Post",
+      "category": "police",
+      "distance_km": 0.6,
+      "city": "Gujranwala",
+      "note": "Synthetic facility — not a real address or phone number."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-05-ASST",
+    "scenario_id": "SCN-05",
+    "workflow_group": "assistance",
+    "feature": "assistance",
+    "record_type": "assistance_request",
+    "city_label": "Gujranwala",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-15T17:55:00+05:00",
+    "title": "Assistance request: route support",
+    "status": "pending",
+    "summary": "Simulated consent-based help request raised by Zainab from DEMO-AREA-02, Gujranwala.",
+    "related_ids": [
+      "EXH-05-FAC",
+      "EXH-05-PAT"
+    ],
+    "payload": {
+      "person": "Zainab",
+      "service_type": "police",
+      "zone": "DEMO-AREA-02",
+      "assigned_unit": null,
+      "eta_min": 11
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-05-PAT",
+    "scenario_id": "SCN-05",
+    "workflow_group": "patrol",
+    "feature": "patrol",
+    "record_type": "patrol_assignment",
+    "city_label": "Gujranwala",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-15T17:05:00+05:00",
+    "title": "Patrol unit Safar-06 response (simulated)",
+    "status": "on_duty",
+    "summary": "A fictional patrol unit is shown moving along a generated route for the live-map demonstration.",
+    "related_ids": [
+      "EXH-05-ASST",
+      "EXH-05-COMM"
+    ],
+    "payload": {
+      "unit_id": "SS-UNIT-06",
+      "call_sign": "Safar-06",
+      "city": "Gujranwala",
+      "last_ping_min_ago": 1
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-05-COMM",
+    "scenario_id": "SCN-05",
+    "workflow_group": "community",
+    "feature": "community",
+    "record_type": "community_report",
+    "city_label": "Gujranwala",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-15T18:15:00+05:00",
+    "title": "Community observation: property damage (fictional)",
+    "status": "under_review",
+    "summary": "A fictional community observation submitted from DEMO-AREA-02, Gujranwala to demonstrate the simulated review queue.",
+    "related_ids": [
+      "EXH-05-PAT",
+      "EXH-05-MOD"
+    ],
+    "payload": {
+      "reporter": "Zainab",
+      "category": "property_damage",
+      "zone": "DEMO-AREA-02",
+      "description": "Fictional property-damage scenario used to demonstrate categorisation and review workflows.",
+      "priority": "sensitive"
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-05-MOD",
+    "scenario_id": "SCN-05",
+    "workflow_group": "moderation",
+    "feature": "moderation",
+    "record_type": "moderation_review",
+    "city_label": "Gujranwala",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-15T18:25:00+05:00",
+    "title": "Moderation review (simulated)",
+    "status": "under_review",
+    "summary": "A fictional reviewer works through a simulated verification checklist. No real report is reviewed.",
+    "related_ids": [
+      "EXH-05-COMM",
+      "EXH-05-NOTIF"
+    ],
+    "payload": {
+      "reviewer": "Demo moderator",
+      "checklist": {
+        "first_hand_basis": "fictional",
+        "time_checked": true,
+        "location_checked": true,
+        "corroboration": "not_applicable",
+        "privacy_reviewed": true
+      },
+      "note": "Synthetic review note for workflow demonstration."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-05-NOTIF",
+    "scenario_id": "SCN-05",
+    "workflow_group": "notification",
+    "feature": "notification",
+    "record_type": "in_app_notification",
+    "city_label": "Gujranwala",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-15T18:35:00+05:00",
+    "title": "Demo notification for Zainab",
+    "status": "read",
+    "summary": "An in-app notification example connected to the fictional Gujranwala scenario.",
+    "related_ids": [
+      "EXH-05-MOD",
+      "EXH-05-ADMIN",
+      "EXH-05-COMM"
+    ],
+    "payload": {
+      "channel": "in_app",
+      "message": "Your simulated request in Gujranwala has a demo status update.",
+      "read": true
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-05-ADMIN",
+    "scenario_id": "SCN-05",
+    "workflow_group": "admin",
+    "feature": "admin",
+    "record_type": "admin_audit_event",
+    "city_label": "Gujranwala",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-15T19:45:00+05:00",
+    "title": "Admin audit event (simulated)",
+    "status": "recorded",
+    "summary": "A fictional audit entry recording a demo dataset or role action.",
+    "related_ids": [
+      "EXH-05-NOTIF",
+      "EXH-05-COMM"
+    ],
+    "payload": {
+      "actor": "Demo admin",
+      "action": "patrol_assignment",
+      "target": "SCN-05",
+      "note": "Synthetic audit entry — no operational effect."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-06-JRN",
+    "scenario_id": "SCN-06",
+    "workflow_group": "journey",
+    "feature": "journey",
+    "record_type": "journey_plan",
+    "city_label": "Sialkot",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-16T16:18:00+05:00",
+    "title": "Usman's journey across Sialkot",
+    "status": "completed",
+    "summary": "Usman plans a driving trip from DEMO-AREA-04 toward DEMO-AREA-01 in Sialkot. Fictional scenario for interface demonstration.",
+    "related_ids": [
+      "EXH-06-RIDE"
+    ],
+    "payload": {
+      "person": "Usman",
+      "origin_label": "DEMO-AREA-04, Sialkot",
+      "destination_label": "DEMO-AREA-01, Sialkot",
+      "mode": "driving",
+      "distance_km": 11.42,
+      "duration_min": 16,
+      "route_source": "simulated"
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-06-RIDE",
+    "scenario_id": "SCN-06",
+    "workflow_group": "ride_safety",
+    "feature": "ride_safety",
+    "record_type": "monitored_ride",
+    "city_label": "Sialkot",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-16T16:28:00+05:00",
+    "title": "Safe Arrival monitoring for Usman",
+    "status": "on_track",
+    "summary": "Simulated ride-monitoring session sharing a demo position along the planned route. No device location is used.",
+    "related_ids": [
+      "EXH-06-JRN",
+      "EXH-06-SOS"
+    ],
+    "payload": {
+      "person": "Usman",
+      "expected_minutes": 26,
+      "progress_percent": 58,
+      "check_in": "confirmed",
+      "deviation_km": 0
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-06-SOS",
+    "scenario_id": "SCN-06",
+    "workflow_group": "sos",
+    "feature": "sos",
+    "record_type": "sos_preview",
+    "city_label": "Sialkot",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-16T16:38:00+05:00",
+    "title": "SOS preview for Usman",
+    "status": "not_activated",
+    "summary": "Preview of the consent-based sharing screen. Nothing is sent and no responder is dispatched in the demo.",
+    "related_ids": [
+      "EXH-06-RIDE",
+      "EXH-06-FAC"
+    ],
+    "payload": {
+      "person": "Usman",
+      "contacts_count": 1,
+      "share_channel": "whatsapp_link",
+      "dispatch": false,
+      "note": "No alert is dispatched in this demo."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-06-FAC",
+    "scenario_id": "SCN-06",
+    "workflow_group": "facility",
+    "feature": "facility",
+    "record_type": "synthetic_facility",
+    "city_label": "Sialkot",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-16T17:48:00+05:00",
+    "title": "Nearby synthetic facility: Sehat Demo Pharmacy",
+    "status": "synthetic_reference",
+    "summary": "A generated facility example in Sialkot used to illustrate nearby-help results.",
+    "related_ids": [
+      "EXH-06-SOS",
+      "EXH-06-ASST"
+    ],
+    "payload": {
+      "name": "Sehat Demo Pharmacy",
+      "category": "pharmacy",
+      "distance_km": 1.4,
+      "city": "Sialkot",
+      "note": "Synthetic facility — not a real address or phone number."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-06-ASST",
+    "scenario_id": "SCN-06",
+    "workflow_group": "assistance",
+    "feature": "assistance",
+    "record_type": "assistance_request",
+    "city_label": "Sialkot",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-16T17:58:00+05:00",
+    "title": "Assistance request: safety escort",
+    "status": "resolved",
+    "summary": "Simulated consent-based help request raised by Usman from DEMO-AREA-03, Sialkot.",
+    "related_ids": [
+      "EXH-06-FAC",
+      "EXH-06-PAT"
+    ],
+    "payload": {
+      "person": "Usman",
+      "service_type": "rescue",
+      "zone": "DEMO-AREA-03",
+      "assigned_unit": "Safar-07",
+      "eta_min": 12
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-06-PAT",
+    "scenario_id": "SCN-06",
+    "workflow_group": "patrol",
+    "feature": "patrol",
+    "record_type": "patrol_assignment",
+    "city_label": "Sialkot",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-16T17:08:00+05:00",
+    "title": "Patrol unit Safar-07 response (simulated)",
+    "status": "on_scene",
+    "summary": "A fictional patrol unit is shown moving along a generated route for the live-map demonstration.",
+    "related_ids": [
+      "EXH-06-ASST",
+      "EXH-06-COMM"
+    ],
+    "payload": {
+      "unit_id": "SS-UNIT-07",
+      "call_sign": "Safar-07",
+      "city": "Sialkot",
+      "last_ping_min_ago": 2
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-06-COMM",
+    "scenario_id": "SCN-06",
+    "workflow_group": "community",
+    "feature": "community",
+    "record_type": "community_report",
+    "city_label": "Sialkot",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-16T18:18:00+05:00",
+    "title": "Community observation: theft (fictional)",
+    "status": "approved",
+    "summary": "A fictional community observation submitted from DEMO-AREA-03, Sialkot to demonstrate the simulated review queue.",
+    "related_ids": [
+      "EXH-06-PAT",
+      "EXH-06-MOD"
+    ],
+    "payload": {
+      "reporter": "Usman",
+      "category": "theft",
+      "zone": "DEMO-AREA-03",
+      "description": "Fictional theft scenario used to demonstrate category filters and review workflows.",
+      "priority": "standard"
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-06-MOD",
+    "scenario_id": "SCN-06",
+    "workflow_group": "moderation",
+    "feature": "moderation",
+    "record_type": "moderation_review",
+    "city_label": "Sialkot",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-16T18:28:00+05:00",
+    "title": "Moderation review (simulated)",
+    "status": "approved",
+    "summary": "A fictional reviewer works through a simulated verification checklist. No real report is reviewed.",
+    "related_ids": [
+      "EXH-06-COMM",
+      "EXH-06-NOTIF"
+    ],
+    "payload": {
+      "reviewer": "Demo moderator",
+      "checklist": {
+        "first_hand_basis": "fictional",
+        "time_checked": true,
+        "location_checked": true,
+        "corroboration": "single_source",
+        "privacy_reviewed": true
+      },
+      "note": "Synthetic review note for workflow demonstration."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-06-NOTIF",
+    "scenario_id": "SCN-06",
+    "workflow_group": "notification",
+    "feature": "notification",
+    "record_type": "in_app_notification",
+    "city_label": "Sialkot",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-16T18:38:00+05:00",
+    "title": "Demo notification for Usman",
+    "status": "unread",
+    "summary": "An in-app notification example connected to the fictional Sialkot scenario.",
+    "related_ids": [
+      "EXH-06-MOD",
+      "EXH-06-ADMIN",
+      "EXH-06-COMM"
+    ],
+    "payload": {
+      "channel": "in_app",
+      "message": "Your simulated request in Sialkot has a demo status update.",
+      "read": false
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-06-ADMIN",
+    "scenario_id": "SCN-06",
+    "workflow_group": "admin",
+    "feature": "admin",
+    "record_type": "admin_audit_event",
+    "city_label": "Sialkot",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-16T19:48:00+05:00",
+    "title": "Admin audit event (simulated)",
+    "status": "recorded",
+    "summary": "A fictional audit entry recording a demo dataset or role action.",
+    "related_ids": [
+      "EXH-06-NOTIF",
+      "EXH-06-COMM"
+    ],
+    "payload": {
+      "actor": "Demo admin",
+      "action": "dataset_review",
+      "target": "SCN-06",
+      "note": "Synthetic audit entry — no operational effect."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-07-JRN",
+    "scenario_id": "SCN-07",
+    "workflow_group": "journey",
+    "feature": "journey",
+    "record_type": "journey_plan",
+    "city_label": "Bahawalpur",
+    "fictional_zone": "DEMO-AREA-04",
+    "occurred_at": "2026-12-17T16:21:00+05:00",
+    "title": "Mariam's journey across Bahawalpur",
+    "status": "in_progress",
+    "summary": "Mariam plans a walking trip from DEMO-AREA-01 toward DEMO-AREA-02 in Bahawalpur. Fictional scenario for interface demonstration.",
+    "related_ids": [
+      "EXH-07-RIDE"
+    ],
+    "payload": {
+      "person": "Mariam",
+      "origin_label": "DEMO-AREA-01, Bahawalpur",
+      "destination_label": "DEMO-AREA-02, Bahawalpur",
+      "mode": "walking",
+      "distance_km": 3.79,
+      "duration_min": 23,
+      "route_source": "simulated"
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-07-RIDE",
+    "scenario_id": "SCN-07",
+    "workflow_group": "ride_safety",
+    "feature": "ride_safety",
+    "record_type": "monitored_ride",
+    "city_label": "Bahawalpur",
+    "fictional_zone": "DEMO-AREA-04",
+    "occurred_at": "2026-12-17T16:31:00+05:00",
+    "title": "Safe Arrival monitoring for Mariam",
+    "status": "deviation_flagged",
+    "summary": "Simulated ride-monitoring session sharing a demo position along the planned route. No device location is used.",
+    "related_ids": [
+      "EXH-07-JRN",
+      "EXH-07-SOS"
+    ],
+    "payload": {
+      "person": "Mariam",
+      "expected_minutes": 31,
+      "progress_percent": 71,
+      "check_in": "overdue",
+      "deviation_km": 1.85
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-07-SOS",
+    "scenario_id": "SCN-07",
+    "workflow_group": "sos",
+    "feature": "sos",
+    "record_type": "sos_preview",
+    "city_label": "Bahawalpur",
+    "fictional_zone": "DEMO-AREA-04",
+    "occurred_at": "2026-12-17T16:41:00+05:00",
+    "title": "SOS preview for Mariam",
+    "status": "not_activated",
+    "summary": "Preview of the consent-based sharing screen. Nothing is sent and no responder is dispatched in the demo.",
+    "related_ids": [
+      "EXH-07-RIDE",
+      "EXH-07-FAC"
+    ],
+    "payload": {
+      "person": "Mariam",
+      "contacts_count": 2,
+      "share_channel": "web_share",
+      "dispatch": false,
+      "note": "No alert is dispatched in this demo."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-07-FAC",
+    "scenario_id": "SCN-07",
+    "workflow_group": "facility",
+    "feature": "facility",
+    "record_type": "synthetic_facility",
+    "city_label": "Bahawalpur",
+    "fictional_zone": "DEMO-AREA-04",
+    "occurred_at": "2026-12-17T17:51:00+05:00",
+    "title": "Nearby synthetic facility: Demo Rescue Station",
+    "status": "synthetic_reference",
+    "summary": "A generated facility example in Bahawalpur used to illustrate nearby-help results.",
+    "related_ids": [
+      "EXH-07-SOS",
+      "EXH-07-ASST"
+    ],
+    "payload": {
+      "name": "Demo Rescue Station",
+      "category": "rescue",
+      "distance_km": 2.2,
+      "city": "Bahawalpur",
+      "note": "Synthetic facility — not a real address or phone number."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-07-ASST",
+    "scenario_id": "SCN-07",
+    "workflow_group": "assistance",
+    "feature": "assistance",
+    "record_type": "assistance_request",
+    "city_label": "Bahawalpur",
+    "fictional_zone": "DEMO-AREA-04",
+    "occurred_at": "2026-12-17T17:01:00+05:00",
+    "title": "Assistance request: rescue information",
+    "status": "assigned",
+    "summary": "Simulated consent-based help request raised by Mariam from DEMO-AREA-04, Bahawalpur.",
+    "related_ids": [
+      "EXH-07-FAC",
+      "EXH-07-PAT"
+    ],
+    "payload": {
+      "person": "Mariam",
+      "service_type": "safety",
+      "zone": "DEMO-AREA-04",
+      "assigned_unit": "Safar-08",
+      "eta_min": 13
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-07-PAT",
+    "scenario_id": "SCN-07",
+    "workflow_group": "patrol",
+    "feature": "patrol",
+    "record_type": "patrol_assignment",
+    "city_label": "Bahawalpur",
+    "fictional_zone": "DEMO-AREA-04",
+    "occurred_at": "2026-12-17T17:11:00+05:00",
+    "title": "Patrol unit Safar-08 response (simulated)",
+    "status": "en_route",
+    "summary": "A fictional patrol unit is shown moving along a generated route for the live-map demonstration.",
+    "related_ids": [
+      "EXH-07-ASST",
+      "EXH-07-COMM"
+    ],
+    "payload": {
+      "unit_id": "SS-UNIT-08",
+      "call_sign": "Safar-08",
+      "city": "Bahawalpur",
+      "last_ping_min_ago": 3
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-07-COMM",
+    "scenario_id": "SCN-07",
+    "workflow_group": "community",
+    "feature": "community",
+    "record_type": "community_report",
+    "city_label": "Bahawalpur",
+    "fictional_zone": "DEMO-AREA-04",
+    "occurred_at": "2026-12-17T18:21:00+05:00",
+    "title": "Community observation: harassment (fictional)",
+    "status": "rejected",
+    "summary": "A fictional community observation submitted from DEMO-AREA-04, Bahawalpur to demonstrate the simulated review queue.",
+    "related_ids": [
+      "EXH-07-PAT",
+      "EXH-07-MOD"
+    ],
+    "payload": {
+      "reporter": "Mariam",
+      "category": "harassment",
+      "zone": "DEMO-AREA-04",
+      "description": "Fictional harassment scenario used to demonstrate sensitive-report handling and privacy workflows.",
+      "priority": "sensitive"
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-07-MOD",
+    "scenario_id": "SCN-07",
+    "workflow_group": "moderation",
+    "feature": "moderation",
+    "record_type": "moderation_review",
+    "city_label": "Bahawalpur",
+    "fictional_zone": "DEMO-AREA-04",
+    "occurred_at": "2026-12-17T18:31:00+05:00",
+    "title": "Moderation review (simulated)",
+    "status": "rejected",
+    "summary": "A fictional reviewer works through a simulated verification checklist. No real report is reviewed.",
+    "related_ids": [
+      "EXH-07-COMM",
+      "EXH-07-NOTIF"
+    ],
+    "payload": {
+      "reviewer": "Demo moderator",
+      "checklist": {
+        "first_hand_basis": "fictional",
+        "time_checked": true,
+        "location_checked": true,
+        "corroboration": "not_applicable",
+        "privacy_reviewed": true
+      },
+      "note": "Synthetic review note for workflow demonstration."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-07-NOTIF",
+    "scenario_id": "SCN-07",
+    "workflow_group": "notification",
+    "feature": "notification",
+    "record_type": "in_app_notification",
+    "city_label": "Bahawalpur",
+    "fictional_zone": "DEMO-AREA-04",
+    "occurred_at": "2026-12-17T18:41:00+05:00",
+    "title": "Demo notification for Mariam",
+    "status": "read",
+    "summary": "An in-app notification example connected to the fictional Bahawalpur scenario.",
+    "related_ids": [
+      "EXH-07-MOD",
+      "EXH-07-ADMIN",
+      "EXH-07-COMM"
+    ],
+    "payload": {
+      "channel": "in_app",
+      "message": "Your simulated request in Bahawalpur has a demo status update.",
+      "read": true
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-07-ADMIN",
+    "scenario_id": "SCN-07",
+    "workflow_group": "admin",
+    "feature": "admin",
+    "record_type": "admin_audit_event",
+    "city_label": "Bahawalpur",
+    "fictional_zone": "DEMO-AREA-04",
+    "occurred_at": "2026-12-17T19:51:00+05:00",
+    "title": "Admin audit event (simulated)",
+    "status": "recorded",
+    "summary": "A fictional audit entry recording a demo dataset or role action.",
+    "related_ids": [
+      "EXH-07-NOTIF",
+      "EXH-07-COMM"
+    ],
+    "payload": {
+      "actor": "Demo admin",
+      "action": "role_review",
+      "target": "SCN-07",
+      "note": "Synthetic audit entry — no operational effect."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-08-JRN",
+    "scenario_id": "SCN-08",
+    "workflow_group": "journey",
+    "feature": "journey",
+    "record_type": "journey_plan",
+    "city_label": "Sargodha",
+    "fictional_zone": "DEMO-AREA-01",
+    "occurred_at": "2026-12-18T16:24:00+05:00",
+    "title": "Ali's journey across Sargodha",
+    "status": "planned",
+    "summary": "Ali plans a cycling trip from DEMO-AREA-02 toward DEMO-AREA-03 in Sargodha. Fictional scenario for interface demonstration.",
+    "related_ids": [
+      "EXH-08-RIDE"
+    ],
+    "payload": {
+      "person": "Ali",
+      "origin_label": "DEMO-AREA-02, Sargodha",
+      "destination_label": "DEMO-AREA-03, Sargodha",
+      "mode": "cycling",
+      "distance_km": 5.16,
+      "duration_min": 30,
+      "route_source": "simulated"
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-08-RIDE",
+    "scenario_id": "SCN-08",
+    "workflow_group": "ride_safety",
+    "feature": "ride_safety",
+    "record_type": "monitored_ride",
+    "city_label": "Sargodha",
+    "fictional_zone": "DEMO-AREA-01",
+    "occurred_at": "2026-12-18T16:34:00+05:00",
+    "title": "Safe Arrival monitoring for Ali",
+    "status": "arrived_safely",
+    "summary": "Simulated ride-monitoring session sharing a demo position along the planned route. No device location is used.",
+    "related_ids": [
+      "EXH-08-JRN",
+      "EXH-08-SOS"
+    ],
+    "payload": {
+      "person": "Ali",
+      "expected_minutes": 36,
+      "progress_percent": 84,
+      "check_in": "confirmed",
+      "deviation_km": 0
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-08-SOS",
+    "scenario_id": "SCN-08",
+    "workflow_group": "sos",
+    "feature": "sos",
+    "record_type": "sos_preview",
+    "city_label": "Sargodha",
+    "fictional_zone": "DEMO-AREA-01",
+    "occurred_at": "2026-12-18T16:44:00+05:00",
+    "title": "SOS preview for Ali",
+    "status": "preview_ready",
+    "summary": "Preview of the consent-based sharing screen. Nothing is sent and no responder is dispatched in the demo.",
+    "related_ids": [
+      "EXH-08-RIDE",
+      "EXH-08-FAC"
+    ],
+    "payload": {
+      "person": "Ali",
+      "contacts_count": 3,
+      "share_channel": "copy_link",
+      "dispatch": false,
+      "note": "No alert is dispatched in this demo."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-08-FAC",
+    "scenario_id": "SCN-08",
+    "workflow_group": "facility",
+    "feature": "facility",
+    "record_type": "synthetic_facility",
+    "city_label": "Sargodha",
+    "fictional_zone": "DEMO-AREA-01",
+    "occurred_at": "2026-12-18T17:54:00+05:00",
+    "title": "Nearby synthetic facility: City Care Demo Hospital",
+    "status": "synthetic_reference",
+    "summary": "A generated facility example in Sargodha used to illustrate nearby-help results.",
+    "related_ids": [
+      "EXH-08-SOS",
+      "EXH-08-ASST"
+    ],
+    "payload": {
+      "name": "City Care Demo Hospital",
+      "category": "hospital",
+      "distance_km": 3,
+      "city": "Sargodha",
+      "note": "Synthetic facility — not a real address or phone number."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-08-ASST",
+    "scenario_id": "SCN-08",
+    "workflow_group": "assistance",
+    "feature": "assistance",
+    "record_type": "assistance_request",
+    "city_label": "Sargodha",
+    "fictional_zone": "DEMO-AREA-01",
+    "occurred_at": "2026-12-18T17:04:00+05:00",
+    "title": "Assistance request: medical guidance",
+    "status": "pending",
+    "summary": "Simulated consent-based help request raised by Ali from DEMO-AREA-01, Sargodha.",
+    "related_ids": [
+      "EXH-08-FAC",
+      "EXH-08-PAT"
+    ],
+    "payload": {
+      "person": "Ali",
+      "service_type": "medical",
+      "zone": "DEMO-AREA-01",
+      "assigned_unit": null,
+      "eta_min": 14
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-08-PAT",
+    "scenario_id": "SCN-08",
+    "workflow_group": "patrol",
+    "feature": "patrol",
+    "record_type": "patrol_assignment",
+    "city_label": "Sargodha",
+    "fictional_zone": "DEMO-AREA-01",
+    "occurred_at": "2026-12-18T17:14:00+05:00",
+    "title": "Patrol unit Safar-01 response (simulated)",
+    "status": "on_duty",
+    "summary": "A fictional patrol unit is shown moving along a generated route for the live-map demonstration.",
+    "related_ids": [
+      "EXH-08-ASST",
+      "EXH-08-COMM"
+    ],
+    "payload": {
+      "unit_id": "SS-UNIT-01",
+      "call_sign": "Safar-01",
+      "city": "Sargodha",
+      "last_ping_min_ago": 4
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-08-COMM",
+    "scenario_id": "SCN-08",
+    "workflow_group": "community",
+    "feature": "community",
+    "record_type": "community_report",
+    "city_label": "Sargodha",
+    "fictional_zone": "DEMO-AREA-01",
+    "occurred_at": "2026-12-18T18:24:00+05:00",
+    "title": "Community observation: assault (fictional)",
+    "status": "pending",
+    "summary": "A fictional community observation submitted from DEMO-AREA-01, Sargodha to demonstrate the simulated review queue.",
+    "related_ids": [
+      "EXH-08-PAT",
+      "EXH-08-MOD"
+    ],
+    "payload": {
+      "reporter": "Ali",
+      "category": "assault",
+      "zone": "DEMO-AREA-01",
+      "description": "Fictional assault scenario used to demonstrate severity labels and review states.",
+      "priority": "standard"
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-08-MOD",
+    "scenario_id": "SCN-08",
+    "workflow_group": "moderation",
+    "feature": "moderation",
+    "record_type": "moderation_review",
+    "city_label": "Sargodha",
+    "fictional_zone": "DEMO-AREA-01",
+    "occurred_at": "2026-12-18T18:34:00+05:00",
+    "title": "Moderation review (simulated)",
+    "status": "awaiting_review",
+    "summary": "A fictional reviewer works through a simulated verification checklist. No real report is reviewed.",
+    "related_ids": [
+      "EXH-08-COMM",
+      "EXH-08-NOTIF"
+    ],
+    "payload": {
+      "reviewer": "Demo moderator",
+      "checklist": {
+        "first_hand_basis": "fictional",
+        "time_checked": true,
+        "location_checked": true,
+        "corroboration": "single_source",
+        "privacy_reviewed": true
+      },
+      "note": "Synthetic review note for workflow demonstration."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-08-NOTIF",
+    "scenario_id": "SCN-08",
+    "workflow_group": "notification",
+    "feature": "notification",
+    "record_type": "in_app_notification",
+    "city_label": "Sargodha",
+    "fictional_zone": "DEMO-AREA-01",
+    "occurred_at": "2026-12-18T18:44:00+05:00",
+    "title": "Demo notification for Ali",
+    "status": "unread",
+    "summary": "An in-app notification example connected to the fictional Sargodha scenario.",
+    "related_ids": [
+      "EXH-08-MOD",
+      "EXH-08-ADMIN",
+      "EXH-08-COMM"
+    ],
+    "payload": {
+      "channel": "in_app",
+      "message": "Your simulated request in Sargodha has a demo status update.",
+      "read": false
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-08-ADMIN",
+    "scenario_id": "SCN-08",
+    "workflow_group": "admin",
+    "feature": "admin",
+    "record_type": "admin_audit_event",
+    "city_label": "Sargodha",
+    "fictional_zone": "DEMO-AREA-01",
+    "occurred_at": "2026-12-18T19:54:00+05:00",
+    "title": "Admin audit event (simulated)",
+    "status": "recorded",
+    "summary": "A fictional audit entry recording a demo dataset or role action.",
+    "related_ids": [
+      "EXH-08-NOTIF",
+      "EXH-08-COMM"
+    ],
+    "payload": {
+      "actor": "Demo admin",
+      "action": "patrol_assignment",
+      "target": "SCN-08",
+      "note": "Synthetic audit entry — no operational effect."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-09-JRN",
+    "scenario_id": "SCN-09",
+    "workflow_group": "journey",
+    "feature": "journey",
+    "record_type": "journey_plan",
+    "city_label": "Lahore",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-19T16:27:00+05:00",
+    "title": "Fatima's journey across Lahore",
+    "status": "completed",
+    "summary": "Fatima plans a driving trip from DEMO-AREA-03 toward DEMO-AREA-04 in Lahore. Fictional scenario for interface demonstration.",
+    "related_ids": [
+      "EXH-09-RIDE"
+    ],
+    "payload": {
+      "person": "Fatima",
+      "origin_label": "DEMO-AREA-03, Lahore",
+      "destination_label": "DEMO-AREA-04, Lahore",
+      "mode": "driving",
+      "distance_km": 6.53,
+      "duration_min": 37,
+      "route_source": "simulated"
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-09-RIDE",
+    "scenario_id": "SCN-09",
+    "workflow_group": "ride_safety",
+    "feature": "ride_safety",
+    "record_type": "monitored_ride",
+    "city_label": "Lahore",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-19T16:37:00+05:00",
+    "title": "Safe Arrival monitoring for Fatima",
+    "status": "on_track",
+    "summary": "Simulated ride-monitoring session sharing a demo position along the planned route. No device location is used.",
+    "related_ids": [
+      "EXH-09-JRN",
+      "EXH-09-SOS"
+    ],
+    "payload": {
+      "person": "Fatima",
+      "expected_minutes": 19,
+      "progress_percent": 42,
+      "check_in": "confirmed",
+      "deviation_km": 0
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-09-SOS",
+    "scenario_id": "SCN-09",
+    "workflow_group": "sos",
+    "feature": "sos",
+    "record_type": "sos_preview",
+    "city_label": "Lahore",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-19T16:47:00+05:00",
+    "title": "SOS preview for Fatima",
+    "status": "not_activated",
+    "summary": "Preview of the consent-based sharing screen. Nothing is sent and no responder is dispatched in the demo.",
+    "related_ids": [
+      "EXH-09-RIDE",
+      "EXH-09-FAC"
+    ],
+    "payload": {
+      "person": "Fatima",
+      "contacts_count": 1,
+      "share_channel": "whatsapp_link",
+      "dispatch": false,
+      "note": "No alert is dispatched in this demo."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-09-FAC",
+    "scenario_id": "SCN-09",
+    "workflow_group": "facility",
+    "feature": "facility",
+    "record_type": "synthetic_facility",
+    "city_label": "Lahore",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-19T17:57:00+05:00",
+    "title": "Nearby synthetic facility: Demo Police Post",
+    "status": "synthetic_reference",
+    "summary": "A generated facility example in Lahore used to illustrate nearby-help results.",
+    "related_ids": [
+      "EXH-09-SOS",
+      "EXH-09-ASST"
+    ],
+    "payload": {
+      "name": "Demo Police Post",
+      "category": "police",
+      "distance_km": 3.8,
+      "city": "Lahore",
+      "note": "Synthetic facility — not a real address or phone number."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-09-ASST",
+    "scenario_id": "SCN-09",
+    "workflow_group": "assistance",
+    "feature": "assistance",
+    "record_type": "assistance_request",
+    "city_label": "Lahore",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-19T17:07:00+05:00",
+    "title": "Assistance request: route support",
+    "status": "resolved",
+    "summary": "Simulated consent-based help request raised by Fatima from DEMO-AREA-02, Lahore.",
+    "related_ids": [
+      "EXH-09-FAC",
+      "EXH-09-PAT"
+    ],
+    "payload": {
+      "person": "Fatima",
+      "service_type": "police",
+      "zone": "DEMO-AREA-02",
+      "assigned_unit": "Safar-02",
+      "eta_min": 6
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-09-PAT",
+    "scenario_id": "SCN-09",
+    "workflow_group": "patrol",
+    "feature": "patrol",
+    "record_type": "patrol_assignment",
+    "city_label": "Lahore",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-19T17:17:00+05:00",
+    "title": "Patrol unit Safar-02 response (simulated)",
+    "status": "on_scene",
+    "summary": "A fictional patrol unit is shown moving along a generated route for the live-map demonstration.",
+    "related_ids": [
+      "EXH-09-ASST",
+      "EXH-09-COMM"
+    ],
+    "payload": {
+      "unit_id": "SS-UNIT-02",
+      "call_sign": "Safar-02",
+      "city": "Lahore",
+      "last_ping_min_ago": 5
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-09-COMM",
+    "scenario_id": "SCN-09",
+    "workflow_group": "community",
+    "feature": "community",
+    "record_type": "community_report",
+    "city_label": "Lahore",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-19T18:27:00+05:00",
+    "title": "Community observation: robbery (fictional)",
+    "status": "under_review",
+    "summary": "A fictional community observation submitted from DEMO-AREA-02, Lahore to demonstrate the simulated review queue.",
+    "related_ids": [
+      "EXH-09-PAT",
+      "EXH-09-MOD"
+    ],
+    "payload": {
+      "reporter": "Fatima",
+      "category": "robbery",
+      "zone": "DEMO-AREA-02",
+      "description": "Fictional robbery scenario used to demonstrate report categorisation and review workflows.",
+      "priority": "sensitive"
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-09-MOD",
+    "scenario_id": "SCN-09",
+    "workflow_group": "moderation",
+    "feature": "moderation",
+    "record_type": "moderation_review",
+    "city_label": "Lahore",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-19T18:37:00+05:00",
+    "title": "Moderation review (simulated)",
+    "status": "under_review",
+    "summary": "A fictional reviewer works through a simulated verification checklist. No real report is reviewed.",
+    "related_ids": [
+      "EXH-09-COMM",
+      "EXH-09-NOTIF"
+    ],
+    "payload": {
+      "reviewer": "Demo moderator",
+      "checklist": {
+        "first_hand_basis": "fictional",
+        "time_checked": true,
+        "location_checked": true,
+        "corroboration": "not_applicable",
+        "privacy_reviewed": true
+      },
+      "note": "Synthetic review note for workflow demonstration."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-09-NOTIF",
+    "scenario_id": "SCN-09",
+    "workflow_group": "notification",
+    "feature": "notification",
+    "record_type": "in_app_notification",
+    "city_label": "Lahore",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-19T18:47:00+05:00",
+    "title": "Demo notification for Fatima",
+    "status": "read",
+    "summary": "An in-app notification example connected to the fictional Lahore scenario.",
+    "related_ids": [
+      "EXH-09-MOD",
+      "EXH-09-ADMIN",
+      "EXH-09-COMM"
+    ],
+    "payload": {
+      "channel": "in_app",
+      "message": "Your simulated request in Lahore has a demo status update.",
+      "read": true
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-09-ADMIN",
+    "scenario_id": "SCN-09",
+    "workflow_group": "admin",
+    "feature": "admin",
+    "record_type": "admin_audit_event",
+    "city_label": "Lahore",
+    "fictional_zone": "DEMO-AREA-02",
+    "occurred_at": "2026-12-19T19:57:00+05:00",
+    "title": "Admin audit event (simulated)",
+    "status": "recorded",
+    "summary": "A fictional audit entry recording a demo dataset or role action.",
+    "related_ids": [
+      "EXH-09-NOTIF",
+      "EXH-09-COMM"
+    ],
+    "payload": {
+      "actor": "Demo admin",
+      "action": "dataset_review",
+      "target": "SCN-09",
+      "note": "Synthetic audit entry — no operational effect."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-10-JRN",
+    "scenario_id": "SCN-10",
+    "workflow_group": "journey",
+    "feature": "journey",
+    "record_type": "journey_plan",
+    "city_label": "Multan",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-20T16:30:00+05:00",
+    "title": "Danish's journey across Multan",
+    "status": "in_progress",
+    "summary": "Danish plans a walking trip from DEMO-AREA-04 toward DEMO-AREA-01 in Multan. Fictional scenario for interface demonstration.",
+    "related_ids": [
+      "EXH-10-RIDE"
+    ],
+    "payload": {
+      "person": "Danish",
+      "origin_label": "DEMO-AREA-04, Multan",
+      "destination_label": "DEMO-AREA-01, Multan",
+      "mode": "walking",
+      "distance_km": 7.9,
+      "duration_min": 44,
+      "route_source": "simulated"
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-10-RIDE",
+    "scenario_id": "SCN-10",
+    "workflow_group": "ride_safety",
+    "feature": "ride_safety",
+    "record_type": "monitored_ride",
+    "city_label": "Multan",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-20T16:40:00+05:00",
+    "title": "Safe Arrival monitoring for Danish",
+    "status": "deviation_flagged",
+    "summary": "Simulated ride-monitoring session sharing a demo position along the planned route. No device location is used.",
+    "related_ids": [
+      "EXH-10-JRN",
+      "EXH-10-SOS"
+    ],
+    "payload": {
+      "person": "Danish",
+      "expected_minutes": 24,
+      "progress_percent": 55,
+      "check_in": "overdue",
+      "deviation_km": 1.5
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-10-SOS",
+    "scenario_id": "SCN-10",
+    "workflow_group": "sos",
+    "feature": "sos",
+    "record_type": "sos_preview",
+    "city_label": "Multan",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-20T16:50:00+05:00",
+    "title": "SOS preview for Danish",
+    "status": "not_activated",
+    "summary": "Preview of the consent-based sharing screen. Nothing is sent and no responder is dispatched in the demo.",
+    "related_ids": [
+      "EXH-10-RIDE",
+      "EXH-10-FAC"
+    ],
+    "payload": {
+      "person": "Danish",
+      "contacts_count": 2,
+      "share_channel": "web_share",
+      "dispatch": false,
+      "note": "No alert is dispatched in this demo."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-10-FAC",
+    "scenario_id": "SCN-10",
+    "workflow_group": "facility",
+    "feature": "facility",
+    "record_type": "synthetic_facility",
+    "city_label": "Multan",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-20T17:00:00+05:00",
+    "title": "Nearby synthetic facility: Sehat Demo Pharmacy",
+    "status": "synthetic_reference",
+    "summary": "A generated facility example in Multan used to illustrate nearby-help results.",
+    "related_ids": [
+      "EXH-10-SOS",
+      "EXH-10-ASST"
+    ],
+    "payload": {
+      "name": "Sehat Demo Pharmacy",
+      "category": "pharmacy",
+      "distance_km": 0.6,
+      "city": "Multan",
+      "note": "Synthetic facility — not a real address or phone number."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-10-ASST",
+    "scenario_id": "SCN-10",
+    "workflow_group": "assistance",
+    "feature": "assistance",
+    "record_type": "assistance_request",
+    "city_label": "Multan",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-20T17:10:00+05:00",
+    "title": "Assistance request: safety escort",
+    "status": "assigned",
+    "summary": "Simulated consent-based help request raised by Danish from DEMO-AREA-03, Multan.",
+    "related_ids": [
+      "EXH-10-FAC",
+      "EXH-10-PAT"
+    ],
+    "payload": {
+      "person": "Danish",
+      "service_type": "rescue",
+      "zone": "DEMO-AREA-03",
+      "assigned_unit": "Safar-03",
+      "eta_min": 7
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-10-PAT",
+    "scenario_id": "SCN-10",
+    "workflow_group": "patrol",
+    "feature": "patrol",
+    "record_type": "patrol_assignment",
+    "city_label": "Multan",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-20T17:20:00+05:00",
+    "title": "Patrol unit Safar-03 response (simulated)",
+    "status": "en_route",
+    "summary": "A fictional patrol unit is shown moving along a generated route for the live-map demonstration.",
+    "related_ids": [
+      "EXH-10-ASST",
+      "EXH-10-COMM"
+    ],
+    "payload": {
+      "unit_id": "SS-UNIT-03",
+      "call_sign": "Safar-03",
+      "city": "Multan",
+      "last_ping_min_ago": 1
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-10-COMM",
+    "scenario_id": "SCN-10",
+    "workflow_group": "community",
+    "feature": "community",
+    "record_type": "community_report",
+    "city_label": "Multan",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-20T18:30:00+05:00",
+    "title": "Community observation: road safety (fictional)",
+    "status": "approved",
+    "summary": "A fictional community observation submitted from DEMO-AREA-03, Multan to demonstrate the simulated review queue.",
+    "related_ids": [
+      "EXH-10-PAT",
+      "EXH-10-MOD"
+    ],
+    "payload": {
+      "reporter": "Danish",
+      "category": "road_safety",
+      "zone": "DEMO-AREA-03",
+      "description": "Fictional road-safety hazard scenario used to demonstrate non-crime observation workflows.",
+      "priority": "standard"
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-10-MOD",
+    "scenario_id": "SCN-10",
+    "workflow_group": "moderation",
+    "feature": "moderation",
+    "record_type": "moderation_review",
+    "city_label": "Multan",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-20T18:40:00+05:00",
+    "title": "Moderation review (simulated)",
+    "status": "approved",
+    "summary": "A fictional reviewer works through a simulated verification checklist. No real report is reviewed.",
+    "related_ids": [
+      "EXH-10-COMM",
+      "EXH-10-NOTIF"
+    ],
+    "payload": {
+      "reviewer": "Demo moderator",
+      "checklist": {
+        "first_hand_basis": "fictional",
+        "time_checked": true,
+        "location_checked": true,
+        "corroboration": "single_source",
+        "privacy_reviewed": true
+      },
+      "note": "Synthetic review note for workflow demonstration."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-10-NOTIF",
+    "scenario_id": "SCN-10",
+    "workflow_group": "notification",
+    "feature": "notification",
+    "record_type": "in_app_notification",
+    "city_label": "Multan",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-20T18:50:00+05:00",
+    "title": "Demo notification for Danish",
+    "status": "unread",
+    "summary": "An in-app notification example connected to the fictional Multan scenario.",
+    "related_ids": [
+      "EXH-10-MOD",
+      "EXH-10-ADMIN",
+      "EXH-10-COMM"
+    ],
+    "payload": {
+      "channel": "in_app",
+      "message": "Your simulated request in Multan has a demo status update.",
+      "read": false
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  },
+  {
+    "id": "EXH-10-ADMIN",
+    "scenario_id": "SCN-10",
+    "workflow_group": "admin",
+    "feature": "admin",
+    "record_type": "admin_audit_event",
+    "city_label": "Multan",
+    "fictional_zone": "DEMO-AREA-03",
+    "occurred_at": "2026-12-20T19:00:00+05:00",
+    "title": "Admin audit event (simulated)",
+    "status": "recorded",
+    "summary": "A fictional audit entry recording a demo dataset or role action.",
+    "related_ids": [
+      "EXH-10-NOTIF",
+      "EXH-10-COMM"
+    ],
+    "payload": {
+      "actor": "Demo admin",
+      "action": "role_review",
+      "target": "SCN-10",
+      "note": "Synthetic audit entry — no operational effect."
+    },
+    "synthetic": true,
+    "publication_status": "exhibition_only",
+    "disclaimer": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
+    "dataset_version": "1.0.0"
+  }
+]
