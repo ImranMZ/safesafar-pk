@@ -26,10 +26,11 @@ import {
   SEVERITY_LABELS,
   SEVERITY_TONE,
 } from "@/lib/catalog";
-import { distancePointToRouteKm, routeBounds, toLatLngs } from "@/lib/geo";
+import { distanceKm, distancePointToRouteKm, toLatLngs } from "@/lib/geo";
 import { formatDistanceMeters, formatDurationSeconds, formatKm } from "@/lib/format";
 import { presetPlace, type PlaceOption } from "@/lib/places";
 import type { RideMode } from "@/lib/demo/types";
+import type { CorridorRecord } from "@/lib/synthetic/types";
 
 type RouteResult = {
   distance: number;
@@ -37,7 +38,7 @@ type RouteResult = {
   geometry: { type: "LineString"; coordinates: [number, number][] };
 };
 
-type ContextKind = "hazard" | "report" | "facility";
+type ContextKind = "hazard" | "report" | "facility" | "corridor";
 
 type ContextItem = {
   id: string;
@@ -51,7 +52,10 @@ type ContextItem = {
   distanceKm: number;
   glyph: string;
   tone: MapTone;
+  corridorCode?: string;
 };
+
+type CampusPair = { fromId: string; toId: string; label: string; note: string };
 
 const MODES: { key: RideMode; label: string; icon: IconName; service: string }[] = [
   { key: "driving", label: "Drive", icon: "car", service: "car profile" },
@@ -66,9 +70,17 @@ const QUICK_PAIRS: { from: Parameters<typeof presetPlace>[0]; to: Parameters<typ
   { from: "rwp", to: "gjt", label: "Rawalpindi → Gujrat" },
 ];
 
+const CAMPUS_PAIRS: CampusPair[] = [
+  { fromId: "SS-POI-LHR-001", toId: "SS-POI-LHR-002", label: "LUMS → FAST (Lahore)", note: "Reference campuses — no safety claim." },
+  { fromId: "SS-POI-LHR-004", toId: "SS-POI-LHR-003", label: "UET → Punjab University", note: "Reference campuses — no safety claim." },
+  { fromId: "SS-POI-LHR-001", toId: "SS-POI-LHR-008", label: "LUMS → LSE", note: "Reference campuses — no safety claim." },
+];
+
 const FACILITY_GLYPH: Record<string, string> = { hospital: "H", police: "P", pharmacy: "Rx", rescue: "R" };
 const FACILITY_TONE: Record<string, MapTone> = { hospital: "rose", police: "sky", pharmacy: "leaf", rescue: "marigold" };
 const CORRIDOR_KM = 1.5;
+const CORRIDOR_HOTSPOT_KM = 3;
+const CORRIDOR_MATCH_KM = 120;
 
 export function JourneyPlanner() {
   const router = useRouter();
@@ -88,11 +100,83 @@ export function JourneyPlanner() {
   const [showHazards, setShowHazards] = useState(true);
   const [showReports, setShowReports] = useState(true);
   const [showFacilities, setShowFacilities] = useState(true);
+  const [showCorridors] = useState(true);
   const [contextTab, setContextTab] = useState<ContextKind>("hazard");
+  const [selectedCorridorCode] = useState<string>("auto");
   const autoRan = useRef(false);
 
   const selectedRoute = routes[selectedIndex] ?? null;
   const coords = selectedRoute?.geometry.coordinates ?? null;
+
+  const campusPairs = useMemo(() => {
+    const byId = new Map(universe.pointsOfInterest.map((p) => [p.id, p]));
+    return CAMPUS_PAIRS.flatMap((pair) => {
+      const from = byId.get(pair.fromId);
+      const to = byId.get(pair.toId);
+      if (!from || !to) return [];
+      return [{
+        label: pair.label,
+        note: pair.note,
+        from: {
+          id: from.id,
+          label: from.name,
+          detail: `${from.category_label} • ${from.city_label} • public reference (no safety data)`,
+          lat: from.latitude,
+          lng: from.longitude,
+          source: "public-reference",
+          kind: "poi" as const,
+          category: from.category,
+          data_basis: from.data_basis,
+          aliases: from.aliases,
+        } satisfies PlaceOption,
+        to: {
+          id: to.id,
+          label: to.name,
+          detail: `${to.category_label} • ${to.city_label} • public reference (no safety data)`,
+          lat: to.latitude,
+          lng: to.longitude,
+          source: "public-reference",
+          kind: "poi" as const,
+          category: to.category,
+          data_basis: to.data_basis,
+          aliases: to.aliases,
+        } satisfies PlaceOption,
+      }];
+    });
+  }, [universe.pointsOfInterest]);
+
+  const matchedCorridors = useMemo(() => {
+    const endpoints = [origin, destination].filter((p): p is PlaceOption => Boolean(p));
+    if (endpoints.length === 0) return [] as CorridorRecord[];
+    const endpointCodes = new Set<string>();
+    for (const ep of endpoints) {
+      const preset = /^preset-([a-z]+)$/i.exec(ep.id);
+      if (preset) {
+        endpointCodes.add(preset[1].toUpperCase());
+        continue;
+      }
+      let best: { code: string; d: number } | null = null;
+      for (const district of universe.districts) {
+        const d = distanceKm({ lat: ep.lat, lng: ep.lng }, { lat: district.lat, lng: district.lng });
+        if (!best || d < best.d) best = { code: district.code, d };
+      }
+      if (best && best.d <= 25) endpointCodes.add(best.code);
+    }
+    return universe.corridors.filter((corridor) => {
+      const codeMatch = corridor.district_codes.some((code) => endpointCodes.has(code));
+      if (codeMatch) return true;
+      return endpoints.some((ep) =>
+        corridor.waypoints.some((wp) => distanceKm({ lat: ep.lat, lng: ep.lng }, { lat: wp.lat, lng: wp.lng }) <= CORRIDOR_MATCH_KM),
+      );
+    });
+  }, [origin, destination, universe.corridors, universe.districts]);
+
+  const activeCorridor = useMemo(() => {
+    if (selectedCorridorCode !== "auto") {
+      return universe.corridors.find((c) => c.code === selectedCorridorCode) ?? matchedCorridors[0] ?? null;
+    }
+    return matchedCorridors[0] ?? null;
+  }, [selectedCorridorCode, matchedCorridors, universe.corridors]);
 
   const fetchRoutes = useCallback(
     async (from: PlaceOption, to: PlaceOption, travelMode: RideMode) => {
@@ -169,6 +253,7 @@ export function JourneyPlanner() {
   };
 
   // Synthetic corridor overlay — hazards, approved reports, facilities within 1.5 km.
+  // Corridor hotspots use a wider 3 km radius (synthetic context only) and follow the active corridor.
   const contextItems = useMemo<ContextItem[]>(() => {
     if (!coords || !overlayOn) return [];
     const items: ContextItem[] = [];
@@ -179,7 +264,7 @@ export function JourneyPlanner() {
           id: hazard.id,
           kind: "hazard",
           title: hazard.title,
-          meta: `${hazard.city_label} · ${SEVERITY_LABELS[hazard.severity]} (illustrative) · ${formatKm(d)} from route corridor`,
+          meta: `${hazard.city_label} • ${SEVERITY_LABELS[hazard.severity]} (illustrative) • ${formatKm(d)} from route corridor`,
           body: hazard.description,
           note: hazard.disclaimer,
           lat: hazard.latitude,
@@ -198,7 +283,7 @@ export function JourneyPlanner() {
           id: report.id,
           kind: "report",
           title: `${REPORT_CATEGORY_LABELS[report.category]} (demo observation)`,
-          meta: `${report.zone}, ${report.city_label} · synthetic community layer · ${formatKm(d)} from corridor`,
+          meta: `${report.zone}, ${report.city_label} • synthetic community layer • ${formatKm(d)} from corridor`,
           body: report.description,
           note: "Simulated community observation — not a real incident or location.",
           lat: report.latitude,
@@ -216,8 +301,8 @@ export function JourneyPlanner() {
           id: facility.id,
           kind: "facility",
           title: facility.name,
-          meta: `${facility.category_label} · synthetic facility · ${formatKm(d)} from corridor`,
-          body: `${facility.address} · ${facility.hours}`,
+          meta: `${facility.category_label} • synthetic facility • ${formatKm(d)} from corridor`,
+          body: `${facility.address} • ${facility.hours}`,
           note: facility.disclaimer,
           lat: facility.latitude,
           lng: facility.longitude,
@@ -227,15 +312,53 @@ export function JourneyPlanner() {
         });
       }
     }
+    if (activeCorridor) {
+      for (const hotspot of universe.corridorHotspots) {
+        if (hotspot.corridor_code !== activeCorridor.code) continue;
+        const d = distancePointToRouteKm({ lat: hotspot.latitude, lng: hotspot.longitude }, coords);
+        if (d <= CORRIDOR_HOTSPOT_KM) {
+          items.push({
+            id: hotspot.id,
+            kind: "corridor",
+            corridorCode: hotspot.corridor_code,
+            title: hotspot.title,
+            meta: `${activeCorridor.short_label} • ${REPORT_CATEGORY_LABELS[hotspot.category]} • ${SEVERITY_LABELS[hotspot.severity]} (illustrative) • ${formatKm(d)} from route`,
+            body: hotspot.description,
+            note: hotspot.disclaimer,
+            lat: hotspot.latitude,
+            lng: hotspot.longitude,
+            distanceKm: d,
+            glyph: "C",
+            tone: SEVERITY_TONE[hotspot.severity],
+          });
+        }
+      }
+    }
     return items.sort((a, b) => a.distanceKm - b.distanceKm);
-  }, [coords, overlayOn, universe.hazards, universe.facilities, state.reports]);
+  }, [coords, overlayOn, universe.hazards, universe.facilities, universe.corridorHotspots, state.reports, activeCorridor]);
 
   const filteredContext = contextItems.filter((item) =>
-    item.kind === "hazard" ? showHazards : item.kind === "report" ? showReports : showFacilities,
+    item.kind === "hazard"
+      ? showHazards
+      : item.kind === "report"
+        ? showReports
+        : item.kind === "facility"
+          ? showFacilities
+          : showCorridors,
   );
 
   const lines = useMemo<MapLine[]>(() => {
     const result: MapLine[] = [];
+    if (activeCorridor && overlayOn && showCorridors) {
+      result.push({
+        id: `corridor-${activeCorridor.code}`,
+        positions: activeCorridor.path.map(([lat, lng]) => [lat, lng] as [number, number]),
+        color: "#8a5a10",
+        weight: 4,
+        opacity: 0.75,
+        dashArray: "8 8",
+      });
+    }
     routes.forEach((route, index) => {
       if (index === selectedIndex) return;
       result.push({
@@ -258,7 +381,7 @@ export function JourneyPlanner() {
       });
     }
     return result;
-  }, [routes, selectedIndex, selectedRoute, origin, destination, mode]);
+  }, [routes, selectedIndex, selectedRoute, origin, destination, mode, activeCorridor, overlayOn, showCorridors]);
 
   const markers = useMemo<MapMarker[]>(() => {
     const result: MapMarker[] = [];
@@ -270,11 +393,18 @@ export function JourneyPlanner() {
         lng: item.lng,
         glyph: item.glyph,
         tone: item.tone,
-        kind: "dot",
-        zIndexOffset: 100,
+        kind: item.kind === "corridor" ? "pin" : "dot",
+        zIndexOffset: item.kind === "corridor" ? 220 : 100,
         popup: {
           title: item.title,
-          meta: item.kind === "hazard" ? "Synthetic hazard" : item.kind === "report" ? "Demo community observation" : "Synthetic facility",
+          meta:
+            item.kind === "hazard"
+              ? "Synthetic hazard"
+              : item.kind === "report"
+                ? "Demo community observation"
+                : item.kind === "facility"
+                  ? "Synthetic facility"
+                  : "Synthetic corridor context",
           body: (
             <>
               <div>{item.body}</div>
@@ -311,15 +441,26 @@ export function JourneyPlanner() {
   }, [filteredContext, origin, destination]);
 
   const bounds = useMemo<[[number, number], [number, number]] | null>(() => {
-    if (coords) {
-      const routeBound = routeBounds(coords);
-      if (routeBound) {
-        // Include corridor context softly within bounds.
-        return [
-          [routeBound[0][0] - 0.015, routeBound[0][1] - 0.015],
-          [routeBound[1][0] + 0.015, routeBound[1][1] + 0.015],
-        ];
+    const points: [number, number][] = [];
+    if (coords) points.push(...toLatLngs(coords));
+    if (activeCorridor && overlayOn && showCorridors) {
+      for (const [lat, lng] of activeCorridor.path) points.push([lat, lng]);
+    }
+    if (points.length > 0) {
+      let minLat = Infinity;
+      let maxLat = -Infinity;
+      let minLng = Infinity;
+      let maxLng = -Infinity;
+      for (const [lat, lng] of points) {
+        if (lat < minLat) minLat = lat;
+        if (lat > maxLat) maxLat = lat;
+        if (lng < minLng) minLng = lng;
+        if (lng > maxLng) maxLng = lng;
       }
+      return [
+        [minLat - 0.02, minLng - 0.02],
+        [maxLat + 0.02, maxLng + 0.02],
+      ];
     }
     if (origin && destination) {
       return [
@@ -328,11 +469,11 @@ export function JourneyPlanner() {
       ];
     }
     return null;
-  }, [coords, origin, destination]);
+  }, [coords, origin, destination, activeCorridor, overlayOn, showCorridors]);
 
   const mapCenter: [number, number] = origin ? [origin.lat, origin.lng] : [31.5204, 74.3587];
-  const mapBoundsKey = `${selectedIndex}-${mode}-${routes.length}-${overlayOn}`;
-  const viewKey = `journey-${selectedIndex}-${routes.length}-${mode}-${origin?.id}-${destination?.id}`;
+  const mapBoundsKey = `${selectedIndex}-${mode}-${routes.length}-${overlayOn}-${activeCorridor?.code ?? "none"}`;
+  const viewKey = `journey-${selectedIndex}-${routes.length}-${mode}-${origin?.id}-${destination?.id}-${activeCorridor?.code ?? "none"}`;
 
   const hazardCount = contextItems.filter((c) => c.kind === "hazard").length;
   const reportCount = contextItems.filter((c) => c.kind === "report").length;
@@ -373,6 +514,15 @@ export function JourneyPlanner() {
       distance_m: selectedRoute.distance,
     });
     router.push(`/ride-safety?id=${encodeURIComponent(id)}`);
+  };
+
+  const applyCampusPair = (pair: (typeof campusPairs)[number]) => {
+    setOrigin(pair.from);
+    setDestination(pair.to);
+    setRoutes([]);
+    setError(null);
+    setSaveNote(null);
+    void fetchRoutes(pair.from, pair.to, mode);
   };
 
   return (
@@ -489,6 +639,25 @@ export function JourneyPlanner() {
                   </button>
                 ))}
               </div>
+              {campusPairs.length > 0 && (
+                <div className="mt-2.5">
+                  <p className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-inkMuted">Campus hops (reference places)</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {campusPairs.map((pair) => (
+                      <button
+                        key={pair.label}
+                        type="button"
+                        onClick={() => applyCampusPair(pair)}
+                        className="rounded-pill border border-line bg-white px-2.5 py-1 text-[11px] font-semibold text-inkSoft transition hover:border-teal/40 hover:text-teal"
+                        title={pair.note}
+                      >
+                        {pair.label}
+                      </button>
+                    ))}
+                  </div>
+                  <p className="mt-1 text-[10px] leading-relaxed text-inkMuted">Campus names/locations are public-reference records for routing demo only — no safety claim.</p>
+                </div>
+              )}
             </div>
           </Card>
 
@@ -621,14 +790,19 @@ export function JourneyPlanner() {
                 <span className="pointer-events-auto inline-flex items-center gap-1.5 rounded-pill border border-line bg-paper/95 px-2.5 py-1 text-[11px] font-semibold text-ink shadow-soft">
                   <Icon name="route" className="h-3.5 w-3.5 text-emerald" />
                   {selectedRoute
-                    ? `${formatDistanceMeters(selectedRoute.distance)} · ${formatDurationSeconds(selectedRoute.duration)}`
+                    ? `${formatDistanceMeters(selectedRoute.distance)} • ${formatDurationSeconds(selectedRoute.duration)}`
                     : "Route preview"}
                 </span>
+                {activeCorridor && showCorridors && overlayOn && (
+                  <span className="pointer-events-auto inline-flex items-center gap-1.5 rounded-pill border border-marigold/30 bg-marigold-soft/90 px-2.5 py-1 text-[11px] font-semibold text-marigold-deep shadow-soft">
+                    <Icon name="flag" className="h-3.5 w-3.5" />
+                    {activeCorridor.short_label} (synthetic)
+                  </span>
+                )}
                 <SyntheticBadge label="Overlay synthetic" />
-              </div>
-            </div>
+              </div>            </div>
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line/70 bg-white/60 px-4 py-3 text-[11px] text-inkMuted">
-              <span>Tiles © OpenStreetMap contributors &amp; CARTO · Routing © OpenStreetMap contributors / routing.openstreetmap.de</span>
+              <span>Tiles © OpenStreetMap contributors · Routing © OpenStreetMap contributors / routing.openstreetmap.de</span>
               <span className="inline-flex items-center gap-1.5 font-semibold text-inkSoft">
                 <Icon name="alert" className="h-3.5 w-3.5 text-marigold-deep" />
                 Overlay items: 1.5 km corridor
