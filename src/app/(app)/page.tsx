@@ -102,7 +102,7 @@ export default function DashboardPage() {
       {/* Stats */}
       <section aria-label="Workspace at a glance">
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <StatCard label="Synthetic records loaded" value={totalRecords} hint="Nine fictional datasets, validated at load time" icon="database" tone="emerald" />
+          <StatCard label="Demo records loaded" value={totalRecords} hint="Twelve validated datasets, safety content synthetic" icon="database" tone="emerald" />
           <StatCard label="Demo observations approved" value={approvedPoints.length} suffix={`/ ${state.reports.length}`} hint="Fictional points shown on the safety map layer" icon="map" tone="teal" delay={0.05} />
           <StatCard label="Open assistance scenarios" value={activeAssistance} hint="Simulated requests awaiting or in demo progress" icon="heart" tone="marigold" delay={0.1} />
           <StatCard label="Unread notifications" value={unread} suffix={`/ ${state.notifications.length}`} hint={activeRides > 0 ? `${activeRides} simulated Safe Arrival session active` : "Seeded synthetic demo notifications"} icon="bell" tone="rose" delay={0.15} />
@@ -188,7 +188,7 @@ export default function DashboardPage() {
               <SyntheticBadge className="mb-3" />
               <h3 className="font-display text-xl font-semibold text-ink">Lahore city scenario explorer</h3>
               <p className="mt-1.5 text-[13px] leading-relaxed text-inkSoft">
-                48 fictional observations across six categories, paired with illustrative map points and time-of-day windows.
+                96 fictional observations across six categories, paired with illustrative map points and time-of-day windows.
               </p>
               <div className="mt-4 flex flex-wrap gap-1.5">
                 {(Object.keys(DEMO_CATEGORY_LABELS) as Array<keyof typeof DEMO_CATEGORY_LABELS>).map((key) => (

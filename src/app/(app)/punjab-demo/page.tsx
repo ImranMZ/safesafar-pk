@@ -3,7 +3,7 @@ import { ScenarioExplorer } from "@/components/scenario-explorer";
 
 export const metadata: Metadata = {
   title: "Punjab district explorer",
-  description: "Explore 144 fictional scenarios, 240 hazard scenarios, and 96 synthetic facilities across 12 Punjab districts.",
+  description: "Explore 288 fictional scenarios, 480 hazard scenarios, 240 corridor hotspots and 180 synthetic facilities across 12 Punjab districts.",
 };
 
 export default function PunjabDemoPage() {

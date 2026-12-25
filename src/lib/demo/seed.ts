@@ -213,6 +213,13 @@ export function createSeedState(universe: SyntheticUniverse): WorkspaceState {
     { id: "SS-TEAM-06", name: "Sana Ahmed (demo)", email: "sana@demo.safesafar.pk", role: "resident", city_code: "MUL", unit_id: null, synthetic: true },
   ];
 
+  const unitDuty: Record<string, boolean> = {};
+  for (const [index, unit] of universe.patrolUnits.entries()) {
+    if (unit.id === "SS-UNIT-01" || index % 3 === 0) {
+      unitDuty[unit.id] = true;
+    }
+  }
+
   return {
     version: 1,
     signedIn: true,
@@ -225,7 +232,7 @@ export function createSeedState(universe: SyntheticUniverse): WorkspaceState {
     notifications,
     audit,
     team,
-    unitDuty: { "SS-UNIT-01": true },
+    unitDuty,
     prefs: { reduceMotion: false },
   };
 }

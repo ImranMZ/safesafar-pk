@@ -110,10 +110,70 @@ create index if not exists ss_hazards_city_idx on public.ss_hazards (city_code);
 create index if not exists ss_hazards_category_idx on public.ss_hazards (category);
 create index if not exists ss_hazards_severity_idx on public.ss_hazards (severity);
 
-comment on table public.ss_hazards is 'SYNTHETIC HAZARD DATA — not a real hazard, report, or incident. Version safety-punjab-1.0.0. Never use for safety scoring.';
+comment on table public.ss_hazards is 'SYNTHETIC HAZARD DATA — not a real hazard, report, or incident. Version safety-punjab-2.0.0. Never use for safety scoring.';
 
 -- ---------------------------------------------------------------------------
--- 4. Exhibition records
+-- 4. Approximate corridors, synthetic hotspots, and reference places
+-- ---------------------------------------------------------------------------
+
+create table if not exists public.ss_corridors (
+  id text primary key,
+  code text not null unique,
+  label text not null,
+  road_label text,
+  district_codes text[] not null default '{}',
+  payload jsonb not null,
+  synthetic boolean not null default true check (synthetic = true),
+  dataset_version text not null,
+  seeded_at timestamptz not null default now()
+);
+
+create index if not exists ss_corridors_code_idx on public.ss_corridors (code);
+
+comment on table public.ss_corridors is 'SYNTHETIC CORRIDOR ANALYSIS — approximate public-reference road alignments for demo routing only. Not live routes or incident maps.';
+
+create table if not exists public.ss_corridor_hotspots (
+  id text primary key,
+  corridor_code text not null,
+  district_code text,
+  category text not null,
+  severity text not null,
+  latitude double precision not null check (latitude between 23 and 38),
+  longitude double precision not null check (longitude between 60 and 78),
+  payload jsonb not null,
+  synthetic boolean not null default true check (synthetic = true),
+  dataset_version text not null,
+  seeded_at timestamptz not null default now()
+);
+
+create index if not exists ss_corridor_hotspots_corridor_idx on public.ss_corridor_hotspots (corridor_code);
+create index if not exists ss_corridor_hotspots_district_idx on public.ss_corridor_hotspots (district_code);
+
+comment on table public.ss_corridor_hotspots is 'SYNTHETIC CORRIDOR HOTSPOTS — generated demo context, not real incidents or road safety ratings.';
+
+create table if not exists public.ss_points_of_interest (
+  id text primary key,
+  name text not null,
+  category text not null,
+  city_code text not null,
+  latitude double precision not null check (latitude between 23 and 38),
+  longitude double precision not null check (longitude between 60 and 78),
+  data_basis text not null default 'public_reference_landmark',
+  safety_content text not null default 'none' check (safety_content = 'none'),
+  aliases text[] not null default '{}',
+  payload jsonb not null,
+  synthetic boolean not null default true check (synthetic = true),
+  dataset_version text not null,
+  seeded_at timestamptz not null default now()
+);
+
+create index if not exists ss_points_of_interest_city_idx on public.ss_points_of_interest (city_code);
+create index if not exists ss_points_of_interest_category_idx on public.ss_points_of_interest (category);
+
+comment on table public.ss_points_of_interest is 'PUBLIC REFERENCE PLACES — name and approximate location only. No safety, crime, incident, or rating data. The synthetic flag marks demo-layer provenance, not a claim that the place is fictional.';
+
+-- ---------------------------------------------------------------------------
+-- 5. Exhibition records
 -- ---------------------------------------------------------------------------
 
 create table if not exists public.ss_exhibition (
@@ -136,7 +196,7 @@ create index if not exists ss_exhibition_scenario_idx on public.ss_exhibition (s
 comment on table public.ss_exhibition is 'SYNTHETIC EXHIBITION DATA — not a real person, event, facility, patrol, request, or location.';
 
 -- ---------------------------------------------------------------------------
--- 5. Facilities
+-- 6. Facilities
 -- ---------------------------------------------------------------------------
 
 create table if not exists public.ss_facilities (
@@ -157,7 +217,7 @@ create index if not exists ss_facilities_category_idx on public.ss_facilities (c
 comment on table public.ss_facilities is 'SYNTHETIC FACILITIES — not real hospitals, police stations, pharmacies, or rescue stations. Phone values are null by design.';
 
 -- ---------------------------------------------------------------------------
--- 6. Patrol units
+-- 7. Patrol units
 -- ---------------------------------------------------------------------------
 
 create table if not exists public.ss_patrol_units (
@@ -167,6 +227,10 @@ create table if not exists public.ss_patrol_units (
   status text,
   officer_name text,
   vehicle text,
+  vehicle_type text,
+  shift text,
+  corridor_code text,
+  patrol_kind text,
   payload jsonb not null,
   synthetic boolean not null default true check (synthetic = true),
   dataset_version text not null,
@@ -178,7 +242,7 @@ create index if not exists ss_patrol_units_city_idx on public.ss_patrol_units (c
 comment on table public.ss_patrol_units is 'SYNTHETIC PATROL UNITS — not real officers, vehicles, or deployments.';
 
 -- ---------------------------------------------------------------------------
--- 7. Notifications
+-- 8. Notifications
 -- ---------------------------------------------------------------------------
 
 create table if not exists public.ss_notifications (
@@ -194,7 +258,7 @@ create table if not exists public.ss_notifications (
 comment on table public.ss_notifications is 'SYNTHETIC NOTIFICATIONS — demo content only.';
 
 -- ---------------------------------------------------------------------------
--- 8. Read-only grants + row level security
+-- 9. Read-only grants + row level security
 -- ---------------------------------------------------------------------------
 
 do $$
@@ -207,8 +271,11 @@ declare
     'ss_punjab_scenarios',
     'ss_punjab_map_points',
     'ss_hazards',
+    'ss_corridors',
+    'ss_corridor_hotspots',
     'ss_exhibition',
     'ss_facilities',
+    'ss_points_of_interest',
     'ss_patrol_units',
     'ss_notifications'
   ];

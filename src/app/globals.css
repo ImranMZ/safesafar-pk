@@ -212,6 +212,9 @@ body {
   animation: marker-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 .ss-patrol--standby { background: #6b7a71; }
+.ss-patrol--bike { border-radius: 50%; }
+.ss-patrol--car { border-radius: 12px 12px 15px 15px; }
+.ss-patrol--van { border-radius: 9px; }
 .ss-patrol-ring {
   position: absolute;
   inset: -6px;

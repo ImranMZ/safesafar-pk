@@ -24,7 +24,7 @@ const CONSOLE_LINKS: { href: string; label: string; icon: IconName; body: string
   { href: "/admin/patrol", label: "Patrol board", icon: "map", body: "Animated synthetic units and on-duty toggles." },
   { href: "/admin/team", label: "Team", icon: "users", body: "Fictional roster of admins, moderators, officers, residents." },
   { href: "/admin/audit", label: "Audit log", icon: "file", body: "Searchable record of every simulated browser action." },
-  { href: "/admin/data", label: "Data console", icon: "database", body: "Read-only inspector for the nine synthetic datasets." },
+  { href: "/admin/data", label: "Data console", icon: "database", body: "Read-only inspector for the twelve demo datasets." },
   { href: "/admin/scoring", label: "Scoring gates", icon: "target", body: "Readiness gates and the no-safety-score boundary." },
   { href: "/admin/health", label: "System health", icon: "activity", body: "Runtime checks and optional live-service probes." },
 ];

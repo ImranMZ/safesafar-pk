@@ -224,8 +224,8 @@ export function ScenarioExplorer({ variant }: { variant: "city" | "punjab" }) {
         urdu={isCity ? "شہری منظرنامے" : "پنجاب کے اضلاع"}
         description={
           isCity
-            ? "48 fictional Lahore city-context scenarios across six categories and four demo areas. Filter by category or time-of-day illustration, then open a scenario to read its generated narrative."
-            : "144 fictional scenarios spread evenly across 12 Punjab districts, joined with 240 hazard scenarios and 96 synthetic facilities. Pick a district or explore all of Punjab on the map."
+            ? "96 fictional Lahore city-context scenarios across six categories and four demo areas. Filter by category or time-of-day illustration, then open a scenario to read its generated narrative."
+            : "288 fictional scenarios spread evenly across 12 Punjab districts, joined with 480 hazard scenarios, 240 corridor hotspots, 180 synthetic facilities and 288 reference places. Pick a district or explore all of Punjab on the map."
         }
         icon={isCity ? "building" : "globe"}
         actions={
@@ -251,7 +251,7 @@ export function ScenarioExplorer({ variant }: { variant: "city" | "punjab" }) {
         <StatCard
           label={isCity ? "City scenarios" : "Punjab scenarios"}
           value={scenarios.length}
-          hint={isCity ? "48 generated narratives for Lahore context" : "12 per district across 12 districts"}
+          hint={isCity ? "96 generated narratives for Lahore context" : "24 per district across 12 districts"}
           icon={isCity ? "building" : "globe"}
           tone="emerald"
         />
@@ -553,7 +553,7 @@ export function ScenarioExplorer({ variant }: { variant: "city" | "punjab" }) {
               </div>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line/70 bg-white/60 px-4 py-3 text-[11px] text-inkMuted">
-              <span>Map tiles © OpenStreetMap contributors &amp; CARTO · Points are generated near district centres.</span>
+              <span>Map tiles © OpenStreetMap contributors · Points are generated near district centres.</span>
               <span>Showing {focusEntry ? 1 : markers.length} of {filtered.length}</span>
             </div>
           </Card>

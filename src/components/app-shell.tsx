@@ -350,7 +350,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
           </div>
           <p className="mt-3 text-[11px] leading-relaxed text-inkMuted/80">
-            SafeSafar is not an emergency service. In a real emergency in Pakistan call Rescue 1122, Police 15, or Edhi 115. Map tiles © OpenStreetMap contributors and CARTO; geocoding and routing use public OpenStreetMap services. All app records and user actions are synthetic.
+            SafeSafar is not an emergency service. In a real emergency in Pakistan call Rescue 1122, Police 15, or Edhi 115. Map tiles © OpenStreetMap contributors; geocoding and routing use public OpenStreetMap services. All app records and user actions are synthetic.
           </p>
         </footer>
       </div>

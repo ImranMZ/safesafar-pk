@@ -9,6 +9,8 @@ export type MapMarker = {
   glyph?: string;
   tone?: MapTone;
   kind?: "pin" | "dot" | "patrol";
+  /** Distinguishes simulated patrol vehicle glyphs in the shared icon cache. */
+  vehicle?: "bike" | "car" | "van";
   pulse?: boolean;
   popup?: {
     title: string;
@@ -45,4 +47,5 @@ export type MapViewProps = {
   showZoomControls?: boolean;
   minZoom?: number;
   maxZoom?: number;
+  attributionPrefix?: string;
 };

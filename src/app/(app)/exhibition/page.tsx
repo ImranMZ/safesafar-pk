@@ -83,10 +83,10 @@ export default function ExhibitionPage() {
   return (
     <div>
       <PageHeader
-        kicker="Exhibition · 10 scenarios × 10 workflow groups"
+        kicker="Exhibition · 12 scenarios × 12 workflow groups"
         title="Exhibition walkthrough"
         urdu="نمائش"
-        description="A curated exhibition of 100 fictional workflow records: journey planning, ride safety, SOS previews, facilities, assistance, patrol, community, moderation, notifications, and admin. Follow the linked records to see how a feature story connects end to end."
+        description="A curated exhibition of 144 fictional workflow records: journey planning, ride safety, SOS previews, facilities, assistance, patrol, community, moderation, notifications, admin, corridors, and places. Follow the linked records to see how a feature story connects end to end."
         icon="layers"
         actions={
           <>
@@ -101,8 +101,8 @@ export default function ExhibitionPage() {
       />
 
       <div className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Exhibition records" value={records.length} hint="Ten workflow groups, ten scenario threads" icon="layers" tone="emerald" />
-        <StatCard label="Journey threads" value={scenarioOptions.length} hint="Each thread links ten fictional records" icon="flag" tone="teal" delay={0.05} />
+        <StatCard label="Exhibition records" value={records.length} hint="Twelve workflow groups, twelve scenario threads" icon="layers" tone="emerald" />
+        <StatCard label="Journey threads" value={scenarioOptions.length} hint="Each thread links twelve fictional records" icon="flag" tone="teal" delay={0.05} />
         <StatCard label="Filtered records" value={filtered.length} hint={hasFilters ? "Matching the current filters" : "All exhibition records"} icon="eye" tone="marigold" delay={0.1} />
         <StatCard label="Linked records on selection" value={selectedRelated.length} hint={selected ? `Related to ${selected.id}` : "Select a record to inspect links"} icon="activity" tone="rose" delay={0.15} />
       </div>

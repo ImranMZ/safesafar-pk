@@ -609,7 +609,7 @@ export function RideSafetyClient() {
               )}
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line/70 bg-white/60 px-4 py-3 text-[11px] text-inkMuted">
-              <span>Map tiles © OpenStreetMap contributors &amp; CARTO · Marker position is calculated from simulated progress, never from a device.</span>
+              <span>Map tiles © OpenStreetMap contributors · Marker position is calculated from simulated progress, never from a device.</span>
             </div>
           </Card>
 

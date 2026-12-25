@@ -221,7 +221,7 @@ export default function AdminHealthPage() {
 
       <div className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Runtime checks passing" value={successful} suffix={`/ ${runtimeChecks.length}`} hint={healthy ? "Synthetic core is healthy" : "See failing checks below"} icon="shield" tone={healthy ? "emerald" : "rose"} />
-        <StatCard label="Synthetic records loaded" value={totalRecords} hint="Across nine datasets" icon="database" tone="teal" delay={0.05} />
+        <StatCard label="Demo records loaded" value={totalRecords} hint="Across twelve datasets" icon="database" tone="teal" delay={0.05} />
         <StatCard label="Dataset version" value={Number(meta?.version.split(".")[0] ?? 0)} suffix={`.${meta?.version.split(".").slice(1).join(".") ?? "0"}`} hint={`Seed ${meta?.seed ?? "—"} · generated ${meta?.generated_at ?? "—"}`} icon="layers" tone="marigold" delay={0.1} />
         <StatCard label="Workspace size" value={Math.max(1, Math.round(storedBytes / 1024))} suffix="KB" hint={hydrated && storageAvailable ? "Persisted in localStorage" : "In-memory only"} icon="file" tone="rose" delay={0.15} />
       </div>
@@ -298,7 +298,7 @@ export default function AdminHealthPage() {
               })}
             </ul>
             <div className="border-t border-line/70 bg-white/60 px-4 py-2.5 text-[11px] leading-relaxed text-inkMuted sm:px-5">
-              Maps use CARTO / OpenStreetMap tiles directly from the browser. Place search and routing are proxied through this app&apos;s own API
+              Maps use OpenStreetMap tiles directly from the browser. Place search and routing are proxied through this app&apos;s own API
               routes with rate limiting, caching, and offline fallbacks. None of these services are required for the synthetic explorers.
             </div>
           </Card>
@@ -317,7 +317,7 @@ export default function AdminHealthPage() {
               {[
                 { name: "Synthetic datasets", role: "Bundled JSON — always available", tone: "leaf" as const },
                 { name: "Demo workspace", role: "Browser localStorage — no backend", tone: "leaf" as const },
-                { name: "Map tiles", role: "CARTO light / OpenStreetMap — needs internet", tone: "marigold" as const },
+                { name: "Map tiles", role: "OpenStreetMap — needs internet", tone: "marigold" as const },
                 { name: "Place search", role: "Nominatim → Photon → synthetic places", tone: "marigold" as const },
                 { name: "Route planning", role: "OSM routing → illustrative straight line", tone: "marigold" as const },
                 { name: "Supabase (optional)", role: "Read-only mirror; never required at runtime", tone: "sand" as const },

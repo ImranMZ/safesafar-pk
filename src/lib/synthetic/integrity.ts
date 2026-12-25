@@ -4,18 +4,24 @@ import cityMapPointsJson from "@/data/synthetic/city-map-points.json";
 import punjabScenariosJson from "@/data/synthetic/punjab-scenarios.json";
 import punjabMapPointsJson from "@/data/synthetic/punjab-map-points.json";
 import hazardsJson from "@/data/synthetic/hazards.json";
+import corridorsJson from "@/data/synthetic/corridors.json";
+import corridorHotspotsJson from "@/data/synthetic/corridor-hotspots.json";
 import exhibitionJson from "@/data/synthetic/exhibition.json";
 import facilitiesJson from "@/data/synthetic/facilities.json";
+import pointsOfInterestJson from "@/data/synthetic/points-of-interest.json";
 import patrolUnitsJson from "@/data/synthetic/patrol-units.json";
 import notificationsJson from "@/data/synthetic/notifications.json";
 import type {
   CityScenario,
+  CorridorHotspot,
+  CorridorRecord,
   DatasetMeta,
   ExhibitionRecord,
   FacilityRecord,
   HazardRecord,
   MapPoint,
   PatrolUnit,
+  PointOfInterest,
   SyntheticNotification,
   SyntheticUniverse,
 } from "./types";
@@ -36,8 +42,11 @@ function buildUniverse(): IntegrityResult {
   const punjabScenarios = punjabScenariosJson as unknown as CityScenario[];
   const punjabMapPoints = punjabMapPointsJson as unknown as MapPoint[];
   const hazards = hazardsJson as unknown as HazardRecord[];
+  const corridors = corridorsJson as unknown as CorridorRecord[];
+  const corridorHotspots = corridorHotspotsJson as unknown as CorridorHotspot[];
   const exhibition = exhibitionJson as unknown as ExhibitionRecord[];
   const facilities = facilitiesJson as unknown as FacilityRecord[];
+  const pointsOfInterest = pointsOfInterestJson as unknown as PointOfInterest[];
   const patrolUnits = patrolUnitsJson as unknown as PatrolUnit[];
   const notifications = notificationsJson as unknown as SyntheticNotification[];
 
@@ -48,8 +57,11 @@ function buildUniverse(): IntegrityResult {
     punjab_scenarios: punjabScenarios.length,
     punjab_map_points: punjabMapPoints.length,
     hazards: hazards.length,
+    corridors: corridors.length,
+    corridor_hotspots: corridorHotspots.length,
     exhibition: exhibition.length,
     facilities: facilities.length,
+    points_of_interest: pointsOfInterest.length,
     patrol_units: patrolUnits.length,
     notifications: notifications.length,
   };
@@ -72,8 +84,11 @@ function buildUniverse(): IntegrityResult {
   checkRows(cityScenarios, "city scenario", d.record, "test_only");
   checkRows(punjabScenarios, "punjab scenario", d.record, "test_only");
   checkRows(hazards, "hazard", d.hazard, "synthetic_only");
+  checkRows(corridors, "corridor", d.corridor, "synthetic_analysis");
+  checkRows(corridorHotspots, "corridor hotspot", d.corridorHotspot, "synthetic_only");
   checkRows(exhibition, "exhibition", d.exhibition, "exhibition_only");
   checkRows(facilities, "facility", d.facility, "synthetic_only");
+  checkRows(pointsOfInterest, "reference place", d.poi, "reference_only");
   checkRows(patrolUnits, "patrol unit", d.patrol, "synthetic_only");
 
   const cityIds = new Set(cityScenarios.map((s) => s.id));
@@ -91,6 +106,23 @@ function buildUniverse(): IntegrityResult {
   }
   for (const facility of facilities) {
     if (!inPakistan(facility.latitude, facility.longitude)) errors.push(`Facility ${facility.id} is outside Pakistan bounds.`);
+  }
+  const corridorCodes = new Set(corridors.map((corridor) => corridor.code));
+  for (const corridor of corridors) {
+    if (!Array.isArray(corridor.path) || corridor.path.length < 3) errors.push(`Corridor ${corridor.id} needs at least three waypoints.`);
+    for (const [lat, lng] of corridor.path ?? []) {
+      if (!inPakistan(lat, lng)) errors.push(`Corridor ${corridor.id} has a point outside Pakistan bounds.`);
+    }
+  }
+  for (const hotspot of corridorHotspots) {
+    if (!corridorCodes.has(hotspot.corridor_code)) errors.push(`Corridor hotspot ${hotspot.id} references a missing corridor.`);
+    if (!inPakistan(hotspot.latitude, hotspot.longitude)) errors.push(`Corridor hotspot ${hotspot.id} is outside Pakistan bounds.`);
+  }
+  for (const place of pointsOfInterest) {
+    if (!inPakistan(place.latitude, place.longitude)) errors.push(`Reference place ${place.id} is outside Pakistan bounds.`);
+    if (place.data_basis !== "public_reference_landmark" || place.safety_content !== "none") {
+      errors.push(`Reference place ${place.id} must carry no safety content.`);
+    }
   }
   const exhibitionIds = new Set(exhibition.map((record) => record.id));
   for (const record of exhibition) {
@@ -110,8 +142,11 @@ function buildUniverse(): IntegrityResult {
       punjabScenarios,
       punjabMapPoints,
       hazards,
+      corridors,
+      corridorHotspots,
       exhibition,
       facilities,
+      pointsOfInterest,
       patrolUnits,
       notifications,
     },

@@ -1,6 +1,6 @@
 {
-  "name": "SafeSafar Synthetic Universe",
-  "version": "1.0.0",
+  "name": "SafeSafar Synthetic Universe 2.0",
+  "version": "2.0.0",
   "generated_at": "2026-12-21",
   "seed": 20261221,
   "synthetic": true,
@@ -97,18 +97,24 @@
     "facility": "SYNTHETIC FACILITY — NOT A REAL HOSPITAL, POLICE STATION, PHARMACY OR RESCUE STATION",
     "exhibition": "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION",
     "patrol": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
-    "notification": "SYNTHETIC NOTIFICATION — DEMO CONTENT"
+    "notification": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
+    "corridor": "SYNTHETIC CORRIDOR ANALYSIS — APPROXIMATE PUBLIC REFERENCE ALIGNMENT, NOT A LIVE ROUTE OR INCIDENT MAP",
+    "corridorHotspot": "SYNTHETIC CORRIDOR HOTSPOT — NOT A REAL INCIDENT OR SAFETY RATING",
+    "poi": "PUBLIC REFERENCE PLACE — NAME AND APPROXIMATE LOCATION ONLY; ALL SAFESAFAR SAFETY CONTENT IS SYNTHETIC"
   },
   "record_counts": {
-    "city_scenarios": 48,
-    "city_map_points": 48,
-    "punjab_scenarios": 144,
-    "punjab_map_points": 144,
-    "hazards": 240,
-    "exhibition": 100,
-    "facilities": 96,
-    "patrol_units": 8,
-    "notifications": 20
+    "city_scenarios": 96,
+    "city_map_points": 96,
+    "punjab_scenarios": 288,
+    "punjab_map_points": 288,
+    "hazards": 480,
+    "corridors": 12,
+    "corridor_hotspots": 240,
+    "facilities": 180,
+    "points_of_interest": 288,
+    "patrol_units": 72,
+    "exhibition": 144,
+    "notifications": 30
   },
   "permitted_use": [
     "development",

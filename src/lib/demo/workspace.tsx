@@ -149,11 +149,11 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<WorkspaceState>(seed);
   const [hydrated, setHydrated] = useState(false);
   const [storageAvailable, setStorageAvailable] = useState(true);
-  const hydratedRef = useRef(false);
+  // "pending" means we've loaded from storage but must not persist the pre-hydration seed state.
+  const persistRef = useRef<false | "pending" | true>(false);
 
   useEffect(() => {
     const loaded = loadStoredState(seed);
-    setState(loaded.state);
     // Probe localStorage write access once.
     try {
       const probe = "__safesafar_probe__";
@@ -162,13 +162,19 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     } catch {
       setStorageAvailable(false);
     }
-    hydratedRef.current = true;
+    persistRef.current = "pending";
+    setState(loaded.state);
     setHydrated(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [seed]);
 
   useEffect(() => {
-    if (!hydratedRef.current) return;
+    if (persistRef.current === false) return;
+    if (persistRef.current === "pending") {
+      // Skip the render triggered by hydration itself so we don't overwrite a stored session with the seed.
+      persistRef.current = true;
+      return;
+    }
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {

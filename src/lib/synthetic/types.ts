@@ -93,7 +93,9 @@ export type ExhibitionGroup =
   | "community"
   | "moderation"
   | "notification"
-  | "admin";
+  | "admin"
+  | "corridor"
+  | "place";
 
 export type ExhibitionRecord = {
   id: string;
@@ -136,6 +138,9 @@ export type FacilityRecord = {
   dataset_version: string;
 };
 
+export type PatrolVehicleType = "bike" | "car" | "van";
+export type Shift = "morning" | "day" | "evening" | "night";
+
 export type PatrolUnit = {
   id: string;
   call_sign: string;
@@ -143,6 +148,10 @@ export type PatrolUnit = {
   city_label: string;
   officer_name: string;
   vehicle: string;
+  vehicle_type: PatrolVehicleType;
+  shift: Shift;
+  corridor_code: string | null;
+  patrol_kind: "district" | "intercity";
   status: "on_duty" | "standby";
   base_lat: number;
   base_lng: number;
@@ -152,6 +161,66 @@ export type PatrolUnit = {
   publication_status: "synthetic_only";
   disclaimer: string;
   dataset_version: string;
+};
+
+export type CorridorRecord = {
+  id: string;
+  code: string;
+  dataset_version: string;
+  synthetic: true;
+  data_basis: "approximate_public_reference_alignment";
+  publication_status: "synthetic_analysis";
+  label: string;
+  short_label: string;
+  road_label: string;
+  district_codes: string[];
+  waypoints: { name: string; lat: number; lng: number }[];
+  path: [number, number][];
+  disclaimer: string;
+  note: string;
+};
+
+export type CorridorHotspot = {
+  id: string;
+  dataset_version: string;
+  synthetic: true;
+  publication_status: "synthetic_only";
+  corridor_code: string;
+  corridor_id: string;
+  district_code: string;
+  latitude: number;
+  longitude: number;
+  corridor_km_marker: number;
+  category: DemoCategory;
+  severity: Severity;
+  time_window: TimeWindow;
+  title: string;
+  description: string;
+  source_label: string;
+  disclaimer: string;
+};
+
+export type PoiCategory = "university" | "landmark" | "transit" | "market" | "park" | "civic" | "hospital";
+
+export type PointOfInterest = {
+  id: string;
+  dataset_version: string;
+  synthetic: true;
+  publication_status: "reference_only";
+  data_basis: "public_reference_landmark";
+  safety_content: "none";
+  name: string;
+  category: PoiCategory;
+  category_label: string;
+  glyph: string;
+  city_code: string;
+  city_label: string;
+  latitude: number;
+  longitude: number;
+  aliases: string[];
+  source_label: string;
+  disclaimer: string;
+  note: string;
 };
 
 export type SyntheticNotification = {
@@ -180,9 +249,12 @@ export type DatasetMeta = {
     punjab_scenarios: number;
     punjab_map_points: number;
     hazards: number;
-    exhibition: number;
+    corridors: number;
+    corridor_hotspots: number;
     facilities: number;
+    points_of_interest: number;
     patrol_units: number;
+    exhibition: number;
     notifications: number;
   };
   permitted_use: string[];
@@ -197,8 +269,11 @@ export type SyntheticUniverse = {
   punjabScenarios: CityScenario[];
   punjabMapPoints: MapPoint[];
   hazards: HazardRecord[];
+  corridors: CorridorRecord[];
+  corridorHotspots: CorridorHotspot[];
   exhibition: ExhibitionRecord[];
   facilities: FacilityRecord[];
+  pointsOfInterest: PointOfInterest[];
   patrolUnits: PatrolUnit[];
   notifications: SyntheticNotification[];
 };

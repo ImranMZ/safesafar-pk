@@ -363,7 +363,7 @@ export default function SavedPage() {
               </div>
             </div>
             <div className="border-t border-line/70 bg-white/60 px-4 py-3 text-[11px] text-inkMuted">
-              Map tiles © OpenStreetMap contributors &amp; CARTO · Saved geometry is rendered as stored in your browser.
+              Map tiles © OpenStreetMap contributors · Saved geometry is rendered as stored in your browser.
             </div>
           </Card>
 

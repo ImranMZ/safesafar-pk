@@ -24,16 +24,21 @@ import {
   FACILITY_CATEGORIES,
   HAZARD_CATEGORIES,
   HAZARD_CATEGORY_GLYPH,
+  POI_CATEGORIES,
+  POI_CATEGORY_LABELS,
   REPORT_CATEGORIES,
   REPORT_CATEGORY_LABELS,
   SEVERITY_LABELS,
   SEVERITY_TONE,
+  SHIFT_LABELS,
   TIME_WINDOW_LABELS,
+  VEHICLE_TYPE_GLYPHS,
+  VEHICLE_TYPE_LABELS,
 } from "@/lib/catalog";
-import type { DemoCategory, HazardCategory, Severity, TimeWindow } from "@/lib/synthetic/types";
+import type { DemoCategory, HazardCategory, PatrolVehicleType, PoiCategory, Severity, Shift, TimeWindow } from "@/lib/synthetic/types";
 import type { PlaceOption } from "@/lib/places";
 
-type LayerKey = "scenarios" | "hazards" | "facilities" | "reports";
+type LayerKey = "scenarios" | "hazards" | "facilities" | "reports" | "corridors" | "places" | "patrols";
 type ScenarioSource = "punjab" | "city";
 
 type RenderedMarker = MapMarker & {
@@ -63,6 +68,14 @@ const DEMO_GLYPH: Record<DemoCategory, string> = {
 const FACILITY_TONE: Record<string, MapTone> = { hospital: "rose", police: "sky", pharmacy: "leaf", rescue: "marigold" };
 const FACILITY_GLYPH: Record<string, string> = { hospital: "H", police: "P", pharmacy: "Rx", rescue: "R" };
 
+function patrolPoint(unit: { route: { lat: number; lng: number }[]; base_lat: number; base_lng: number; id: string }) {
+  if (unit.route.length === 0) return { lat: unit.base_lat, lng: unit.base_lng };
+  // Deterministic: pick an index from the id so positions are stable across renders.
+  let hash = 0;
+  for (let i = 0; i < unit.id.length; i += 1) hash = (hash * 31 + unit.id.charCodeAt(i)) >>> 0;
+  return unit.route[hash % unit.route.length];
+}
+
 export function SafetyMapExplorer() {
   const universe = useUniverse();
   const { state } = useDemo();
@@ -74,6 +87,10 @@ export function SafetyMapExplorer() {
   const [hazardCategory, setHazardCategory] = useState<HazardCategory | "ALL">("ALL");
   const [facilityCategory, setFacilityCategory] = useState<string>("ALL");
   const [reportCategory, setReportCategory] = useState<string>("ALL");
+  const [corridorCode, setCorridorCode] = useState<string>("ALL");
+  const [poiCategory, setPoiCategory] = useState<PoiCategory | "ALL">("ALL");
+  const [vehicleType, setVehicleType] = useState<PatrolVehicleType | "ALL">("ALL");
+  const [shift, setShift] = useState<Shift | "ALL">("ALL");
   const [timeWindow, setTimeWindow] = useState<TimeWindow | "ALL">("ALL");
   const [severity, setSeverity] = useState<Severity | "ALL">("ALL");
   const [showPending, setShowPending] = useState(false);
@@ -252,22 +269,143 @@ export function SafetyMapExplorer() {
     [state.reports, showPending, district, reportCategory],
   );
 
+  const corridorMarkers = useMemo<RenderedMarker[]>(() => {
+    const corridorByCode = new Map(universe.corridors.map((corridor) => [corridor.code, corridor]));
+    return universe.corridorHotspots
+      .filter((hotspot) => corridorCode === "ALL" || hotspot.corridor_code === corridorCode)
+      .filter((hotspot) => district === "ALL" || hotspot.district_code === district)
+      .filter((hotspot) => demoCategory === "ALL" || hotspot.category === demoCategory)
+      .filter((hotspot) => timeWindow === "ALL" || hotspot.time_window === timeWindow)
+      .filter((hotspot) => severity === "ALL" || hotspot.severity === severity)
+      .map((hotspot) => {
+        const corridor = corridorByCode.get(hotspot.corridor_code);
+        const corridorLabel = corridor?.short_label ?? hotspot.corridor_code;
+        return {
+          id: hotspot.id,
+          layer: "corridors" as const,
+          lat: hotspot.latitude,
+          lng: hotspot.longitude,
+          glyph: DEMO_GLYPH[hotspot.category],
+          tone: SEVERITY_TONE[hotspot.severity],
+          kind: "pin" as const,
+          listTitle: `${hotspot.title} — ${corridorLabel}`,
+          listMeta: `${corridor?.label ?? "Synthetic corridor"} — km ${hotspot.corridor_km_marker} — ${SEVERITY_LABELS[hotspot.severity]} illustrative severity`,
+          listBody: hotspot.description,
+          areaCode: hotspot.corridor_code,
+          popup: {
+            title: `${hotspot.title} (synthetic corridor context)`,
+            meta: `Synthetic corridor hotspot — ${corridorLabel} — not a real incident or rating`,
+            body: (
+              <>
+                <div>{hotspot.description}</div>
+                <div className="mt-1.5 text-xs text-inkMuted">
+                  {DEMO_CATEGORY_LABELS[hotspot.category]} — {TIME_WINDOW_LABELS[hotspot.time_window]} — illustrative {SEVERITY_LABELS[hotspot.severity].toLowerCase()} severity label.
+                </div>
+              </>
+            ),
+            note: `${hotspot.id} — ${hotspot.disclaimer}`,
+          },
+        } satisfies RenderedMarker;
+      });
+  }, [universe.corridors, universe.corridorHotspots, corridorCode, district, demoCategory, timeWindow, severity]);
+
+  const placeMarkers = useMemo<RenderedMarker[]>(
+    () =>
+      universe.pointsOfInterest
+        .filter((poi) => district === "ALL" || poi.city_code === district)
+        .filter((poi) => poiCategory === "ALL" || poi.category === poiCategory)
+        .map((poi) => ({
+          id: poi.id,
+          layer: "places" as const,
+          lat: poi.latitude,
+          lng: poi.longitude,
+          glyph: poi.glyph || POI_CATEGORIES.find((c) => c.key === poi.category)?.glyph || "P",
+          tone: "sky" as MapTone,
+          kind: "pin" as const,
+          listTitle: poi.name,
+          listMeta: `${POI_CATEGORY_LABELS[poi.category]} — ${poi.city_label} — public reference place`,
+          listBody: `Approximate location only. This record contains no safety data, ratings, incidents, or recommendations.`,
+          areaCode: poi.city_code,
+          popup: {
+            title: poi.name,
+            meta: `Public reference place — ${POI_CATEGORY_LABELS[poi.category]}`,
+            body: (
+              <>
+                <div>Approximate location shown for orientation only. No safety data, risk score, rating, or incident information is attached to this place.</div>
+                <div className="mt-1.5 text-xs text-inkMuted">Source basis: {poi.data_basis.replace(/_/g, " ")}. Safety content: {poi.safety_content}.</div>
+              </>
+            ),
+            note: `${poi.id} — ${poi.disclaimer}`,
+          },
+        })),
+    [universe.pointsOfInterest, district, poiCategory],
+  );
+
+  const patrolMarkers = useMemo<RenderedMarker[]>(() => {
+    const corridorByCode = new Map(universe.corridors.map((corridor) => [corridor.code, corridor.short_label]));
+    return universe.patrolUnits
+      .filter((unit) => district === "ALL" || unit.city_code === district)
+      .filter((unit) => vehicleType === "ALL" || unit.vehicle_type === vehicleType)
+      .filter((unit) => shift === "ALL" || unit.shift === shift)
+      .filter((unit) => corridorCode === "ALL" || unit.corridor_code === corridorCode)
+      .map((unit) => {
+        const point = patrolPoint(unit);
+        const corridorLabel = unit.corridor_code ? corridorByCode.get(unit.corridor_code) ?? unit.corridor_code : null;
+        return {
+          id: unit.id,
+          layer: "patrols" as const,
+          lat: point.lat,
+          lng: point.lng,
+          glyph: VEHICLE_TYPE_GLYPHS[unit.vehicle_type],
+          tone: unit.status === "on_duty" ? "teal" : "ink",
+          kind: "patrol" as const,
+          vehicle: unit.vehicle_type,
+          listTitle: `${unit.call_sign} — ${VEHICLE_TYPE_LABELS[unit.vehicle_type]}`,
+          listMeta: `${unit.city_label} — ${SHIFT_LABELS[unit.shift]} shift — ${unit.status.replace(/_/g, " ")}${corridorLabel ? ` — ${corridorLabel}` : ""}`,
+          listBody: `Simulated ${unit.patrol_kind} patrol position. Vehicle: ${unit.vehicle}. This is not a live location.`,
+          areaCode: unit.city_code,
+          popup: {
+            title: `${unit.call_sign} (simulated patrol)`,
+            meta: `Simulated position — not live — ${unit.city_label}`,
+            body: (
+              <>
+                <div>
+                  {VEHICLE_TYPE_LABELS[unit.vehicle_type]} — {SHIFT_LABELS[unit.shift]} shift — {unit.status.replace(/_/g, " ")}.
+                </div>
+                <div className="mt-1.5 text-xs text-inkMuted">
+                  {corridorLabel ? `Synthetic corridor context: ${corridorLabel}. ` : "Synthetic district patrol context. "}
+                  Position is deterministically placed on a generated route for demo only.
+                </div>
+              </>
+            ),
+            note: `${unit.id} — ${unit.disclaimer}`,
+          },
+        } satisfies RenderedMarker;
+      });
+  }, [universe.patrolUnits, universe.corridors, district, vehicleType, shift, corridorCode]);
+
   const markers: RenderedMarker[] = useMemo(() => {
     if (layer === "scenarios") return scenarioMarkers;
     if (layer === "hazards") return hazardMarkers;
     if (layer === "facilities") return facilityMarkers;
+    if (layer === "corridors") return corridorMarkers;
+    if (layer === "places") return placeMarkers;
+    if (layer === "patrols") return patrolMarkers;
     return reportMarkers;
-  }, [layer, scenarioMarkers, hazardMarkers, facilityMarkers, reportMarkers]);
+  }, [layer, scenarioMarkers, hazardMarkers, facilityMarkers, reportMarkers, corridorMarkers, placeMarkers, patrolMarkers]);
 
   const counts = {
     scenarios: scenarioMarkers.length,
     hazards: hazardMarkers.length,
     facilities: facilityMarkers.length,
     reports: reportMarkers.length,
+    corridors: corridorMarkers.length,
+    places: placeMarkers.length,
+    patrols: patrolMarkers.length,
   };
 
   // Reset selection/list window when filters change.
-  const filterKey = `${layer}|${district}|${scenarioSource}|${demoCategory}|${hazardCategory}|${facilityCategory}|${reportCategory}|${timeWindow}|${severity}|${showPending}`;
+  const filterKey = `${layer}|${district}|${scenarioSource}|${demoCategory}|${hazardCategory}|${facilityCategory}|${reportCategory}|${corridorCode}|${poiCategory}|${vehicleType}|${shift}|${timeWindow}|${severity}|${showPending}`;
   const selectedMarker = markers.find((marker) => marker.id === selectedId) ?? null;
 
   const districtCentre = districtMap.get(district === "ALL" ? state.profile.city_code : district) ?? universe.districts[0];
@@ -296,22 +434,36 @@ export function SafetyMapExplorer() {
   const viewKey = focus ? focus.key : `${filterKey}|${district}`;
   const boundsKey = focus ? focus.key : `${filterKey}|${markers.length}`;
 
-  const lines: MapLine[] = useMemo(
-    () =>
-      markers.slice(0, 8).map((marker) => ({
-        id: `link-${marker.id}`,
-        positions: [
-          [districtCentre.lat, districtCentre.lng],
-          [marker.lat, marker.lng],
-        ],
-        color: "#0e4d3a",
-        weight: 1,
-        opacity: 0.22,
-        dashArray: "3 7",
-      })),
+  const corridorLines: MapLine[] = useMemo(() => {
+    if (layer !== "corridors") return [];
+    return universe.corridors
+      .filter((corridor) => corridorCode === "ALL" || corridor.code === corridorCode)
+      .map((corridor) => ({
+        id: `corridor-${corridor.code}`,
+        positions: corridor.path,
+        color: corridorCode !== "ALL" && corridor.code === corridorCode ? "#0e4d3a" : "#1a6a52",
+        weight: corridorCode !== "ALL" && corridor.code === corridorCode ? 4 : 2.5,
+        opacity: corridorCode !== "ALL" && corridor.code === corridorCode ? 0.9 : 0.45,
+        dashArray: "8 6",
+        interactive: false,
+      }));
+  }, [layer, universe.corridors, corridorCode]);
+
+  const lines: MapLine[] = useMemo(() => {
+    if (layer === "corridors") return corridorLines;
+    return markers.slice(0, 8).map((marker) => ({
+      id: `link-${marker.id}`,
+      positions: [
+        [districtCentre.lat, districtCentre.lng],
+        [marker.lat, marker.lng],
+      ],
+      color: "#0e4d3a",
+      weight: 1,
+      opacity: 0.22,
+      dashArray: "3 7",
+    }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [filterKey, markers.length],
-  );
+  }, [layer, corridorLines, filterKey, markers.length]);
 
   const handleSelect = (marker: RenderedMarker) => {
     setSelectedId(marker.id);
@@ -330,6 +482,10 @@ export function SafetyMapExplorer() {
     setHazardCategory("ALL");
     setFacilityCategory("ALL");
     setReportCategory("ALL");
+    setCorridorCode("ALL");
+    setPoiCategory("ALL");
+    setVehicleType("ALL");
+    setShift("ALL");
     setTimeWindow("ALL");
     setSeverity("ALL");
     setShowPending(false);
@@ -337,16 +493,16 @@ export function SafetyMapExplorer() {
     setFocus(null);
   };
 
-  const showTimeWindow = layer === "scenarios" || layer === "hazards";
+  const showTimeWindow = layer === "scenarios" || layer === "hazards" || layer === "corridors";
   const listMarkers = markers.slice(0, visibleList);
 
   return (
     <div>
       <PageHeader
-        kicker="Explore · Synthetic layers"
+        kicker="Explore — Synthetic layers"
         title="Safety map"
         urdu="نقشۂ حفاظت"
-        description="An animated map of fictional Punjab scenarios, hazards, facilities, and your simulated community observations. Every point is labelled synthetic — and no map point means a place is unsafe."
+        description="An animated map of fictional Punjab scenarios, hazards, facilities, corridors, public reference places, patrol units, and your simulated community observations. Every point is labelled synthetic — and no map point means a place is unsafe."
         icon="map"
         actions={
           <>
@@ -370,7 +526,10 @@ export function SafetyMapExplorer() {
           { key: "scenarios", label: "Community scenarios", count: counts.scenarios, icon: "flag" },
           { key: "hazards", label: "Hazard scenarios", count: counts.hazards, icon: "alert" },
           { key: "facilities", label: "Synthetic facilities", count: counts.facilities, icon: "building" },
-          { key: "reports", label: "Demo reports layer", count: counts.reports, icon: "file" },
+          { key: "reports", label: "Demo reports", count: counts.reports, icon: "file" },
+          { key: "corridors", label: "Corridors", count: counts.corridors, icon: "route" },
+          { key: "places", label: "Places", count: counts.places, icon: "pin" },
+          { key: "patrols", label: "Patrols", count: counts.patrols, icon: "shield" },
         ]}
       />
 
@@ -390,41 +549,45 @@ export function SafetyMapExplorer() {
             <div className="space-y-3">
               <PlaceSearch label="Fly to a place (OpenStreetMap search)" value={null} onSelect={handlePlace} placeholder="e.g. Multan, Lahore, Murree…" hint="Real place search — not synthetic data." />
 
-              {layer !== "reports" && (
-                <Field label="District" htmlFor="map-district">
-                  <SelectInput
-                    id="map-district"
-                    value={district}
-                    onChange={(event) => {
-                      setDistrict(event.target.value);
-                      setSelectedId(null);
-                      setFocus(null);
-                    }}
-                  >
-                    <option value="ALL">All 12 Punjab districts</option>
-                    {universe.districts.map((d) => (
-                      <option key={d.code} value={d.code}>
-                        {d.label}
+              <Field label="District" htmlFor="map-district">
+                <SelectInput
+                  id="map-district"
+                  value={district}
+                  onChange={(event) => {
+                    setDistrict(event.target.value);
+                    setSelectedId(null);
+                    setFocus(null);
+                  }}
+                >
+                  <option value="ALL">All {universe.districts.length} Punjab districts</option>
+                  {universe.districts.map((d) => (
+                    <option key={d.code} value={d.code}>
+                      {d.label}
+                    </option>
+                  ))}
+                </SelectInput>
+              </Field>
+
+              {layer === "corridors" && (
+                <Field label="Corridor (synthetic context)" htmlFor="map-corridor">
+                  <SelectInput id="map-corridor" value={corridorCode} onChange={(event) => { setCorridorCode(event.target.value); setSelectedId(null); setFocus(null); }}>
+                    <option value="ALL">All corridors</option>
+                    {universe.corridors.map((corridor) => (
+                      <option key={corridor.code} value={corridor.code}>
+                        {corridor.short_label}
                       </option>
                     ))}
                   </SelectInput>
                 </Field>
               )}
-              {layer === "reports" && (
-                <Field label="District" htmlFor="map-district-reports">
-                  <SelectInput
-                    id="map-district-reports"
-                    value={district}
-                    onChange={(event) => {
-                      setDistrict(event.target.value);
-                      setSelectedId(null);
-                      setFocus(null);
-                    }}
-                  >
-                    <option value="ALL">All 12 Punjab districts</option>
-                    {universe.districts.map((d) => (
-                      <option key={d.code} value={d.code}>
-                        {d.label}
+
+              {layer === "patrols" && (
+                <Field label="Corridor context (optional)" htmlFor="map-patrol-corridor">
+                  <SelectInput id="map-patrol-corridor" value={corridorCode} onChange={(event) => { setCorridorCode(event.target.value); setSelectedId(null); setFocus(null); }}>
+                    <option value="ALL">All corridors / district patrols</option>
+                    {universe.corridors.map((corridor) => (
+                      <option key={corridor.code} value={corridor.code}>
+                        {corridor.short_label}
                       </option>
                     ))}
                   </SelectInput>
@@ -435,8 +598,8 @@ export function SafetyMapExplorer() {
                 <>
                   <Field label="Scenario dataset" htmlFor="map-source">
                     <SelectInput id="map-source" value={scenarioSource} onChange={(event) => setScenarioSource(event.target.value as ScenarioSource)}>
-                      <option value="punjab">Punjab districts · 144 fictional scenarios</option>
-                      <option value="city">Lahore city context · 48 fictional scenarios</option>
+                      <option value="punjab">Punjab districts · {universe.punjabScenarios.length} fictional scenarios</option>
+                      <option value="city">Lahore city context · {universe.cityScenarios.length} fictional scenarios</option>
                     </SelectInput>
                   </Field>
                   <Field label="Category" htmlFor="map-demo-category">
@@ -456,7 +619,7 @@ export function SafetyMapExplorer() {
                 <>
                   <Field label="Hazard type" htmlFor="map-hazard-category">
                     <SelectInput id="map-hazard-category" value={hazardCategory} onChange={(event) => setHazardCategory(event.target.value as HazardCategory | "ALL")}>
-                      <option value="ALL">All ten hazard types</option>
+                      <option value="ALL">All {HAZARD_CATEGORIES.length} hazard types</option>
                       {HAZARD_CATEGORIES.map((category) => (
                         <option key={category.key} value={category.key}>
                           {category.label}
@@ -507,6 +670,52 @@ export function SafetyMapExplorer() {
                       <span className="mt-0.5 block text-[11px] text-inkMuted">By default only approved demo observations appear on the map, mirroring the moderation flow.</span>
                     </span>
                   </label>
+                </>
+              )}
+
+              {layer === "places" && (
+                <>
+                  <Field label="Place category" htmlFor="map-poi-category">
+                    <SelectInput id="map-poi-category" value={poiCategory} onChange={(event) => setPoiCategory(event.target.value as PoiCategory | "ALL")}>
+                      <option value="ALL">All public reference categories</option>
+                      {POI_CATEGORIES.map((category) => (
+                        <option key={category.key} value={category.key}>
+                          {category.label}
+                        </option>
+                      ))}
+                    </SelectInput>
+                  </Field>
+                  <p className="rounded-xl border border-sky/20 bg-sky-soft/40 p-3 text-[11px] leading-snug text-inkSoft">
+                    Public reference places only: name and approximate location. No safety data, ratings, or incidents are included.
+                  </p>
+                </>
+              )}
+
+              {layer === "patrols" && (
+                <>
+                  <Field label="Vehicle type" htmlFor="map-vehicle-type">
+                    <SelectInput id="map-vehicle-type" value={vehicleType} onChange={(event) => setVehicleType(event.target.value as PatrolVehicleType | "ALL")}>
+                      <option value="ALL">All vehicle types</option>
+                      {(Object.keys(VEHICLE_TYPE_LABELS) as PatrolVehicleType[]).map((key) => (
+                        <option key={key} value={key}>
+                          {VEHICLE_TYPE_LABELS[key]}
+                        </option>
+                      ))}
+                    </SelectInput>
+                  </Field>
+                  <Field label="Shift" htmlFor="map-patrol-shift">
+                    <SelectInput id="map-patrol-shift" value={shift} onChange={(event) => setShift(event.target.value as Shift | "ALL")}>
+                      <option value="ALL">All shifts</option>
+                      {(Object.keys(SHIFT_LABELS) as Shift[]).map((key) => (
+                        <option key={key} value={key}>
+                          {SHIFT_LABELS[key]}
+                        </option>
+                      ))}
+                    </SelectInput>
+                  </Field>
+                  <p className="rounded-xl border border-marigold/20 bg-marigold-soft/40 p-3 text-[11px] leading-snug text-inkSoft">
+                    <strong className="font-semibold text-ink">Simulated positions — not live.</strong> Patrol units are read-only demo markers with deterministic points on generated routes.
+                  </p>
                 </>
               )}
 
@@ -605,8 +814,14 @@ export function SafetyMapExplorer() {
               <div className="pointer-events-none absolute left-3 top-3 z-[600] flex flex-col items-start gap-1.5">
                 <span className="pointer-events-auto inline-flex items-center gap-1.5 rounded-pill border border-line bg-paper/95 px-2.5 py-1 text-[11px] font-semibold text-ink shadow-soft">
                   <SyntheticBadge label="Synthetic map" />
-                  <span>{layer === "scenarios" ? (scenarioSource === "city" ? "Lahore city context" : "Punjab districts") : layer === "hazards" ? "Hazard scenarios" : layer === "facilities" ? "Synthetic facilities" : "Demo reports layer"}</span>
+                  <span>{layer === "scenarios" ? (scenarioSource === "city" ? "Lahore city context" : "Punjab districts") : layer === "hazards" ? "Hazard scenarios" : layer === "facilities" ? "Synthetic facilities" : layer === "reports" ? "Demo reports" : layer === "corridors" ? "Synthetic corridor context" : layer === "places" ? "Public reference places" : "Simulated patrol positions"}</span>
                 </span>
+                {layer === "patrols" && (
+                  <span className="pointer-events-auto inline-flex items-center gap-1.5 rounded-pill border border-marigold/30 bg-marigold-soft/95 px-2.5 py-1 text-[11px] font-semibold text-marigold-deep shadow-soft">
+                    <Icon name="shield" className="h-3 w-3" />
+                    Simulated positions — not live
+                  </span>
+                )}
                 {selectedMarker && (
                   <span className="pointer-events-auto inline-flex max-w-[260px] items-center gap-1.5 truncate rounded-pill border border-emerald/20 bg-emerald px-2.5 py-1 text-[11px] font-semibold text-paper shadow-soft">
                     <Icon name="pin" className="h-3 w-3 text-marigold" />
@@ -638,12 +853,32 @@ export function SafetyMapExplorer() {
                       {category.label}
                     </span>
                   ))}
+                {layer === "corridors" && (
+                  <span className="inline-flex items-center gap-1.5 rounded-pill border border-line bg-paper/95 px-2 py-1 text-[10px] font-semibold text-inkSoft shadow-soft">
+                    <span className="w-4 border-t-2 border-dashed border-emerald" />
+                    Synthetic corridor alignment
+                  </span>
+                )}
+                {layer === "places" &&
+                  POI_CATEGORIES.map((category) => (
+                    <span key={category.key} className="inline-flex items-center gap-1.5 rounded-pill border border-line bg-paper/95 px-2 py-1 text-[10px] font-semibold text-inkSoft shadow-soft">
+                      <span className="grid h-4 w-4 place-items-center rounded-full bg-sky text-[8px] font-bold text-paper">{category.glyph}</span>
+                      {category.label}
+                    </span>
+                  ))}
+                {layer === "patrols" &&
+                  (Object.keys(VEHICLE_TYPE_GLYPHS) as PatrolVehicleType[]).map((key) => (
+                    <span key={key} className="inline-flex items-center gap-1.5 rounded-pill border border-line bg-paper/95 px-2 py-1 text-[10px] font-semibold text-inkSoft shadow-soft">
+                      <span className="grid h-4 w-4 place-items-center rounded-full bg-teal text-[8px] font-bold text-paper">{VEHICLE_TYPE_GLYPHS[key]}</span>
+                      {VEHICLE_TYPE_LABELS[key]}
+                    </span>
+                  ))}
               </div>
             </div>
 
             {/* Map footer */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line/70 bg-white/60 px-4 py-3 text-[11px] text-inkMuted">
-              <span>Map tiles © OpenStreetMap contributors &amp; CARTO · Click a marker or list item for details.</span>
+              <span>Map tiles © OpenStreetMap contributors and CARTO · Click a marker or list item for details.</span>
               <span className="inline-flex items-center gap-1.5 font-semibold text-inkSoft">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald" /> {markers.length} synthetic point{markers.length === 1 ? "" : "s"} in view
               </span>
@@ -654,11 +889,13 @@ export function SafetyMapExplorer() {
             <Card className="p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex items-start gap-3">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-emerald-soft font-display text-lg font-semibold text-emerald">
+                  <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl font-display text-lg font-semibold ${
+                    selectedMarker.tone === "rose" ? "bg-rose-soft text-rose-deep" : selectedMarker.tone === "marigold" ? "bg-marigold-soft text-marigold-deep" : selectedMarker.tone === "sky" ? "bg-sky-soft text-sky" : selectedMarker.tone === "leaf" ? "bg-leaf-soft text-leaf" : selectedMarker.tone === "ink" ? "bg-ink/10 text-ink" : selectedMarker.tone === "hollow" ? "border border-emerald/30 bg-white text-emerald" : "bg-emerald-soft text-emerald"
+                  }`}>
                     {selectedMarker.glyph}
                   </span>
                   <div>
-                    <p className="safar-kicker mb-0.5">Selected synthetic point</p>
+                    <p className="safar-kicker mb-0.5">{layer === "places" ? "Selected public reference place" : layer === "patrols" ? "Selected simulated patrol" : "Selected synthetic point"}</p>
                     <h3 className="font-display text-xl font-semibold leading-snug text-ink">{selectedMarker.listTitle}</h3>
                     <p className="mt-0.5 text-xs text-inkMuted">{selectedMarker.listMeta}</p>
                   </div>
@@ -677,7 +914,7 @@ export function SafetyMapExplorer() {
             </Card>
           ) : (
             <InlineNote tone="teal" icon="info">
-              <strong>Reading the map:</strong> scenarios and hazards are fictional illustrations with generated coordinates near district centres. They do not describe real neighbourhoods, and we never compute safety scores, rankings, or predictions. Use{" "}
+              <strong>Reading the map:</strong> scenarios, hazards, corridors, patrol units, and facilities are fictional illustrations with generated coordinates; places are public reference landmarks with approximate locations only. Layers do not describe real neighbourhoods, and we never compute safety scores, rankings, or predictions. Use{" "}
               <Link href="/routes" className="font-semibold underline underline-offset-2">the journey planner</Link> to see demo context along a real route.
             </InlineNote>
           )}

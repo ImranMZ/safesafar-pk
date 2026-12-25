@@ -25,6 +25,7 @@ import {
   REPORT_CATEGORY_LABELS,
   SEVERITY_LABELS,
   SEVERITY_TONE,
+  DEMO_TO_REPORT_CATEGORY,
 } from "@/lib/catalog";
 import { distanceKm, distancePointToRouteKm, toLatLngs } from "@/lib/geo";
 import { formatDistanceMeters, formatDurationSeconds, formatKm } from "@/lib/format";
@@ -322,7 +323,7 @@ export function JourneyPlanner() {
             kind: "corridor",
             corridorCode: hotspot.corridor_code,
             title: hotspot.title,
-            meta: `${activeCorridor.short_label} • ${REPORT_CATEGORY_LABELS[hotspot.category]} • ${SEVERITY_LABELS[hotspot.severity]} (illustrative) • ${formatKm(d)} from route`,
+            meta: `${activeCorridor.short_label} • ${REPORT_CATEGORY_LABELS[DEMO_TO_REPORT_CATEGORY[hotspot.category]]} • ${SEVERITY_LABELS[hotspot.severity]} (illustrative) • ${formatKm(d)} from route`,
             body: hotspot.description,
             note: hotspot.disclaimer,
             lat: hotspot.latitude,

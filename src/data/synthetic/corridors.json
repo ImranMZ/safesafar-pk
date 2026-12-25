@@ -1,0 +1,636 @@
+[
+  {
+    "id": "SS-COR-01",
+    "code": "LHR-FSD",
+    "dataset_version": "2.0.0",
+    "synthetic": true,
+    "data_basis": "approximate_public_reference_alignment",
+    "publication_status": "synthetic_analysis",
+    "label": "Lahore → Faisalabad",
+    "short_label": "Lahore–Faisalabad",
+    "road_label": "M-3 motorway corridor",
+    "district_codes": [
+      "LHR",
+      "SHK",
+      "FSD"
+    ],
+    "waypoints": [
+      {
+        "name": "Lahore",
+        "lat": 31.5204,
+        "lng": 74.3587
+      },
+      {
+        "name": "Sheikhupura",
+        "lat": 31.7167,
+        "lng": 73.985
+      },
+      {
+        "name": "Safdarabad",
+        "lat": 31.785,
+        "lng": 73.925
+      },
+      {
+        "name": "Faisalabad",
+        "lat": 31.4504,
+        "lng": 73.135
+      }
+    ],
+    "path": [
+      [
+        31.5204,
+        74.3587
+      ],
+      [
+        31.7167,
+        73.985
+      ],
+      [
+        31.785,
+        73.925
+      ],
+      [
+        31.4504,
+        73.135
+      ]
+    ],
+    "disclaimer": "SYNTHETIC CORRIDOR ANALYSIS — APPROXIMATE PUBLIC REFERENCE ALIGNMENT, NOT A LIVE ROUTE OR INCIDENT MAP",
+    "note": "The corridor line is an approximate public-reference alignment for demo routing only. Hotspots placed on it are synthetic."
+  },
+  {
+    "id": "SS-COR-02",
+    "code": "LHR-RWP",
+    "dataset_version": "2.0.0",
+    "synthetic": true,
+    "data_basis": "approximate_public_reference_alignment",
+    "publication_status": "synthetic_analysis",
+    "label": "Lahore → Rawalpindi",
+    "short_label": "Lahore–Rawalpindi",
+    "road_label": "M-2 motorway corridor",
+    "district_codes": [
+      "LHR",
+      "SHK",
+      "GRW",
+      "GJT",
+      "RWP"
+    ],
+    "waypoints": [
+      {
+        "name": "Lahore",
+        "lat": 31.5204,
+        "lng": 74.3587
+      },
+      {
+        "name": "Sheikhupura",
+        "lat": 31.7167,
+        "lng": 73.985
+      },
+      {
+        "name": "Gujranwala",
+        "lat": 32.1877,
+        "lng": 74.1945
+      },
+      {
+        "name": "Jhelum",
+        "lat": 32.9454,
+        "lng": 73.7325
+      },
+      {
+        "name": "Rawalpindi",
+        "lat": 33.5651,
+        "lng": 73.0169
+      }
+    ],
+    "path": [
+      [
+        31.5204,
+        74.3587
+      ],
+      [
+        31.7167,
+        73.985
+      ],
+      [
+        32.1877,
+        74.1945
+      ],
+      [
+        32.9454,
+        73.7325
+      ],
+      [
+        33.5651,
+        73.0169
+      ]
+    ],
+    "disclaimer": "SYNTHETIC CORRIDOR ANALYSIS — APPROXIMATE PUBLIC REFERENCE ALIGNMENT, NOT A LIVE ROUTE OR INCIDENT MAP",
+    "note": "The corridor line is an approximate public-reference alignment for demo routing only. Hotspots placed on it are synthetic."
+  },
+  {
+    "id": "SS-COR-03",
+    "code": "LHR-MUL",
+    "dataset_version": "2.0.0",
+    "synthetic": true,
+    "data_basis": "approximate_public_reference_alignment",
+    "publication_status": "synthetic_analysis",
+    "label": "Lahore → Multan",
+    "short_label": "Lahore–Multan",
+    "road_label": "N-5 national highway corridor",
+    "district_codes": [
+      "LHR",
+      "MUL"
+    ],
+    "waypoints": [
+      {
+        "name": "Lahore",
+        "lat": 31.5204,
+        "lng": 74.3587
+      },
+      {
+        "name": "Kasur",
+        "lat": 31.2345,
+        "lng": 74.4443
+      },
+      {
+        "name": "Okara",
+        "lat": 30.8039,
+        "lng": 73.4567
+      },
+      {
+        "name": "Sahiwal",
+        "lat": 30.6637,
+        "lng": 73.0987
+      },
+      {
+        "name": "Multan",
+        "lat": 30.1575,
+        "lng": 71.5249
+      }
+    ],
+    "path": [
+      [
+        31.5204,
+        74.3587
+      ],
+      [
+        31.2345,
+        74.4443
+      ],
+      [
+        30.8039,
+        73.4567
+      ],
+      [
+        30.6637,
+        73.0987
+      ],
+      [
+        30.1575,
+        71.5249
+      ]
+    ],
+    "disclaimer": "SYNTHETIC CORRIDOR ANALYSIS — APPROXIMATE PUBLIC REFERENCE ALIGNMENT, NOT A LIVE ROUTE OR INCIDENT MAP",
+    "note": "The corridor line is an approximate public-reference alignment for demo routing only. Hotspots placed on it are synthetic."
+  },
+  {
+    "id": "SS-COR-04",
+    "code": "FSD-MUL",
+    "dataset_version": "2.0.0",
+    "synthetic": true,
+    "data_basis": "approximate_public_reference_alignment",
+    "publication_status": "synthetic_analysis",
+    "label": "Faisalabad → Multan",
+    "short_label": "Faisalabad–Multan",
+    "road_label": "M-4 motorway corridor",
+    "district_codes": [
+      "FSD",
+      "MUL"
+    ],
+    "waypoints": [
+      {
+        "name": "Faisalabad",
+        "lat": 31.4504,
+        "lng": 73.135
+      },
+      {
+        "name": "Toba Tek Singh",
+        "lat": 30.9727,
+        "lng": 72.4875
+      },
+      {
+        "name": "Shorkot",
+        "lat": 30.5745,
+        "lng": 72.2356
+      },
+      {
+        "name": "Multan",
+        "lat": 30.1575,
+        "lng": 71.5249
+      }
+    ],
+    "path": [
+      [
+        31.4504,
+        73.135
+      ],
+      [
+        30.9727,
+        72.4875
+      ],
+      [
+        30.5745,
+        72.2356
+      ],
+      [
+        30.1575,
+        71.5249
+      ]
+    ],
+    "disclaimer": "SYNTHETIC CORRIDOR ANALYSIS — APPROXIMATE PUBLIC REFERENCE ALIGNMENT, NOT A LIVE ROUTE OR INCIDENT MAP",
+    "note": "The corridor line is an approximate public-reference alignment for demo routing only. Hotspots placed on it are synthetic."
+  },
+  {
+    "id": "SS-COR-05",
+    "code": "RWP-GJT",
+    "dataset_version": "2.0.0",
+    "synthetic": true,
+    "data_basis": "approximate_public_reference_alignment",
+    "publication_status": "synthetic_analysis",
+    "label": "Rawalpindi → Gujrat",
+    "short_label": "Rawalpindi–Gujrat",
+    "road_label": "N-1 national highway corridor",
+    "district_codes": [
+      "RWP",
+      "GJT"
+    ],
+    "waypoints": [
+      {
+        "name": "Rawalpindi",
+        "lat": 33.5651,
+        "lng": 73.0169
+      },
+      {
+        "name": "Jhelum",
+        "lat": 32.9454,
+        "lng": 73.7325
+      },
+      {
+        "name": "Gujrat",
+        "lat": 32.5731,
+        "lng": 74.0789
+      }
+    ],
+    "path": [
+      [
+        33.5651,
+        73.0169
+      ],
+      [
+        32.9454,
+        73.7325
+      ],
+      [
+        32.5731,
+        74.0789
+      ]
+    ],
+    "disclaimer": "SYNTHETIC CORRIDOR ANALYSIS — APPROXIMATE PUBLIC REFERENCE ALIGNMENT, NOT A LIVE ROUTE OR INCIDENT MAP",
+    "note": "The corridor line is an approximate public-reference alignment for demo routing only. Hotspots placed on it are synthetic."
+  },
+  {
+    "id": "SS-COR-06",
+    "code": "GRW-SKT",
+    "dataset_version": "2.0.0",
+    "synthetic": true,
+    "data_basis": "approximate_public_reference_alignment",
+    "publication_status": "synthetic_analysis",
+    "label": "Gujranwala → Sialkot",
+    "short_label": "Gujranwala–Sialkot",
+    "road_label": "N-5 / regional road corridor",
+    "district_codes": [
+      "GRW",
+      "SKT"
+    ],
+    "waypoints": [
+      {
+        "name": "Gujranwala",
+        "lat": 32.1877,
+        "lng": 74.1945
+      },
+      {
+        "name": "Wazirabad",
+        "lat": 32.4222,
+        "lng": 74.1324
+      },
+      {
+        "name": "Sialkot",
+        "lat": 32.4945,
+        "lng": 74.5229
+      }
+    ],
+    "path": [
+      [
+        32.1877,
+        74.1945
+      ],
+      [
+        32.4222,
+        74.1324
+      ],
+      [
+        32.4945,
+        74.5229
+      ]
+    ],
+    "disclaimer": "SYNTHETIC CORRIDOR ANALYSIS — APPROXIMATE PUBLIC REFERENCE ALIGNMENT, NOT A LIVE ROUTE OR INCIDENT MAP",
+    "note": "The corridor line is an approximate public-reference alignment for demo routing only. Hotspots placed on it are synthetic."
+  },
+  {
+    "id": "SS-COR-07",
+    "code": "SKT-GJT",
+    "dataset_version": "2.0.0",
+    "synthetic": true,
+    "data_basis": "approximate_public_reference_alignment",
+    "publication_status": "synthetic_analysis",
+    "label": "Sialkot → Gujrat",
+    "short_label": "Sialkot–Gujrat",
+    "road_label": "Sialkot–Gujrat regional corridor",
+    "district_codes": [
+      "SKT",
+      "GJT"
+    ],
+    "waypoints": [
+      {
+        "name": "Sialkot",
+        "lat": 32.4945,
+        "lng": 74.5229
+      },
+      {
+        "name": "Daska",
+        "lat": 32.5462,
+        "lng": 74.2859
+      },
+      {
+        "name": "Gujrat",
+        "lat": 32.5731,
+        "lng": 74.0789
+      }
+    ],
+    "path": [
+      [
+        32.4945,
+        74.5229
+      ],
+      [
+        32.5462,
+        74.2859
+      ],
+      [
+        32.5731,
+        74.0789
+      ]
+    ],
+    "disclaimer": "SYNTHETIC CORRIDOR ANALYSIS — APPROXIMATE PUBLIC REFERENCE ALIGNMENT, NOT A LIVE ROUTE OR INCIDENT MAP",
+    "note": "The corridor line is an approximate public-reference alignment for demo routing only. Hotspots placed on it are synthetic."
+  },
+  {
+    "id": "SS-COR-08",
+    "code": "MUL-BWP",
+    "dataset_version": "2.0.0",
+    "synthetic": true,
+    "data_basis": "approximate_public_reference_alignment",
+    "publication_status": "synthetic_analysis",
+    "label": "Multan → Bahawalpur",
+    "short_label": "Multan–Bahawalpur",
+    "road_label": "N-5 national highway corridor",
+    "district_codes": [
+      "MUL",
+      "BWP"
+    ],
+    "waypoints": [
+      {
+        "name": "Multan",
+        "lat": 30.1575,
+        "lng": 71.5249
+      },
+      {
+        "name": "Lodhran",
+        "lat": 29.5291,
+        "lng": 71.6505
+      },
+      {
+        "name": "Bahawalpur",
+        "lat": 29.3956,
+        "lng": 71.6836
+      }
+    ],
+    "path": [
+      [
+        30.1575,
+        71.5249
+      ],
+      [
+        29.5291,
+        71.6505
+      ],
+      [
+        29.3956,
+        71.6836
+      ]
+    ],
+    "disclaimer": "SYNTHETIC CORRIDOR ANALYSIS — APPROXIMATE PUBLIC REFERENCE ALIGNMENT, NOT A LIVE ROUTE OR INCIDENT MAP",
+    "note": "The corridor line is an approximate public-reference alignment for demo routing only. Hotspots placed on it are synthetic."
+  },
+  {
+    "id": "SS-COR-09",
+    "code": "BWP-RYK",
+    "dataset_version": "2.0.0",
+    "synthetic": true,
+    "data_basis": "approximate_public_reference_alignment",
+    "publication_status": "synthetic_analysis",
+    "label": "Bahawalpur → Rahim Yar Khan",
+    "short_label": "Bahawalpur–Rahim Yar Khan",
+    "road_label": "N-5 national highway corridor",
+    "district_codes": [
+      "BWP",
+      "RYK"
+    ],
+    "waypoints": [
+      {
+        "name": "Bahawalpur",
+        "lat": 29.3956,
+        "lng": 71.6836
+      },
+      {
+        "name": "Sadiqabad",
+        "lat": 28.3173,
+        "lng": 70.2986
+      },
+      {
+        "name": "Rahim Yar Khan",
+        "lat": 28.4202,
+        "lng": 70.2952
+      }
+    ],
+    "path": [
+      [
+        29.3956,
+        71.6836
+      ],
+      [
+        28.3173,
+        70.2986
+      ],
+      [
+        28.4202,
+        70.2952
+      ]
+    ],
+    "disclaimer": "SYNTHETIC CORRIDOR ANALYSIS — APPROXIMATE PUBLIC REFERENCE ALIGNMENT, NOT A LIVE ROUTE OR INCIDENT MAP",
+    "note": "The corridor line is an approximate public-reference alignment for demo routing only. Hotspots placed on it are synthetic."
+  },
+  {
+    "id": "SS-COR-10",
+    "code": "MUL-DKG",
+    "dataset_version": "2.0.0",
+    "synthetic": true,
+    "data_basis": "approximate_public_reference_alignment",
+    "publication_status": "synthetic_analysis",
+    "label": "Multan → Dera Ghazi Khan",
+    "short_label": "Multan–Dera Ghazi Khan",
+    "road_label": "N-55 Indus Highway corridor",
+    "district_codes": [
+      "MUL",
+      "DKG"
+    ],
+    "waypoints": [
+      {
+        "name": "Multan",
+        "lat": 30.1575,
+        "lng": 71.5249
+      },
+      {
+        "name": "Kot Addu",
+        "lat": 30.5314,
+        "lng": 71.2055
+      },
+      {
+        "name": "Dera Ghazi Khan",
+        "lat": 30.0561,
+        "lng": 70.6348
+      }
+    ],
+    "path": [
+      [
+        30.1575,
+        71.5249
+      ],
+      [
+        30.5314,
+        71.2055
+      ],
+      [
+        30.0561,
+        70.6348
+      ]
+    ],
+    "disclaimer": "SYNTHETIC CORRIDOR ANALYSIS — APPROXIMATE PUBLIC REFERENCE ALIGNMENT, NOT A LIVE ROUTE OR INCIDENT MAP",
+    "note": "The corridor line is an approximate public-reference alignment for demo routing only. Hotspots placed on it are synthetic."
+  },
+  {
+    "id": "SS-COR-11",
+    "code": "SGH-FSD",
+    "dataset_version": "2.0.0",
+    "synthetic": true,
+    "data_basis": "approximate_public_reference_alignment",
+    "publication_status": "synthetic_analysis",
+    "label": "Sargodha → Faisalabad",
+    "short_label": "Sargodha–Faisalabad",
+    "road_label": "Sargodha–Faisalabad regional corridor",
+    "district_codes": [
+      "SGH",
+      "FSD"
+    ],
+    "waypoints": [
+      {
+        "name": "Sargodha",
+        "lat": 32.0836,
+        "lng": 72.6711
+      },
+      {
+        "name": "Jaranwala",
+        "lat": 31.5846,
+        "lng": 73.0293
+      },
+      {
+        "name": "Faisalabad",
+        "lat": 31.4504,
+        "lng": 73.135
+      }
+    ],
+    "path": [
+      [
+        32.0836,
+        72.6711
+      ],
+      [
+        31.5846,
+        73.0293
+      ],
+      [
+        31.4504,
+        73.135
+      ]
+    ],
+    "disclaimer": "SYNTHETIC CORRIDOR ANALYSIS — APPROXIMATE PUBLIC REFERENCE ALIGNMENT, NOT A LIVE ROUTE OR INCIDENT MAP",
+    "note": "The corridor line is an approximate public-reference alignment for demo routing only. Hotspots placed on it are synthetic."
+  },
+  {
+    "id": "SS-COR-12",
+    "code": "SHK-GRW",
+    "dataset_version": "2.0.0",
+    "synthetic": true,
+    "data_basis": "approximate_public_reference_alignment",
+    "publication_status": "synthetic_analysis",
+    "label": "Sheikhupura → Gujranwala",
+    "short_label": "Sheikhupura–Gujranwala",
+    "road_label": "M-1 / regional connector corridor",
+    "district_codes": [
+      "SHK",
+      "GRW"
+    ],
+    "waypoints": [
+      {
+        "name": "Sheikhupura",
+        "lat": 31.7167,
+        "lng": 73.985
+      },
+      {
+        "name": "Eminabad",
+        "lat": 32.0182,
+        "lng": 74.1138
+      },
+      {
+        "name": "Gujranwala",
+        "lat": 32.1877,
+        "lng": 74.1945
+      }
+    ],
+    "path": [
+      [
+        31.7167,
+        73.985
+      ],
+      [
+        32.0182,
+        74.1138
+      ],
+      [
+        32.1877,
+        74.1945
+      ]
+    ],
+    "disclaimer": "SYNTHETIC CORRIDOR ANALYSIS — APPROXIMATE PUBLIC REFERENCE ALIGNMENT, NOT A LIVE ROUTE OR INCIDENT MAP",
+    "note": "The corridor line is an approximate public-reference alignment for demo routing only. Hotspots placed on it are synthetic."
+  }
+]

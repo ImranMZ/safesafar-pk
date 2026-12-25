@@ -36,7 +36,7 @@ const PRINCIPLES: { icon: IconName; title: string; body: string; tone: string }[
   {
     icon: "compass",
     title: "Honest real services",
-    body: "Map tiles come from OpenStreetMap contributors via CARTO. Place search uses Nominatim and Photon. Routing uses routing.openstreetmap.de — and the app says so.",
+    body: "Map tiles come from OpenStreetMap contributors. Place search uses Nominatim and Photon. Routing uses routing.openstreetmap.de — and the app says so.",
     tone: "bg-teal-soft text-teal",
   },
   {
@@ -72,8 +72,8 @@ export default function AboutPage() {
             What if a safety app showed its working, labelled every record, and asked you to rehearse first?
           </h2>
           <p className="mt-4 max-w-2xl text-[14.5px] leading-relaxed text-paper/80">
-            SafeSafar is a from-scratch demonstration of that idea. It covers twelve Punjab districts with 848 fictional
-            records across nine datasets, wrapped in a bilingual, animated interface inspired by South Asian patterns and
+            SafeSafar is a from-scratch demonstration of that idea. It covers twelve Punjab districts with 2,214 records
+            across twelve datasets, wrapped in a bilingual, animated interface inspired by South Asian patterns and
             archways. Every action — reporting, moderation, assistance, patrol duty, SOS sharing, Safe Arrival — is
             simulated in your browser, so nothing can be mistaken for a live service.
           </p>
@@ -168,9 +168,11 @@ export default function AboutPage() {
             ))}
           </div>
           <p className="mt-4 text-[13px] leading-relaxed text-inkSoft">
-            The synthetic universe contains 48 Lahore city-context scenarios, 144 Punjab district scenarios, 192 illustrative
-            map points, 240 hazard scenarios, 96 synthetic facilities, 8 synthetic patrol units, 20 notifications, and 100
-            exhibition workflow records — 848 records in total, validated for integrity at load time.
+            The universe contains 96 Lahore city-context scenarios, 288 Punjab district scenarios, 384 illustrative map
+            points, 480 hazard scenarios, 12 approximate corridors, 240 synthetic corridor hotspots, 180 synthetic
+            facilities, 288 public-reference places, 72 synthetic patrol units, 30 notifications, and 144 exhibition
+            workflow records — 2,214 records in total, validated for integrity at load time. Safety content is synthetic;
+            reference places carry only public names and approximate coordinates.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             <Button size="sm" variant="secondary" href="/punjab-demo" icon="globe">Explore Punjab</Button>
@@ -184,7 +186,7 @@ export default function AboutPage() {
             <h2 className="font-display text-xl font-semibold text-ink">Open tools &amp; real map services</h2>
             <dl className="mt-3.5 space-y-2.5 text-[13px] leading-relaxed">
               <div className="flex justify-between gap-3"><dt className="text-inkMuted">Framework</dt><dd className="text-right font-medium text-ink">Next.js 15 · React 19 · TypeScript</dd></div>
-              <div className="flex justify-between gap-3"><dt className="text-inkMuted">Maps</dt><dd className="text-right font-medium text-ink">Leaflet + CARTO light tiles © OpenStreetMap contributors</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-inkMuted">Maps</dt><dd className="text-right font-medium text-ink">Leaflet + OpenStreetMap tiles © OpenStreetMap contributors</dd></div>
               <div className="flex justify-between gap-3"><dt className="text-inkMuted">Place search</dt><dd className="text-right font-medium text-ink">Nominatim → Photon → preset fallback</dd></div>
               <div className="flex justify-between gap-3"><dt className="text-inkMuted">Routing</dt><dd className="text-right font-medium text-ink">routing.openstreetmap.de</dd></div>
               <div className="flex justify-between gap-3"><dt className="text-inkMuted">Motion &amp; UI</dt><dd className="text-right font-medium text-ink">Motion · Tailwind CSS · Zod</dd></div>
@@ -193,7 +195,7 @@ export default function AboutPage() {
           </Card>
           <InlineNote tone="teal" icon="info">
             SafeSafar is an independent synthetic demonstration and is not affiliated with any government body, emergency
-            service, or the operators of OpenStreetMap, CARTO, Nominatim, Photon, or routing.openstreetmap.de.
+            service, or the operators of OpenStreetMap, Nominatim, Photon, or routing.openstreetmap.de.
           </InlineNote>
         </div>
       </section>

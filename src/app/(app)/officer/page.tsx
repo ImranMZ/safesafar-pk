@@ -28,6 +28,8 @@ import {
   ASSISTANCE_STATUS_LABELS,
   ASSISTANCE_STATUS_TONE,
   ROLE_LABELS,
+  SHIFT_LABELS,
+  VEHICLE_TYPE_LABELS,
 } from "@/lib/catalog";
 import { pointAlongRoute } from "@/lib/geo";
 import { formatDateTime, makeId, nowIso, timeAgo } from "@/lib/format";
@@ -85,6 +87,18 @@ function OfficerDashboard() {
   const [pings, setPings] = useState<Ping[]>([]);
   const [unitChoices, setUnitChoices] = useState<Record<string, string>>({});
   const [message, setMessage] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
+
+  const unitByDistrict = useMemo(() => {
+    const unitsByCode = new Map<string, PatrolUnit[]>();
+    for (const unit of universe.patrolUnits) {
+      const list = unitsByCode.get(unit.city_code) ?? [];
+      list.push(unit);
+      unitsByCode.set(unit.city_code, list);
+    }
+    return universe.districts
+      .map((district) => ({ district, units: unitsByCode.get(district.code) ?? [] }))
+      .filter((group) => group.units.length > 0);
+  }, [universe.patrolUnits, universe.districts]);
 
   const pingUnitObj = universe.patrolUnits.find((unit) => unit.id === pingUnit) ?? myUnit;
 
@@ -167,6 +181,11 @@ function OfficerDashboard() {
       target: pingUnitObj.call_sign,
       note: `Simulated location ping #${seq} at ${point.lat.toFixed(4)}, ${point.lng.toFixed(4)} along the synthetic patrol route. No GPS was read.`,
     });
+    addNotification({
+      title: `Simulated ping #${seq} recorded`,
+      message: `${pingUnitObj.call_sign} · ${point.lat.toFixed(4)}, ${point.lng.toFixed(4)} on a synthetic route. No real location was read or shared.`,
+      kind: "patrol",
+    });
     setMessage({
       tone: "ok",
       text: `Simulated ping #${seq} recorded for ${pingUnitObj.call_sign} at ${point.lat.toFixed(4)}, ${point.lng.toFixed(4)}. No real location was read or shared.`,
@@ -221,6 +240,7 @@ function OfficerDashboard() {
       lat: unitPosition.lat,
       lng: unitPosition.lng,
       kind: "patrol",
+      vehicle: pingUnitObj.vehicle_type,
       glyph: pingUnitObj.call_sign.replace("Safar-", "S"),
       tone: pingUnit !== myUnit.id || onDuty ? "emerald" : "ink",
       pulse: (pingUnit === myUnit.id && onDuty) || pingUnit !== myUnit.id,
@@ -230,9 +250,10 @@ function OfficerDashboard() {
         meta: `Synthetic patrol unit · ${pingUnitObj.city_label}`,
         body: (
           <>
-            {unitDutyLabel(state.unitDuty[pingUnitObj.id])} · {pingUnitObj.vehicle}
+            {unitDutyLabel(state.unitDuty[pingUnitObj.id])} · {VEHICLE_TYPE_LABELS[pingUnitObj.vehicle_type]} · {pingUnitObj.vehicle} · {SHIFT_LABELS[pingUnitObj.shift]} shift
+            {pingUnitObj.corridor_code ? ` · ${pingUnitObj.corridor_code}` : ""}
             <div className="mt-1 text-xs text-inkMuted">
-              Simulated location only. No vehicle or officer is tracked.
+              Simulated location only. Not live GPS. No vehicle or officer is tracked.
             </div>
           </>
         ),
@@ -383,7 +404,8 @@ function OfficerDashboard() {
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold text-ink">{myUnit.call_sign} · {state.profile.name}</p>
                 <p className="truncate text-xs text-inkMuted">
-                  {myUnit.vehicle} · {myUnit.city_label} · avg {myUnit.avg_speed_kmh} km/h (synthetic route)
+                  {VEHICLE_TYPE_LABELS[myUnit.vehicle_type]} · {myUnit.vehicle} · {SHIFT_LABELS[myUnit.shift]} shift · {myUnit.city_label}
+                  {myUnit.corridor_code ? ` · ${myUnit.corridor_code}` : ""}
                 </p>
               </div>
               <SyntheticBadge label="Unit" />
@@ -401,10 +423,15 @@ function OfficerDashboard() {
             <div className="mt-4 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
               <Field label="Unit to ping" htmlFor="officer-ping-unit" hint="Pings are interpolated along the unit's generated patrol route.">
                 <SelectInput id="officer-ping-unit" value={pingUnit} onChange={(event) => setPingUnit(event.target.value)}>
-                  {universe.patrolUnits.map((unit) => (
-                    <option key={unit.id} value={unit.id}>
-                      {unit.call_sign} · {unit.city_label} ({state.unitDuty[unit.id] ? "on duty" : "standby"})
-                    </option>
+                  {unitByDistrict.map(({ district, units }) => (
+                    <optgroup key={district.code} label={district.label}>
+                      {units.map((unit) => (
+                        <option key={unit.id} value={unit.id}>
+                          {unit.call_sign} · {VEHICLE_TYPE_LABELS[unit.vehicle_type]} · {SHIFT_LABELS[unit.shift]} shift
+                          {unit.corridor_code ? ` · ${unit.corridor_code}` : ""} ({state.unitDuty[unit.id] ? "on duty" : "standby"})
+                        </option>
+                      ))}
+                    </optgroup>
                   ))}
                 </SelectInput>
               </Field>
@@ -454,7 +481,7 @@ function OfficerDashboard() {
               />
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line/70 bg-white/60 px-4 py-2.5 text-[11px] text-inkMuted">
-              <span>Map tiles © OpenStreetMap contributors &amp; CARTO · Route is synthetic</span>
+              <span>Map tiles © OpenStreetMap contributors · Route and position are simulated, not live GPS</span>
               {reduceMotion && <span>Reduced motion: pulse rings are static</span>}
             </div>
           </Card>
@@ -569,11 +596,16 @@ function OfficerDashboard() {
                                           setUnitChoices((prev) => ({ ...prev, [request.id]: event.target.value }))
                                         }
                                       >
-                                        {universe.patrolUnits.map((unit) => (
-                                          <option key={unit.id} value={unit.call_sign}>
-                                            {unit.call_sign} · {unit.city_label}
-                                            {state.unitDuty[unit.id] ? " (on duty)" : " (standby)"}
-                                          </option>
+                                        {unitByDistrict.map(({ district, units }) => (
+                                          <optgroup key={district.code} label={district.label}>
+                                            {units.map((unit) => (
+                                              <option key={unit.id} value={unit.call_sign}>
+                                                {unit.call_sign} · {VEHICLE_TYPE_LABELS[unit.vehicle_type]} · {SHIFT_LABELS[unit.shift]} shift
+                                                {unit.corridor_code ? ` · ${unit.corridor_code}` : ""}
+                                                {state.unitDuty[unit.id] ? " (on duty)" : " (standby)"}
+                                              </option>
+                                            ))}
+                                          </optgroup>
                                         ))}
                                       </SelectInput>
                                     </Field>

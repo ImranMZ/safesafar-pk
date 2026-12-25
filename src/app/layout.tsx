@@ -8,7 +8,6 @@ const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-fraunces",
   display: "swap",
-  axes: ["SOFT", "WONK"],
 });
 
 const instrument = Instrument_Sans({

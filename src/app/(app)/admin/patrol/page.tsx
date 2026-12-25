@@ -20,10 +20,16 @@ import {
 } from "@/components/ui";
 import { useDemo } from "@/lib/demo/workspace";
 import { useUniverse } from "@/lib/synthetic/provider";
-import { ASSISTANCE_CATEGORY_LABELS, ASSISTANCE_STATUS_LABELS } from "@/lib/catalog";
+import {
+  ASSISTANCE_CATEGORY_LABELS,
+  ASSISTANCE_STATUS_LABELS,
+  SHIFT_LABELS,
+  VEHICLE_TYPE_GLYPHS,
+  VEHICLE_TYPE_LABELS,
+} from "@/lib/catalog";
 import { pointAlongRoute } from "@/lib/geo";
 import type { LatLng } from "@/lib/geo";
-import type { PatrolUnit } from "@/lib/synthetic/types";
+import type { PatrolUnit, PatrolVehicleType, Shift } from "@/lib/synthetic/types";
 
 const OPEN_STATUSES = ["pending", "assigned", "en_route", "on_scene"];
 
@@ -48,6 +54,8 @@ export default function AdminPatrolPage() {
   const reduceMotion = useSafarReducedMotion();
 
   const [cityFilter, setCityFilter] = useState<string>("ALL");
+  const [vehicleFilter, setVehicleFilter] = useState<"ALL" | PatrolVehicleType>("ALL");
+  const [shiftFilter, setShiftFilter] = useState<"ALL" | Shift>("ALL");
   const [running, setRunning] = useState(true);
   const [elapsed, setElapsed] = useState(0);
   const [selectedUnitId, setSelectedUnitId] = useState<string | null>(null);
@@ -70,8 +78,10 @@ export default function AdminPatrolPage() {
     () =>
       universe.patrolUnits
         .map((unit, index) => ({ unit, index }))
-        .filter(({ unit }) => cityFilter === "ALL" || unit.city_code === cityFilter),
-    [universe.patrolUnits, cityFilter],
+        .filter(({ unit }) => cityFilter === "ALL" || unit.city_code === cityFilter)
+        .filter(({ unit }) => vehicleFilter === "ALL" || unit.vehicle_type === vehicleFilter)
+        .filter(({ unit }) => shiftFilter === "ALL" || unit.shift === shiftFilter),
+    [universe.patrolUnits, cityFilter, vehicleFilter, shiftFilter],
   );
 
   const onDutyCount = universe.patrolUnits.filter((unit) => state.unitDuty[unit.id]).length;
@@ -92,7 +102,7 @@ export default function AdminPatrolPage() {
   const selectedUnit = universe.patrolUnits.find((unit) => unit.id === selectedUnitId) ?? null;
 
   const bounds = useMemo<[[number, number], [number, number]] | null>(() => {
-    const scope = cityFilter === "ALL" ? universe.patrolUnits : universe.patrolUnits.filter((unit) => unit.city_code === cityFilter);
+    const scope = visibleUnits.map(({ unit }) => unit);
     if (scope.length === 0) return null;
     let minLat = Infinity;
     let maxLat = -Infinity;
@@ -112,7 +122,7 @@ export default function AdminPatrolPage() {
       [minLat - padLat, minLng - padLng],
       [maxLat + padLat, maxLng + padLng],
     ];
-  }, [universe.patrolUnits, cityFilter]);
+  }, [visibleUnits]);
 
   const center: [number, number] = useMemo(() => {
     if (!bounds) return [30.9, 72.3];
@@ -162,24 +172,26 @@ export default function AdminPatrolPage() {
         lat: position.lat,
         lng: position.lng,
         kind: "patrol",
-        glyph: unit.call_sign.replace("Safar-", "S"),
+        vehicle: unit.vehicle_type,
+        glyph: VEHICLE_TYPE_GLYPHS[unit.vehicle_type],
         tone: onDuty ? "emerald" : "ink",
         pulse: onDuty && selected,
         zIndexOffset: selected ? 900 : onDuty ? 300 : 100,
         popup: {
           title: unit.call_sign,
-          meta: `Synthetic patrol unit · ${unit.city_label}`,
+          meta: `Synthetic ${VEHICLE_TYPE_LABELS[unit.vehicle_type].toLowerCase()} · ${unit.city_label}`,
           body: (
             <>
               <div>
-                {onDuty ? "On duty" : "Standby"} · {unit.officer_name}
+                {onDuty ? "On duty" : "Standby"} · {unit.officer_name} · {SHIFT_LABELS[unit.shift]} shift
               </div>
               <div className="mt-0.5 text-xs text-inkMuted">
-                {unit.vehicle} · avg {unit.avg_speed_kmh} km/h · loop {Math.round(progress * 100)}%
+                {unit.vehicle}
+                {unit.corridor_code ? ` · ${unit.corridor_code}` : ""} · avg {unit.avg_speed_kmh} km/h · loop {Math.round(progress * 100)}%
               </div>
             </>
           ),
-          note: unit.disclaimer,
+          note: `${unit.disclaimer} Position is simulated, not live GPS.`,
         },
       });
     }
@@ -229,7 +241,7 @@ export default function AdminPatrolPage() {
         kicker="Admin console · Patrol board"
         title="Patrol board"
         urdu="گشت بورڈ"
-        description="Watch eight synthetic patrol units glide along generated loops across Punjab. Start or pause simulated duty, follow a unit, and see open fictional assistance requests on the same map. No real vehicle, officer, or GPS signal is involved."
+        description="Watch synthetic patrol units glide along generated loops across Punjab districts and corridors. Start or pause simulated duty, follow a unit, and see open fictional assistance requests on the same map. No real vehicle, officer, or GPS signal is involved."
         icon="map"
         actions={
           <>
@@ -244,7 +256,7 @@ export default function AdminPatrolPage() {
       />
       <SyntheticNotice
         className="mb-5"
-        text="Patrol units, officers, vehicles, routes, and speeds are entirely fictional and generated by the synthetic dataset. Animation runs only in this browser tab and stops when reduced motion is enabled."
+        text="Patrol units, officers, vehicles, routes, speeds, and positions are entirely fictional and generated from the synthetic dataset. Movement is simulated in this browser tab only (not live GPS) and stops when reduced motion is enabled."
       />
 
       <div className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -308,7 +320,7 @@ export default function AdminPatrolPage() {
               </div>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line/70 bg-white/60 px-4 py-3 text-[11px] text-inkMuted">
-              <span>Map tiles © OpenStreetMap contributors &amp; CARTO · Loops and positions are synthetic</span>
+              <span>Map tiles © OpenStreetMap contributors · Loops and positions are simulated (not live)</span>
               <span className="flex flex-wrap items-center gap-3">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-[4px] bg-emerald" /> On-duty unit
@@ -368,6 +380,34 @@ export default function AdminPatrolPage() {
                   })}
                 </SelectInput>
               </Field>
+              <Field label="Vehicle type" htmlFor="patrol-vehicle">
+                <SelectInput
+                  id="patrol-vehicle"
+                  value={vehicleFilter}
+                  onChange={(event) => setVehicleFilter(event.target.value as "ALL" | PatrolVehicleType)}
+                >
+                  <option value="ALL">All vehicles</option>
+                  {(Object.keys(VEHICLE_TYPE_LABELS) as PatrolVehicleType[]).map((key) => (
+                    <option key={key} value={key}>
+                      {VEHICLE_TYPE_LABELS[key]}
+                    </option>
+                  ))}
+                </SelectInput>
+              </Field>
+              <Field label="Shift" htmlFor="patrol-shift">
+                <SelectInput
+                  id="patrol-shift"
+                  value={shiftFilter}
+                  onChange={(event) => setShiftFilter(event.target.value as "ALL" | Shift)}
+                >
+                  <option value="ALL">All shifts</option>
+                  {(Object.keys(SHIFT_LABELS) as Shift[]).map((key) => (
+                    <option key={key} value={key}>
+                      {SHIFT_LABELS[key]}
+                    </option>
+                  ))}
+                </SelectInput>
+              </Field>
               <div>
                 <p className="safar-label">Simulation</p>
                 <div className="flex gap-2">
@@ -386,19 +426,19 @@ export default function AdminPatrolPage() {
                   </Button>
                 </div>
               </div>
-            </div>
-            {selectedUnit && (
+              </div>
+{selectedUnit && (
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-tile border border-emerald/20 bg-emerald-soft/50 px-3.5 py-2.5 text-[12.5px]">
-                <span className="text-ink">
-                  <strong className="font-semibold">{selectedUnit.call_sign}</strong> · {selectedUnit.officer_name} · {selectedUnit.vehicle}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setSelectedUnitId(null)}
-                  className="text-[11.5px] font-semibold text-teal hover:underline"
-                >
-                  Clear selection
-                </button>
+              <span className="text-ink">
+                <strong className="font-semibold">{selectedUnit.call_sign}</strong> · {selectedUnit.officer_name} · {selectedUnit.vehicle} · {SHIFT_LABELS[selectedUnit.shift]} shift{selectedUnit.corridor_code ? ` · ${selectedUnit.corridor_code}` : ""}
+              </span>
+              <button
+                type="button"
+                onClick={() => setSelectedUnitId(null)}
+                className="text-[11.5px] font-semibold text-teal hover:underline"
+              >
+                Clear selection
+              </button>
               </div>
             )}
           </Card>
@@ -406,101 +446,103 @@ export default function AdminPatrolPage() {
           <Card className="overflow-hidden">
             <div className="flex items-center justify-between gap-2 border-b border-line/70 px-4 py-3">
               <h2 className="font-display text-base font-semibold text-ink">
-                {cityFilter === "ALL" ? "All synthetic units" : `${universe.districts.find((d) => d.code === cityFilter)?.label ?? ""} units`}
+              {cityFilter === "ALL" ? "All synthetic units" : `${universe.districts.find((d) => d.code === cityFilter)?.label ?? ""} units`}
               </h2>
               <Badge tone="teal" dot>
-                {visibleUnits.length} shown
+              {visibleUnits.length} shown
               </Badge>
             </div>
             {visibleUnits.length === 0 ? (
               <div className="p-5 text-center">
-                <p className="text-sm font-semibold text-ink">No synthetic units in this district</p>
-                <p className="mt-1 text-xs leading-relaxed text-inkMuted">
-                  Patrol units are generated for eight districts. Choose All Punjab or another district.
-                </p>
-                <Button size="sm" variant="secondary" className="mt-3" onClick={() => setCityFilter("ALL")}>
-                  Show all units
-                </Button>
+              <p className="text-sm font-semibold text-ink">No synthetic units match these filters</p>
+              <p className="mt-1 text-xs leading-relaxed text-inkMuted">
+                Try All Punjab or clear a vehicle/shift filter to see more synthetic patrol units.
+              </p>
+              <Button size="sm" variant="secondary" className="mt-3" onClick={() => { setCityFilter("ALL"); setVehicleFilter("ALL"); setShiftFilter("ALL"); }}>
+                Clear filters
+              </Button>
               </div>
             ) : (
               <ul className="safe-scroll max-h-[640px] divide-y divide-line/60 overflow-y-auto">
-                {visibleUnits.map(({ unit, index }) => {
-                  const onDuty = Boolean(state.unitDuty[unit.id]);
-                  const selected = unit.id === selectedUnitId;
-                  const progress = onDuty ? progressFor(index, elapsed) : 0;
-                  const position = positions.get(unit.id) ?? { lat: unit.base_lat, lng: unit.base_lng };
-                  return (
-                    <li key={unit.id} className={selected ? "bg-emerald-soft/45" : ""}>
-                      <div className="px-4 py-3.5">
-                        <div className="flex items-start gap-3">
-                          <span
-                            className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-[11px] font-bold ${
-                              onDuty ? "bg-emerald text-paper" : "bg-sand text-inkSoft"
-                            }`}
+              {visibleUnits.map(({ unit, index }) => {
+                const onDuty = Boolean(state.unitDuty[unit.id]);
+                const selected = unit.id === selectedUnitId;
+                const progress = onDuty ? progressFor(index, elapsed) : 0;
+                const position = positions.get(unit.id) ?? { lat: unit.base_lat, lng: unit.base_lng };
+                return (
+                  <li key={unit.id} className={selected ? "bg-emerald-soft/45" : ""}>
+                    <div className="px-4 py-3.5">
+                      <div className="flex items-start gap-3">
+                        <span
+                          className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-[11px] font-bold ${
+                            onDuty ? "bg-emerald text-paper" : "bg-sand text-inkSoft"
+                          }`}
+                        >
+                          {unit.call_sign.replace("Safar-", "S")}
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedUnitId(selected ? null : unit.id)}
+                            className="block text-left"
+                            aria-pressed={selected}
                           >
-                            {unit.call_sign.replace("Safar-", "S")}
-                          </span>
-                          <div className="min-w-0 flex-1">
-                            <button
-                              type="button"
-                              onClick={() => setSelectedUnitId(selected ? null : unit.id)}
-                              className="block text-left"
-                              aria-pressed={selected}
-                            >
-                              <span className="flex flex-wrap items-center gap-1.5">
-                                <span className="text-[13.5px] font-semibold text-ink">{unit.call_sign}</span>
-                                <Badge tone={onDuty ? "leaf" : "sand"} dot>
-                                  {onDuty ? "On duty" : "Standby"}
-                                </Badge>
-                                <span className="text-[11px] text-inkMuted">{unit.city_label}</span>
-                              </span>
-                              <span className="mt-0.5 block text-xs leading-snug text-inkSoft">
-                                {unit.officer_name} · {unit.vehicle} · avg {unit.avg_speed_kmh} km/h
-                              </span>
-                            </button>
-                            <div className="mt-2 flex items-center gap-2">
-                              <ProgressBar
-                                value={progress * 100}
-                                tone={onDuty ? "emerald" : "teal"}
-                                className="h-1.5 flex-1"
-                                label={`${unit.call_sign} loop progress`}
-                              />
-                              <span className="w-[110px] shrink-0 text-right font-mono text-[10.5px] text-inkMuted">
-                                {position.lat.toFixed(3)}, {position.lng.toFixed(3)}
-                              </span>
-                            </div>
-                          </div>
-                          <div className="flex shrink-0 flex-col gap-1.5">
-                            <Button
-                              size="sm"
-                              variant={onDuty ? "secondary" : "primary"}
-                              icon={onDuty ? "pause" : "play"}
-                              onClick={() => toggleDuty(unit)}
-                              className="!h-8 !px-2.5 !text-[11.5px]"
-                            >
-                              {onDuty ? "Standby" : "On duty"}
-                            </Button>
+                            <span className="flex flex-wrap items-center gap-1.5">
+                              <span className="text-[13.5px] font-semibold text-ink">{unit.call_sign}</span>
+                              <Badge tone={onDuty ? "leaf" : "sand"} dot>
+                                {onDuty ? "On duty" : "Standby"}
+                              </Badge>
+                              <span className="text-[11px] text-inkMuted">{unit.city_label}</span>
+                            </span>
+                            <span className="mt-0.5 block text-xs leading-snug text-inkSoft">
+                              {unit.officer_name} · {VEHICLE_TYPE_LABELS[unit.vehicle_type]} · {unit.vehicle} · {SHIFT_LABELS[unit.shift]} shift
+                              {unit.corridor_code ? ` · ${unit.corridor_code}` : ""}
+                            </span>
+                            <span className="mt-0.5 block text-[11px] text-inkMuted">Simulated position · not live GPS</span>
+                          </button>
+                          <div className="mt-2 flex items-center gap-2">
+                            <ProgressBar
+                              value={progress * 100}
+                              tone={onDuty ? "emerald" : "teal"}
+                              className="h-1.5 flex-1"
+                              label={`${unit.call_sign} loop progress`}
+                            />
+                            <span className="w-[110px] shrink-0 text-right font-mono text-[10.5px] text-inkMuted">
+                              {position.lat.toFixed(3)}, {position.lng.toFixed(3)}
+                            </span>
                           </div>
                         </div>
-                        {selected && (
-                          <div className="mt-3 rounded-xl border border-line bg-white/75 p-3 text-[11.5px] leading-relaxed text-inkSoft">
-                            <p>
-                              <strong className="font-semibold text-ink">Synthetic loop:</strong> {unit.route.length} waypoints around{" "}
-                              {unit.city_label}, completed in about {loopDuration(index)} seconds of simulated time.
-                            </p>
-                            <p className="mt-1 text-inkMuted">{unit.disclaimer}</p>
-                          </div>
-                        )}
+                        <div className="flex shrink-0 flex-col gap-1.5">
+                          <Button
+                            size="sm"
+                            variant={onDuty ? "secondary" : "primary"}
+                            icon={onDuty ? "pause" : "play"}
+                            onClick={() => toggleDuty(unit)}
+                            className="!h-8 !px-2.5 !text-[11.5px]"
+                          >
+                            {onDuty ? "Standby" : "On duty"}
+                          </Button>
+                        </div>
                       </div>
-                    </li>
-                  );
-                })}
+                      {selected && (
+                        <div className="mt-3 rounded-xl border border-line bg-white/75 p-3 text-[11.5px] leading-relaxed text-inkSoft">
+                          <p>
+                            <strong className="font-semibold text-ink">Synthetic loop:</strong> {unit.route.length} waypoints around{" "}
+                            {unit.city_label}, completed in about {loopDuration(index)} seconds of simulated time.
+                          </p>
+                          <p className="mt-1 text-inkMuted">{unit.disclaimer}</p>
+                        </div>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
               </ul>
             )}
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line/70 bg-white/60 px-4 py-2.5 text-[11px] text-inkMuted">
               <span>Duty changes are logged to the audit trail</span>
               <Link href="/admin/audit" className="font-semibold text-teal hover:underline">
-                Open audit log →
+              Open audit log →
               </Link>
             </div>
           </Card>
@@ -509,3 +551,4 @@ export default function AdminPatrolPage() {
     </div>
   );
 }
+

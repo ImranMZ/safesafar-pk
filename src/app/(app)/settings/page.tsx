@@ -228,8 +228,9 @@ export default function SettingsPage() {
               <p className="safar-kicker mb-1">Coverage</p>
               <h2 className="font-display text-xl font-semibold tracking-[-0.015em] text-ink">Punjab-only synthetic parity</h2>
               <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-inkSoft">
-                The synthetic universe covers 12 Punjab districts with 848 records across nine datasets. Map tiles, place
-                search, and routing use real OpenStreetMap-based services; every app record is fictional.
+                The demo universe covers 12 Punjab districts with 2,214 records across twelve datasets. Map tiles, live
+                place search, and routing use real OpenStreetMap-based services; every safety record is fictional and
+                reference places carry only names and approximate coordinates.
               </p>
             </div>
             <Button href="/data-methodology" size="sm" variant="secondary" icon="database">Data &amp; methodology</Button>

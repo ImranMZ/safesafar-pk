@@ -2,221 +2,331 @@
   {
     "id": "SS-NOTIF-01",
     "title": "Synthetic datasets loaded",
-    "message": "The SafeSafar demo workspace is ready. Every record is fictional and clearly labelled.",
+    "message": "The SafeSafar demo workspace is ready. Every safety record is fictional and clearly labelled.",
     "kind": "dataset",
     "created_at": "2026-12-20T12:00:00.000Z",
     "read": false,
     "synthetic": true,
     "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
-    "dataset_version": "1.0.0"
+    "dataset_version": "2.0.0"
   },
   {
     "id": "SS-NOTIF-02",
     "title": "Demo report queue updated",
     "message": "A fictional community observation is waiting in the simulated moderation queue.",
     "kind": "report",
-    "created_at": "2026-12-20T07:00:00.000Z",
+    "created_at": "2026-12-20T09:00:00.000Z",
     "read": true,
     "synthetic": true,
     "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
-    "dataset_version": "1.0.0"
+    "dataset_version": "2.0.0"
   },
   {
     "id": "SS-NOTIF-03",
     "title": "Patrol units on the move (simulated)",
-    "message": "Synthetic patrol markers are following generated routes on the admin live map.",
+    "message": "Synthetic patrol markers are following generated routes on the admin live map. Positions are not live.",
     "kind": "patrol",
-    "created_at": "2026-12-20T02:00:00.000Z",
+    "created_at": "2026-12-20T06:00:00.000Z",
     "read": true,
     "synthetic": true,
     "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
-    "dataset_version": "1.0.0"
+    "dataset_version": "2.0.0"
   },
   {
     "id": "SS-NOTIF-04",
     "title": "Assistance request assigned (demo)",
     "message": "A fictional request was assigned to a synthetic patrol unit for demonstration.",
     "kind": "assistance",
-    "created_at": "2026-12-19T21:00:00.000Z",
+    "created_at": "2026-12-20T03:00:00.000Z",
     "read": false,
     "synthetic": true,
     "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
-    "dataset_version": "1.0.0"
+    "dataset_version": "2.0.0"
   },
   {
     "id": "SS-NOTIF-05",
     "title": "Reminder: no real data here",
     "message": "SafeSafar uses generated scenarios only. Never treat demo records as real safety information.",
     "kind": "safety",
-    "created_at": "2026-12-19T16:00:00.000Z",
+    "created_at": "2026-12-20T00:00:00.000Z",
     "read": true,
     "synthetic": true,
     "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
-    "dataset_version": "1.0.0"
+    "dataset_version": "2.0.0"
   },
   {
     "id": "SS-NOTIF-06",
     "title": "Moderation review completed (simulated)",
     "message": "A demo observation was approved in the simulated queue and appears on the example map layer.",
     "kind": "report",
-    "created_at": "2026-12-19T11:00:00.000Z",
+    "created_at": "2026-12-19T21:00:00.000Z",
     "read": true,
     "synthetic": true,
     "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
-    "dataset_version": "1.0.0"
+    "dataset_version": "2.0.0"
   },
   {
     "id": "SS-NOTIF-07",
-    "title": "Synthetic datasets loaded",
-    "message": "The SafeSafar demo workspace is ready. Every record is fictional and clearly labelled.",
+    "title": "New reference place search available",
+    "message": "Public place names and approximate coordinates can now be searched. No safety data is attached.",
     "kind": "dataset",
-    "created_at": "2026-12-19T06:00:00.000Z",
+    "created_at": "2026-12-19T18:00:00.000Z",
     "read": false,
     "synthetic": true,
     "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
-    "dataset_version": "1.0.0"
+    "dataset_version": "2.0.0"
   },
   {
     "id": "SS-NOTIF-08",
-    "title": "Demo report queue updated",
-    "message": "A fictional community observation is waiting in the simulated moderation queue.",
-    "kind": "report",
-    "created_at": "2026-12-19T01:00:00.000Z",
+    "title": "Intercity corridor layer added",
+    "message": "Twelve approximate corridor alignments now show synthetic hotspots in the journey planner.",
+    "kind": "patrol",
+    "created_at": "2026-12-19T15:00:00.000Z",
     "read": true,
     "synthetic": true,
     "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
-    "dataset_version": "1.0.0"
+    "dataset_version": "2.0.0"
   },
   {
     "id": "SS-NOTIF-09",
-    "title": "Patrol units on the move (simulated)",
-    "message": "Synthetic patrol markers are following generated routes on the admin live map.",
-    "kind": "patrol",
-    "created_at": "2026-12-18T20:00:00.000Z",
+    "title": "Synthetic datasets loaded",
+    "message": "The SafeSafar demo workspace is ready. Every safety record is fictional and clearly labelled.",
+    "kind": "dataset",
+    "created_at": "2026-12-19T12:00:00.000Z",
     "read": true,
     "synthetic": true,
     "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
-    "dataset_version": "1.0.0"
+    "dataset_version": "2.0.0"
   },
   {
     "id": "SS-NOTIF-10",
+    "title": "Demo report queue updated",
+    "message": "A fictional community observation is waiting in the simulated moderation queue.",
+    "kind": "report",
+    "created_at": "2026-12-19T09:00:00.000Z",
+    "read": false,
+    "synthetic": true,
+    "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-NOTIF-11",
+    "title": "Patrol units on the move (simulated)",
+    "message": "Synthetic patrol markers are following generated routes on the admin live map. Positions are not live.",
+    "kind": "patrol",
+    "created_at": "2026-12-19T06:00:00.000Z",
+    "read": true,
+    "synthetic": true,
+    "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-NOTIF-12",
     "title": "Assistance request assigned (demo)",
     "message": "A fictional request was assigned to a synthetic patrol unit for demonstration.",
     "kind": "assistance",
+    "created_at": "2026-12-19T03:00:00.000Z",
+    "read": true,
+    "synthetic": true,
+    "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-NOTIF-13",
+    "title": "Reminder: no real data here",
+    "message": "SafeSafar uses generated scenarios only. Never treat demo records as real safety information.",
+    "kind": "safety",
+    "created_at": "2026-12-19T00:00:00.000Z",
+    "read": false,
+    "synthetic": true,
+    "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-NOTIF-14",
+    "title": "Moderation review completed (simulated)",
+    "message": "A demo observation was approved in the simulated queue and appears on the example map layer.",
+    "kind": "report",
+    "created_at": "2026-12-18T21:00:00.000Z",
+    "read": true,
+    "synthetic": true,
+    "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-NOTIF-15",
+    "title": "New reference place search available",
+    "message": "Public place names and approximate coordinates can now be searched. No safety data is attached.",
+    "kind": "dataset",
+    "created_at": "2026-12-18T18:00:00.000Z",
+    "read": true,
+    "synthetic": true,
+    "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-NOTIF-16",
+    "title": "Intercity corridor layer added",
+    "message": "Twelve approximate corridor alignments now show synthetic hotspots in the journey planner.",
+    "kind": "patrol",
     "created_at": "2026-12-18T15:00:00.000Z",
     "read": false,
     "synthetic": true,
     "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
-    "dataset_version": "1.0.0"
-  },
-  {
-    "id": "SS-NOTIF-11",
-    "title": "Reminder: no real data here",
-    "message": "SafeSafar uses generated scenarios only. Never treat demo records as real safety information.",
-    "kind": "safety",
-    "created_at": "2026-12-18T10:00:00.000Z",
-    "read": true,
-    "synthetic": true,
-    "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
-    "dataset_version": "1.0.0"
-  },
-  {
-    "id": "SS-NOTIF-12",
-    "title": "Moderation review completed (simulated)",
-    "message": "A demo observation was approved in the simulated queue and appears on the example map layer.",
-    "kind": "report",
-    "created_at": "2026-12-18T05:00:00.000Z",
-    "read": true,
-    "synthetic": true,
-    "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
-    "dataset_version": "1.0.0"
-  },
-  {
-    "id": "SS-NOTIF-13",
-    "title": "Synthetic datasets loaded",
-    "message": "The SafeSafar demo workspace is ready. Every record is fictional and clearly labelled.",
-    "kind": "dataset",
-    "created_at": "2026-12-18T00:00:00.000Z",
-    "read": false,
-    "synthetic": true,
-    "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
-    "dataset_version": "1.0.0"
-  },
-  {
-    "id": "SS-NOTIF-14",
-    "title": "Demo report queue updated",
-    "message": "A fictional community observation is waiting in the simulated moderation queue.",
-    "kind": "report",
-    "created_at": "2026-12-17T19:00:00.000Z",
-    "read": true,
-    "synthetic": true,
-    "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
-    "dataset_version": "1.0.0"
-  },
-  {
-    "id": "SS-NOTIF-15",
-    "title": "Patrol units on the move (simulated)",
-    "message": "Synthetic patrol markers are following generated routes on the admin live map.",
-    "kind": "patrol",
-    "created_at": "2026-12-17T14:00:00.000Z",
-    "read": true,
-    "synthetic": true,
-    "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
-    "dataset_version": "1.0.0"
-  },
-  {
-    "id": "SS-NOTIF-16",
-    "title": "Assistance request assigned (demo)",
-    "message": "A fictional request was assigned to a synthetic patrol unit for demonstration.",
-    "kind": "assistance",
-    "created_at": "2026-12-17T09:00:00.000Z",
-    "read": false,
-    "synthetic": true,
-    "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
-    "dataset_version": "1.0.0"
+    "dataset_version": "2.0.0"
   },
   {
     "id": "SS-NOTIF-17",
-    "title": "Reminder: no real data here",
-    "message": "SafeSafar uses generated scenarios only. Never treat demo records as real safety information.",
-    "kind": "safety",
-    "created_at": "2026-12-17T04:00:00.000Z",
+    "title": "Synthetic datasets loaded",
+    "message": "The SafeSafar demo workspace is ready. Every safety record is fictional and clearly labelled.",
+    "kind": "dataset",
+    "created_at": "2026-12-18T12:00:00.000Z",
     "read": true,
     "synthetic": true,
     "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
-    "dataset_version": "1.0.0"
+    "dataset_version": "2.0.0"
   },
   {
     "id": "SS-NOTIF-18",
-    "title": "Moderation review completed (simulated)",
-    "message": "A demo observation was approved in the simulated queue and appears on the example map layer.",
-    "kind": "report",
-    "created_at": "2026-12-16T23:00:00.000Z",
-    "read": true,
-    "synthetic": true,
-    "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
-    "dataset_version": "1.0.0"
-  },
-  {
-    "id": "SS-NOTIF-19",
-    "title": "Synthetic datasets loaded",
-    "message": "The SafeSafar demo workspace is ready. Every record is fictional and clearly labelled.",
-    "kind": "dataset",
-    "created_at": "2026-12-16T18:00:00.000Z",
-    "read": false,
-    "synthetic": true,
-    "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
-    "dataset_version": "1.0.0"
-  },
-  {
-    "id": "SS-NOTIF-20",
     "title": "Demo report queue updated",
     "message": "A fictional community observation is waiting in the simulated moderation queue.",
     "kind": "report",
-    "created_at": "2026-12-16T13:00:00.000Z",
+    "created_at": "2026-12-18T09:00:00.000Z",
     "read": true,
     "synthetic": true,
     "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
-    "dataset_version": "1.0.0"
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-NOTIF-19",
+    "title": "Patrol units on the move (simulated)",
+    "message": "Synthetic patrol markers are following generated routes on the admin live map. Positions are not live.",
+    "kind": "patrol",
+    "created_at": "2026-12-18T06:00:00.000Z",
+    "read": false,
+    "synthetic": true,
+    "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-NOTIF-20",
+    "title": "Assistance request assigned (demo)",
+    "message": "A fictional request was assigned to a synthetic patrol unit for demonstration.",
+    "kind": "assistance",
+    "created_at": "2026-12-18T03:00:00.000Z",
+    "read": true,
+    "synthetic": true,
+    "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-NOTIF-21",
+    "title": "Reminder: no real data here",
+    "message": "SafeSafar uses generated scenarios only. Never treat demo records as real safety information.",
+    "kind": "safety",
+    "created_at": "2026-12-18T00:00:00.000Z",
+    "read": true,
+    "synthetic": true,
+    "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-NOTIF-22",
+    "title": "Moderation review completed (simulated)",
+    "message": "A demo observation was approved in the simulated queue and appears on the example map layer.",
+    "kind": "report",
+    "created_at": "2026-12-17T21:00:00.000Z",
+    "read": false,
+    "synthetic": true,
+    "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-NOTIF-23",
+    "title": "New reference place search available",
+    "message": "Public place names and approximate coordinates can now be searched. No safety data is attached.",
+    "kind": "dataset",
+    "created_at": "2026-12-17T18:00:00.000Z",
+    "read": true,
+    "synthetic": true,
+    "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-NOTIF-24",
+    "title": "Intercity corridor layer added",
+    "message": "Twelve approximate corridor alignments now show synthetic hotspots in the journey planner.",
+    "kind": "patrol",
+    "created_at": "2026-12-17T15:00:00.000Z",
+    "read": true,
+    "synthetic": true,
+    "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-NOTIF-25",
+    "title": "Synthetic datasets loaded",
+    "message": "The SafeSafar demo workspace is ready. Every safety record is fictional and clearly labelled.",
+    "kind": "dataset",
+    "created_at": "2026-12-17T12:00:00.000Z",
+    "read": false,
+    "synthetic": true,
+    "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-NOTIF-26",
+    "title": "Demo report queue updated",
+    "message": "A fictional community observation is waiting in the simulated moderation queue.",
+    "kind": "report",
+    "created_at": "2026-12-17T09:00:00.000Z",
+    "read": true,
+    "synthetic": true,
+    "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-NOTIF-27",
+    "title": "Patrol units on the move (simulated)",
+    "message": "Synthetic patrol markers are following generated routes on the admin live map. Positions are not live.",
+    "kind": "patrol",
+    "created_at": "2026-12-17T06:00:00.000Z",
+    "read": true,
+    "synthetic": true,
+    "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-NOTIF-28",
+    "title": "Assistance request assigned (demo)",
+    "message": "A fictional request was assigned to a synthetic patrol unit for demonstration.",
+    "kind": "assistance",
+    "created_at": "2026-12-17T03:00:00.000Z",
+    "read": false,
+    "synthetic": true,
+    "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-NOTIF-29",
+    "title": "Reminder: no real data here",
+    "message": "SafeSafar uses generated scenarios only. Never treat demo records as real safety information.",
+    "kind": "safety",
+    "created_at": "2026-12-17T00:00:00.000Z",
+    "read": true,
+    "synthetic": true,
+    "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-NOTIF-30",
+    "title": "Moderation review completed (simulated)",
+    "message": "A demo observation was approved in the simulated queue and appears on the example map layer.",
+    "kind": "report",
+    "created_at": "2026-12-16T21:00:00.000Z",
+    "read": true,
+    "synthetic": true,
+    "disclaimer": "SYNTHETIC NOTIFICATION — DEMO CONTENT",
+    "dataset_version": "2.0.0"
   }
 ]

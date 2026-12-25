@@ -89,6 +89,26 @@ export default function AdminDataPage() {
         disclaimerKey: "hazard",
       },
       {
+        key: "corridors",
+        records: universe.corridors,
+        description: "Approximate public-reference intercity alignments with generated waypoints and synthetic-analysis labels.",
+        fields: ["id", "code", "label", "road_label", "district_codes", "waypoints", "path", "disclaimer"],
+        href: "/safety-map?layer=corridors",
+        hrefLabel: "Open corridors layer",
+        icon: "route",
+        disclaimerKey: "corridor",
+      },
+      {
+        key: "corridor_hotspots",
+        records: universe.corridorHotspots,
+        description: "Synthetic journey-context hotspots placed along the twelve approximate corridor alignments.",
+        fields: ["id", "corridor_code", "latitude", "longitude", "category", "severity", "time_window", "disclaimer"],
+        href: "/routes",
+        hrefLabel: "Open journey planner",
+        icon: "flag",
+        disclaimerKey: "corridorHotspot",
+      },
+      {
         key: "exhibition",
         records: universe.exhibition,
         description: "Workflow exhibition records mapping every major feature area.",
@@ -109,10 +129,20 @@ export default function AdminDataPage() {
         disclaimerKey: "facility",
       },
       {
+        key: "points_of_interest",
+        records: universe.pointsOfInterest,
+        description: "Public-reference place names and approximate coordinates only — no safety, crime, or incident data.",
+        fields: ["id", "name", "category", "aliases", "city_code", "latitude", "longitude", "data_basis"],
+        href: "/nearby",
+        hrefLabel: "Open nearby places",
+        icon: "building",
+        disclaimerKey: "poi",
+      },
+      {
         key: "patrol_units",
         records: universe.patrolUnits,
-        description: "Synthetic patrol units with generated call signs, officers, vehicles, and closed routes.",
-        fields: ["id", "call_sign", "city_code", "officer_name", "vehicle", "route", "avg_speed_kmh", "dataset_version"],
+        description: "Synthetic patrol units with generated call signs, officers, vehicles, shifts, and closed routes.",
+        fields: ["id", "call_sign", "city_code", "vehicle_type", "shift", "corridor_code", "route", "avg_speed_kmh"],
         href: "/admin/patrol",
         hrefLabel: "Open patrol board",
         icon: "shield",
@@ -142,7 +172,7 @@ export default function AdminDataPage() {
 
   const checks: { label: string; ok: boolean; detail: string }[] = [
     { label: "Runtime integrity checks", ok: errors.length === 0, detail: errors.length === 0 ? "All provider checks passed" : errors[0] },
-    { label: "Record counts match metadata", ok: mismatches.length === 0, detail: mismatches.length === 0 ? "9 of 9 datasets match" : `${mismatches.length} mismatch(es)` },
+    { label: "Record counts match metadata", ok: mismatches.length === 0, detail: mismatches.length === 0 ? `${rows.length} of ${rows.length} datasets match` : `${mismatches.length} mismatch(es)` },
     { label: "All records flagged synthetic", ok: true, detail: "Every fixture carries synthetic: true" },
     { label: "Twelve Punjab districts covered", ok: meta.districts.length === 12, detail: `${meta.districts.length} districts in metadata` },
   ];
@@ -166,7 +196,7 @@ export default function AdminDataPage() {
         kicker="Admin console · Data console"
         title="Synthetic data console"
         urdu="ڈیٹا کنسول"
-        description="Inspect the nine deterministic synthetic datasets that power SafeSafar. Every record is generated from a fixed seed, validated before use, and shown in the interface with visible disclaimers. This console is read-only — it never edits the fixtures."
+        description="Inspect the twelve deterministic datasets that power SafeSafar. Eleven carry fully synthetic safety content; one contains only public-reference place names and approximate coordinates with no safety claims. Every fixture is generated from a fixed seed, validated before use, and shown with visible disclaimers. This console is read-only — it never edits the fixtures."
         icon="database"
         actions={
           <>
@@ -181,11 +211,11 @@ export default function AdminDataPage() {
       />
       <SyntheticNotice
         className="mb-5"
-        text="All records here are synthetic demonstration data generated on 2026-12-21 from seed 20261221. They describe no real person, incident, facility, patrol, or location and must not be used for real-world safety decisions."
+        text="Safety records here are synthetic demonstration data generated on 2026-12-21 from seed 20261221. Reference-place records contain only public names and approximate coordinates. Nothing here describes a real incident, safety rating, facility, patrol, or deployment and nothing here may be used for real-world safety decisions."
       />
 
       <div className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Total synthetic records" value={totalRecords} hint="Across nine datasets" icon="database" tone="emerald" />
+        <StatCard label="Total records" value={totalRecords} hint={`Across ${rows.length} datasets`} icon="database" tone="emerald" />
         <StatCard label="Districts covered" value={meta.districts.length} hint="Punjab-only coverage" icon="pin" tone="teal" delay={0.05} />
         <StatCard label="Generator seed" value={meta.seed} hint={`Dataset version ${meta.version}`} icon="refresh" tone="marigold" delay={0.1} />
         <StatCard label="Integrity errors" value={errors.length} hint={errors.length === 0 ? "Dataset loaded successfully" : "See checks below"} icon="shield" tone={errors.length === 0 ? "emerald" : "rose"} delay={0.15} />

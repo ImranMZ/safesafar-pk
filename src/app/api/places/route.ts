@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import facilities from "@/data/synthetic/facilities.json";
+import { searchLocalPlaces } from "@/lib/places";
 
 export const runtime = "nodejs";
 
@@ -9,7 +9,7 @@ type PlaceResult = {
   detail: string;
   lat: number;
   lng: number;
-  source: "nominatim" | "photon" | "synthetic-fallback";
+  source: "nominatim" | "photon" | "synthetic-fallback" | "public-reference" | "preset";
 };
 
 const PK_BOUNDS = { minLat: 23, maxLat: 38, minLng: 60, maxLng: 78 };
@@ -41,58 +41,15 @@ function allow(client: string, limit: number, windowMs: number): boolean {
   return true;
 }
 
-function syntheticFallback(query: string): PlaceResult[] {
-  const needle = query.toLocaleLowerCase("en");
-  const districts: { label: string; lat: number; lng: number }[] = [
-    { label: "Lahore", lat: 31.5204, lng: 74.3587 },
-    { label: "Faisalabad", lat: 31.4504, lng: 73.135 },
-    { label: "Rawalpindi", lat: 33.5651, lng: 73.0169 },
-    { label: "Multan", lat: 30.1575, lng: 71.5249 },
-    { label: "Gujranwala", lat: 32.1877, lng: 74.1945 },
-    { label: "Sialkot", lat: 32.4945, lng: 74.5229 },
-    { label: "Bahawalpur", lat: 29.3956, lng: 71.6836 },
-    { label: "Sargodha", lat: 32.0836, lng: 72.6711 },
-    { label: "Sheikhupura", lat: 31.7167, lng: 73.985 },
-    { label: "Rahim Yar Khan", lat: 28.4202, lng: 70.2952 },
-    { label: "Dera Ghazi Khan", lat: 30.0561, lng: 70.6348 },
-    { label: "Gujrat", lat: 32.5731, lng: 74.0789 },
-  ];
-  const items: PlaceResult[] = [];
-  for (const district of districts) {
-    if (district.label.toLocaleLowerCase("en").includes(needle)) {
-      items.push({
-        id: `syn-district-${district.label}`,
-        label: `${district.label}, Punjab`,
-        detail: "Punjab district centre · map reference (demo search fallback)",
-        lat: district.lat,
-        lng: district.lng,
-        source: "synthetic-fallback",
-      });
-    }
-  }
-  const facilityRows = facilities as Array<{
-    id: string;
-    name: string;
-    category_label: string;
-    city_label: string;
-    latitude: number;
-    longitude: number;
-    address: string;
-  }>;
-  for (const row of facilityRows) {
-    if (items.length >= 8) break;
-    if (row.name.toLocaleLowerCase("en").includes(needle) || row.city_label.toLocaleLowerCase("en").includes(needle)) {
-      items.push({
-        id: row.id,
-        label: row.name,
-        detail: `${row.category_label} · synthetic facility · ${row.address}`,
-        lat: row.latitude,
-        lng: row.longitude,
-        source: "synthetic-fallback",
-      });
-    }
-  }
-  return items.slice(0, 6);
+function localResults(query: string): PlaceResult[] {
+  return searchLocalPlaces(query, 8).map((place) => ({
+    id: place.id,
+    label: place.label,
+    detail: place.detail,
+    lat: place.lat,
+    lng: place.lng,
+    source: place.kind === "poi" || place.kind === "district" ? (place.source as PlaceResult["source"]) : "synthetic-fallback",
+  }));
 }
 
 export async function GET(request: Request) {
@@ -116,7 +73,8 @@ export async function GET(request: Request) {
     return NextResponse.json({ results: cached.results, source: cached.results[0]?.source ?? "cache" });
   }
 
-  let results: PlaceResult[] = [];
+  const local = localResults(query);
+  const remote: PlaceResult[] = [];
 
   // Provider 1: Nominatim (OpenStreetMap). Keep to the public usage policy.
   try {
@@ -149,7 +107,7 @@ export async function GET(request: Request) {
           const lng = Number(row.lon);
           if (!inPakistan(lat, lng)) continue;
           const parts = row.display_name.split(",").map((part) => part.trim());
-          results.push({
+          remote.push({
             id: `osm-${row.place_id}`,
             label: parts.slice(0, 2).join(", ") || row.display_name,
             detail: parts.slice(2).join(", ") || "OpenStreetMap result · Pakistan",
@@ -157,7 +115,7 @@ export async function GET(request: Request) {
             lng,
             source: "nominatim",
           });
-          if (results.length >= 5) break;
+          if (remote.length >= 5) break;
         }
       }
     }
@@ -166,7 +124,7 @@ export async function GET(request: Request) {
   }
 
   // Provider 2: Photon (OpenStreetMap-based) limited to Pakistan.
-  if (results.length === 0) {
+  if (remote.length === 0) {
     try {
       const params = new URLSearchParams({ q: query, limit: "10", lang: "en" });
       const response = await fetch(`https://photon.komoot.io/api/?${params}`, {
@@ -196,15 +154,15 @@ export async function GET(request: Request) {
           if (country && !country.toLowerCase().includes("pakistan")) continue;
           const label = [props.name, props.city, props.state].filter((part): part is string => typeof part === "string" && part.length > 0).join(", ");
           if (!label) continue;
-          results.push({
-            id: `photon-${String(props.osm_id ?? results.length)}-${results.length}`,
+          remote.push({
+            id: `photon-${String(props.osm_id ?? remote.length)}-${remote.length}`,
             label: label.split(", ").slice(0, 2).join(", "),
             detail: [typeof props.street === "string" ? props.street : "", typeof props.city === "string" ? props.city : "", "Pakistan"].filter(Boolean).join(", "),
             lat,
             lng,
             source: "photon",
           });
-          if (results.length >= 5) break;
+          if (remote.length >= 5) break;
         }
       }
     } catch {
@@ -212,9 +170,13 @@ export async function GET(request: Request) {
     }
   }
 
-  if (results.length === 0) {
-    results = syntheticFallback(query);
-  }
+  const seen = new Set<string>();
+  const results = [...local, ...remote].filter((place) => {
+    const key = `${place.label.toLocaleLowerCase("en")}|${place.lat.toFixed(3)}|${place.lng.toFixed(3)}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).slice(0, 8);
 
   if (results.length > 0) {
     cache.set(cacheKey, { expiresAt: Date.now() + 10 * 60_000, results });

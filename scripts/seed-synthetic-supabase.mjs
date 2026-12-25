@@ -23,7 +23,7 @@ import { createClient } from "@supabase/supabase-js";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DATA_DIR = join(ROOT, "src", "data", "synthetic");
 const CHUNK_SIZE = 200;
-const EXPECTED_SOURCE_COUNT = 848;
+const EXPECTED_SOURCE_COUNT = 2214;
 
 function loadEnvFile(filePath) {
   if (!existsSync(filePath)) return;
@@ -96,8 +96,11 @@ async function main() {
     punjabScenarios: await readDataset("punjab-scenarios.json"),
     punjabMapPoints: await readDataset("punjab-map-points.json"),
     hazards: await readDataset("hazards.json"),
+    corridors: await readDataset("corridors.json"),
+    corridorHotspots: await readDataset("corridor-hotspots.json"),
     exhibition: await readDataset("exhibition.json"),
     facilities: await readDataset("facilities.json"),
+    pointsOfInterest: await readDataset("points-of-interest.json"),
     patrolUnits: await readDataset("patrol-units.json"),
     notifications: await readDataset("notifications.json"),
   };
@@ -108,8 +111,11 @@ async function main() {
   assertCount("punjab-scenarios", datasets.punjabScenarios, meta.record_counts.punjab_scenarios);
   assertCount("punjab-map-points", datasets.punjabMapPoints, meta.record_counts.punjab_map_points);
   assertCount("hazards", datasets.hazards, meta.record_counts.hazards);
+  assertCount("corridors", datasets.corridors, meta.record_counts.corridors);
+  assertCount("corridor-hotspots", datasets.corridorHotspots, meta.record_counts.corridor_hotspots);
   assertCount("exhibition", datasets.exhibition, meta.record_counts.exhibition);
   assertCount("facilities", datasets.facilities, meta.record_counts.facilities);
+  assertCount("points-of-interest", datasets.pointsOfInterest, meta.record_counts.points_of_interest);
   assertCount("patrol-units", datasets.patrolUnits, meta.record_counts.patrol_units);
   assertCount("notifications", datasets.notifications, meta.record_counts.notifications);
 
@@ -213,6 +219,38 @@ async function main() {
     })),
   );
 
+  written.ss_corridors = await upsertAll(
+    supabase,
+    "ss_corridors",
+    datasets.corridors.map((record) => ({
+      id: record.id,
+      code: record.code,
+      label: record.label,
+      road_label: record.road_label ?? null,
+      district_codes: Array.isArray(record.district_codes) ? record.district_codes : [],
+      payload: record,
+      synthetic: true,
+      dataset_version: record.dataset_version,
+    })),
+  );
+
+  written.ss_corridor_hotspots = await upsertAll(
+    supabase,
+    "ss_corridor_hotspots",
+    datasets.corridorHotspots.map((record) => ({
+      id: record.id,
+      corridor_code: record.corridor_code,
+      district_code: record.district_code ?? null,
+      category: record.category,
+      severity: record.severity,
+      latitude: record.latitude,
+      longitude: record.longitude,
+      payload: record,
+      synthetic: true,
+      dataset_version: record.dataset_version,
+    })),
+  );
+
   written.ss_exhibition = await upsertAll(
     supabase,
     "ss_exhibition",
@@ -245,6 +283,25 @@ async function main() {
     })),
   );
 
+  written.ss_points_of_interest = await upsertAll(
+    supabase,
+    "ss_points_of_interest",
+    datasets.pointsOfInterest.map((record) => ({
+      id: record.id,
+      name: record.name,
+      category: record.category,
+      city_code: record.city_code,
+      latitude: record.latitude,
+      longitude: record.longitude,
+      data_basis: record.data_basis,
+      safety_content: record.safety_content,
+      aliases: Array.isArray(record.aliases) ? record.aliases : [],
+      payload: record,
+      synthetic: true,
+      dataset_version: record.dataset_version,
+    })),
+  );
+
   written.ss_patrol_units = await upsertAll(
     supabase,
     "ss_patrol_units",
@@ -255,6 +312,10 @@ async function main() {
       status: record.status ?? null,
       officer_name: record.officer_name ?? null,
       vehicle: record.vehicle ?? null,
+      vehicle_type: record.vehicle_type ?? null,
+      shift: record.shift ?? null,
+      corridor_code: record.corridor_code ?? null,
+      patrol_kind: record.patrol_kind ?? null,
       payload: record,
       synthetic: true,
       dataset_version: record.dataset_version,

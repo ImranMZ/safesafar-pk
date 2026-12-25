@@ -17,19 +17,19 @@ const PIPELINE: { n: string; title: string; body: string; icon: IconName }[] = [
   {
     n: "1",
     title: "Deterministic generator",
-    body: "A seeded generator script (seed 20261221) produces every fictional record from fixed district centres, category pools, demo areas, and workflow templates. Re-running it reproduces the same files.",
+    body: "A seeded generator script (seed 20261221) produces every fictional safety record from fixed district centres, category pools, demo areas, and workflow templates. It also bundles a reference layer containing only public place names and approximate coordinates. Re-running it reproduces the same files.",
     icon: "sliders",
   },
   {
     n: "2",
     title: "JSON fixtures",
-    body: "Generated output is committed under src/data/synthetic/ as nine JSON datasets: city scenarios, city map points, Punjab scenarios, Punjab map points, hazards, exhibition records, facilities, patrol units, and notifications.",
+    body: "Generated output is committed under src/data/synthetic/ as twelve JSON datasets: city scenarios and points, Punjab scenarios and points, hazards, approximate corridors, corridor hotspots, synthetic facilities, public-reference places, patrol units, exhibition records, and notifications.",
     icon: "database",
   },
   {
     n: "3",
     title: "Validator script",
-    body: "A validator checks counts, schema fields, allowed categories, coordinate bounds, Pakistan-wide sanity bounds, and required synthetic flags before the data can be used.",
+    body: "A validator checks counts, schema fields, allowed categories, coordinate bounds, corridor references, reference-place safeguards, and required flags before the data can be used.",
     icon: "clipboard",
   },
   {
@@ -41,17 +41,19 @@ const PIPELINE: { n: string; title: string; body: string; icon: IconName }[] = [
 ];
 
 const REAL_VS_SYNTHETIC: { area: string; real: string; synthetic: string; icon: IconName }[] = [
-  { area: "Map tiles", real: "CARTO light basemap using OpenStreetMap data", synthetic: "All markers, popups, and layer contents placed on the map", icon: "map" },
-  { area: "Place search", real: "Nominatim and Photon search via a rate-limited local API route", synthetic: "Offline fallback preset list of 12 Punjab district centres", icon: "search" },
-  { area: "Routing", real: "routing.openstreetmap.de (drive, walk, cycle profiles)", synthetic: "1.5 km route-context corridor contents; trip checkpoints; Safe Arrival progress", icon: "route" },
+  { area: "Map tiles", real: "OpenStreetMap basemap using OpenStreetMap data", synthetic: "All markers, popups, and layer contents placed on the map", icon: "map" },
+  { area: "Place search", real: "Nominatim and Photon search via a rate-limited local API route", synthetic: "Local-first matching over district centres, bundled public-reference names/locations, and synthetic facilities", icon: "search" },
+  { area: "Routing", real: "routing.openstreetmap.de (drive, walk, cycle profiles)", synthetic: "1.5 km hazard context, 3 km synthetic corridor-hotspot context, trip checkpoints, and Safe Arrival progress", icon: "route" },
   { area: "Helplines", real: "Rescue 1122, Police 15, Edhi 115 shown for safety awareness", synthetic: "No call, alert, or dispatch is ever placed by SafeSafar", icon: "phone" },
   { area: "App records", real: "Nothing — no backend, database, or account service is required", synthetic: "Reports, contacts, saved items, assistance, rides, notifications, team, audit", icon: "file" },
 ];
 
 export default function DataMethodologyPage() {
   const counts = meta.record_counts;
-  const total = Object.values(counts).reduce((sum, value) => sum + value, 0);
-  const maxCount = Math.max(...Object.values(counts));
+  const countValues = Object.values(counts);
+  const datasetCount = countValues.length;
+  const total = countValues.reduce((sum, value) => sum + value, 0);
+  const maxCount = Math.max(...countValues);
 
   return (
     <div>
@@ -70,7 +72,7 @@ export default function DataMethodologyPage() {
       />
       <SyntheticNotice
         className="mb-5"
-        text="Every app record on this site is fictional. Counts on this page describe the synthetic generator only. They are never real-world statistics, safety scores, or predictions."
+        text="Every safety record on this site is fictional. The reference-place dataset contains only public names and approximate coordinates, with no safety claims. Counts describe generated or bundled demo content only — never real-world statistics, safety scores, or predictions."
       />
 
       {/* Dataset identity */}
@@ -85,15 +87,15 @@ export default function DataMethodologyPage() {
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone="emerald" icon="database">Version {meta.version}</Badge>
             <Badge tone="teal" icon="globe">Punjab · 12 districts</Badge>
-            <SyntheticBadge label="100% synthetic" />
+            <SyntheticBadge label="Safety content synthetic" />
           </div>
         </div>
         <div className="relative mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {[
-            { label: "Total synthetic records", value: total, hint: "Across nine validated datasets" },
-            { label: "Punjab districts covered", value: meta.districts.length, hint: "Each with scenario, hazard, facility samples" },
-            { label: "Exhibition workflows", value: 10, hint: "Ten threads × ten workflow groups" },
-            { label: "Hazard categories", value: 10, hint: "Two scenarios per category per district" },
+            { label: "Total demo records", value: total, hint: `Across ${datasetCount} validated datasets` },
+            { label: "Punjab districts covered", value: meta.districts.length, hint: "Each with scenarios, hazards, places, and patrols" },
+            { label: "Exhibition workflows", value: 12, hint: "Twelve threads × twelve workflow groups" },
+            { label: "Hazard categories", value: 10, hint: "Four scenarios per category per district" },
           ].map((item) => (
             <div key={item.label} className="rounded-tile border border-line bg-white/75 p-4">
               <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-inkMuted">{item.label}</p>
@@ -110,7 +112,7 @@ export default function DataMethodologyPage() {
           <div className="mb-4 flex items-start justify-between gap-2">
             <div>
               <p className="safar-kicker mb-1">Record counts</p>
-              <h2 className="font-display text-xl font-semibold text-ink">Nine datasets, 848 fictional records</h2>
+              <h2 className="font-display text-xl font-semibold text-ink">{datasetCount} datasets, {total.toLocaleString("en-PK")} demo records</h2>
             </div>
             <Badge tone="sand">{total} total</Badge>
           </div>
@@ -142,8 +144,9 @@ export default function DataMethodologyPage() {
             <p className="safar-kicker mb-1">Districts</p>
             <h2 className="font-display text-xl font-semibold text-ink">Punjab-only parity</h2>
             <p className="mt-1 text-[13px] leading-relaxed text-inkSoft">
-              Districts use real names and approximate centre coordinates so the demo map is legible. Everything placed
-              around those centres is generated fiction.
+              Districts use real names and approximate centre coordinates so the demo map is legible. Public-reference
+              places carry name and approximate location only; every safety record placed around those centres is
+              generated fiction.
             </p>
             <div className="mt-3.5 grid grid-cols-2 gap-2">
               {meta.districts.map((district) => (

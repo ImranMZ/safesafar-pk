@@ -20,8 +20,9 @@ import {
 } from "@/components/ui";
 import { useDemo } from "@/lib/demo/workspace";
 import { useUniverse } from "@/lib/synthetic/provider";
-import { TEAM_ROLE_LABELS } from "@/lib/catalog";
+import { SHIFT_LABELS, TEAM_ROLE_LABELS, VEHICLE_TYPE_LABELS } from "@/lib/catalog";
 import type { TeamMember } from "@/lib/demo/types";
+import type { PatrolUnit } from "@/lib/synthetic/types";
 
 type TeamRole = TeamMember["role"];
 type FilterKey = "all" | TeamRole;
@@ -53,6 +54,18 @@ export default function AdminTeamPage() {
 
   const districtByCode = useMemo(() => new Map(universe.districts.map((d) => [d.code, d])), [universe.districts]);
   const unitById = useMemo(() => new Map(universe.patrolUnits.map((u) => [u.id, u])), [universe.patrolUnits]);
+
+  const unitByDistrict = useMemo(() => {
+    const unitsByCode = new Map<string, PatrolUnit[]>();
+    for (const unit of universe.patrolUnits) {
+      const list = unitsByCode.get(unit.city_code) ?? [];
+      list.push(unit);
+      unitsByCode.set(unit.city_code, list);
+    }
+    return universe.districts
+      .map((district) => ({ district, units: unitsByCode.get(district.code) ?? [] }))
+      .filter((group) => group.units.length > 0);
+  }, [universe.patrolUnits, universe.districts]);
 
   const counts = useMemo(() => {
     const base: Record<FilterKey, number> = { all: state.team.length, admin: 0, moderator: 0, officer: 0, resident: 0 };
@@ -147,7 +160,7 @@ export default function AdminTeamPage() {
         description="Manage a fictional roster of admins, moderators, officers, and residents to rehearse how roles appear in the demo. Seeded examples carry a “(demo)” suffix, and every change is stored only in this browser."
         icon="users"
         actions={
-          <Button href="/account" size="sm" variant="secondary" icon="user">
+          <Button href="/account" size="sm" variant="secondary" icon="users">
             Account &amp; role
           </Button>
         }
@@ -236,10 +249,15 @@ export default function AdminTeamPage() {
               {role === "officer" && (
                 <Field label="Synthetic patrol unit" htmlFor="team-unit" className="sm:col-span-2" hint="Only used to rehearse the patrol roster display.">
                   <SelectInput id="team-unit" value={unitId || universe.patrolUnits[0].id} onChange={(event) => setUnitId(event.target.value)}>
-                    {universe.patrolUnits.map((unit) => (
-                      <option key={unit.id} value={unit.id}>
-                        {unit.call_sign} · {unit.city_label} · {unit.vehicle}
-                      </option>
+                    {unitByDistrict.map(({ district, units }) => (
+                      <optgroup key={district.code} label={district.label}>
+                        {units.map((unit) => (
+                          <option key={unit.id} value={unit.id}>
+                            {unit.call_sign} · {VEHICLE_TYPE_LABELS[unit.vehicle_type]} · {unit.vehicle} · {SHIFT_LABELS[unit.shift]} shift
+                            {unit.corridor_code ? ` · ${unit.corridor_code}` : ""}
+                          </option>
+                        ))}
+                      </optgroup>
                     ))}
                   </SelectInput>
                 </Field>
@@ -361,7 +379,7 @@ export default function AdminTeamPage() {
                         <p className="mt-0.5 break-all text-xs text-inkMuted">{member.email}</p>
                         <p className="mt-0.5 text-[11px] text-inkMuted">
                           {district?.label ?? member.city_code}, Punjab
-                          {member.role === "officer" ? ` · ${unit ? `${unit.call_sign} (${unit.vehicle})` : "No unit linked"}` : ""}
+                          {member.role === "officer" ? ` · ${unit ? `${unit.call_sign} (${VEHICLE_TYPE_LABELS[unit.vehicle_type]}, ${SHIFT_LABELS[unit.shift]} shift)` : "No unit linked"}` : ""}
                         </p>
                       </div>
                       <button
@@ -400,10 +418,15 @@ export default function AdminTeamPage() {
                             aria-label={`Patrol unit for ${member.name}`}
                           >
                             <option value="">No unit</option>
-                            {universe.patrolUnits.map((item) => (
-                              <option key={item.id} value={item.id}>
-                                {item.call_sign} · {item.city_label}
-                              </option>
+                            {unitByDistrict.map(({ district, units }) => (
+                              <optgroup key={district.code} label={district.label}>
+                                {units.map((item) => (
+                                  <option key={item.id} value={item.id}>
+                                    {item.call_sign} · {VEHICLE_TYPE_LABELS[item.vehicle_type]} · {SHIFT_LABELS[item.shift]} shift
+                                    {item.corridor_code ? ` · ${item.corridor_code}` : ""}
+                                  </option>
+                                ))}
+                              </optgroup>
                             ))}
                           </SelectInput>
                         </label>

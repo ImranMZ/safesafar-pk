@@ -5,45 +5,49 @@
     "city_code": "LHR",
     "city_label": "Lahore",
     "officer_name": "Demo Officer 01",
-    "vehicle": "Demo Patrol Van",
-    "status": "standby",
+    "vehicle": "Patrol van",
+    "vehicle_type": "van",
+    "shift": "day",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
     "base_lat": 31.5204,
-    "base_lng": 74.3807,
+    "base_lng": 74.3755,
     "route": [
       {
         "lat": 31.5204,
-        "lng": 74.3807
+        "lng": 74.3755
       },
       {
-        "lat": 31.535122,
-        "lng": 74.3697
+        "lat": 31.532524,
+        "lng": 74.3671
       },
       {
-        "lat": 31.535122,
-        "lng": 74.3477
-      },
-      {
-        "lat": 31.5204,
-        "lng": 74.3367
-      },
-      {
-        "lat": 31.505678,
-        "lng": 74.3477
-      },
-      {
-        "lat": 31.505678,
-        "lng": 74.3697
+        "lat": 31.532524,
+        "lng": 74.3503
       },
       {
         "lat": 31.5204,
-        "lng": 74.3807
+        "lng": 74.3419
+      },
+      {
+        "lat": 31.508276,
+        "lng": 74.3503
+      },
+      {
+        "lat": 31.508276,
+        "lng": 74.3671
+      },
+      {
+        "lat": 31.5204,
+        "lng": 74.3755
       }
     ],
-    "avg_speed_kmh": 24,
+    "avg_speed_kmh": 27,
     "synthetic": true,
     "publication_status": "synthetic_only",
     "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
-    "dataset_version": "1.0.0"
+    "dataset_version": "2.0.0"
   },
   {
     "id": "SS-UNIT-02",
@@ -51,45 +55,49 @@
     "city_code": "FSD",
     "city_label": "Faisalabad",
     "officer_name": "Demo Officer 02",
-    "vehicle": "Demo Patrol Van",
+    "vehicle": "Patrol van",
+    "vehicle_type": "van",
+    "shift": "evening",
+    "corridor_code": null,
+    "patrol_kind": "district",
     "status": "on_duty",
-    "base_lat": 31.45702,
-    "base_lng": 73.155263,
+    "base_lat": 31.455852,
+    "base_lng": 73.150474,
     "route": [
       {
-        "lat": 31.45702,
-        "lng": 73.155263
+        "lat": 31.455852,
+        "lng": 73.150474
       },
       {
-        "lat": 31.46727,
-        "lng": 73.137712
+        "lat": 31.464293,
+        "lng": 73.137071
       },
       {
-        "lat": 31.46065,
-        "lng": 73.117449
+        "lat": 31.458841,
+        "lng": 73.121597
       },
       {
-        "lat": 31.44378,
-        "lng": 73.114737
+        "lat": 31.444948,
+        "lng": 73.119526
       },
       {
-        "lat": 31.43353,
-        "lng": 73.132288
+        "lat": 31.436507,
+        "lng": 73.132929
       },
       {
-        "lat": 31.44015,
-        "lng": 73.152551
+        "lat": 31.441959,
+        "lng": 73.148403
       },
       {
-        "lat": 31.45702,
-        "lng": 73.155263
+        "lat": 31.455852,
+        "lng": 73.150474
       }
     ],
-    "avg_speed_kmh": 28,
+    "avg_speed_kmh": 30,
     "synthetic": true,
     "publication_status": "synthetic_only",
     "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
-    "dataset_version": "1.0.0"
+    "dataset_version": "2.0.0"
   },
   {
     "id": "SS-UNIT-03",
@@ -97,45 +105,49 @@
     "city_code": "RWP",
     "city_label": "Rawalpindi",
     "officer_name": "Demo Officer 03",
-    "vehicle": "Demo Patrol Van",
-    "status": "on_duty",
-    "base_lat": 33.577295,
-    "base_lng": 73.032228,
+    "vehicle": "Patrol van",
+    "vehicle_type": "van",
+    "shift": "night",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "standby",
+    "base_lat": 33.575143,
+    "base_lng": 73.028605,
     "route": [
       {
-        "lat": 33.577295,
-        "lng": 73.032228
+        "lat": 33.575143,
+        "lng": 73.028605
       },
       {
-        "lat": 33.581455,
-        "lng": 73.010896
+        "lat": 33.578569,
+        "lng": 73.012315
       },
       {
-        "lat": 33.56926,
-        "lng": 72.995569
+        "lat": 33.568526,
+        "lng": 73.000611
       },
       {
-        "lat": 33.552905,
-        "lng": 73.001572
+        "lat": 33.555057,
+        "lng": 73.005195
       },
       {
-        "lat": 33.548745,
-        "lng": 73.022904
+        "lat": 33.551631,
+        "lng": 73.021485
       },
       {
-        "lat": 33.56094,
-        "lng": 73.038231
+        "lat": 33.561674,
+        "lng": 73.033189
       },
       {
-        "lat": 33.577295,
-        "lng": 73.032228
+        "lat": 33.575143,
+        "lng": 73.028605
       }
     ],
-    "avg_speed_kmh": 32,
+    "avg_speed_kmh": 33,
     "synthetic": true,
     "publication_status": "synthetic_only",
     "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
-    "dataset_version": "1.0.0"
+    "dataset_version": "2.0.0"
   },
   {
     "id": "SS-UNIT-04",
@@ -143,45 +155,49 @@
     "city_code": "MUL",
     "city_label": "Multan",
     "officer_name": "Demo Officer 04",
-    "vehicle": "Demo Patrol Van",
-    "status": "standby",
-    "base_lat": 30.173345,
-    "base_lng": 71.532872,
+    "vehicle": "Patrol van",
+    "vehicle_type": "van",
+    "shift": "morning",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 30.170549,
+    "base_lng": 71.530988,
     "route": [
       {
-        "lat": 30.173345,
-        "lng": 71.532872
+        "lat": 30.170549,
+        "lng": 71.530988
       },
       {
-        "lat": 30.170757,
-        "lng": 71.511128
+        "lat": 30.168418,
+        "lng": 71.514383
       },
       {
-        "lat": 30.154912,
-        "lng": 71.503156
+        "lat": 30.155369,
+        "lng": 71.508296
       },
       {
-        "lat": 30.141655,
-        "lng": 71.516928
+        "lat": 30.144451,
+        "lng": 71.518812
       },
       {
-        "lat": 30.144243,
-        "lng": 71.538672
+        "lat": 30.146582,
+        "lng": 71.535417
       },
       {
-        "lat": 30.160088,
-        "lng": 71.546644
+        "lat": 30.159631,
+        "lng": 71.541504
       },
       {
-        "lat": 30.173345,
-        "lng": 71.532872
+        "lat": 30.170549,
+        "lng": 71.530988
       }
     ],
-    "avg_speed_kmh": 36,
+    "avg_speed_kmh": 24,
     "synthetic": true,
     "publication_status": "synthetic_only",
     "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
-    "dataset_version": "1.0.0"
+    "dataset_version": "2.0.0"
   },
   {
     "id": "SS-UNIT-05",
@@ -189,45 +205,49 @@
     "city_code": "GRW",
     "city_label": "Gujranwala",
     "officer_name": "Demo Officer 05",
-    "vehicle": "Demo Patrol Van",
+    "vehicle": "Patrol van",
+    "vehicle_type": "van",
+    "shift": "day",
+    "corridor_code": null,
+    "patrol_kind": "district",
     "status": "on_duty",
-    "base_lat": 32.204693,
-    "base_lng": 74.193858,
+    "base_lat": 32.201694,
+    "base_lng": 74.194009,
     "route": [
       {
-        "lat": 32.204693,
-        "lng": 74.193858
+        "lat": 32.201694,
+        "lng": 74.194009
       },
       {
-        "lat": 32.195766,
-        "lng": 74.175134
+        "lat": 32.194343,
+        "lng": 74.179712
       },
       {
-        "lat": 32.178774,
-        "lng": 74.175777
+        "lat": 32.180349,
+        "lng": 74.180202
       },
       {
-        "lat": 32.170707,
-        "lng": 74.195142
+        "lat": 32.173706,
+        "lng": 74.194991
       },
       {
-        "lat": 32.179634,
-        "lng": 74.213866
+        "lat": 32.181057,
+        "lng": 74.209288
       },
       {
-        "lat": 32.196626,
-        "lng": 74.213223
+        "lat": 32.195051,
+        "lng": 74.208798
       },
       {
-        "lat": 32.204693,
-        "lng": 74.193858
+        "lat": 32.201694,
+        "lng": 74.194009
       }
     ],
-    "avg_speed_kmh": 24,
+    "avg_speed_kmh": 27,
     "synthetic": true,
     "publication_status": "synthetic_only",
     "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
-    "dataset_version": "1.0.0"
+    "dataset_version": "2.0.0"
   },
   {
     "id": "SS-UNIT-06",
@@ -235,45 +255,49 @@
     "city_code": "SKT",
     "city_label": "Sialkot",
     "officer_name": "Demo Officer 06",
-    "vehicle": "Demo Patrol Van",
-    "status": "on_duty",
-    "base_lat": 32.509958,
-    "base_lng": 74.513745,
+    "vehicle": "Patrol van",
+    "vehicle_type": "van",
+    "shift": "evening",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "standby",
+    "base_lat": 32.50723,
+    "base_lng": 74.515909,
     "route": [
       {
-        "lat": 32.509958,
-        "lng": 74.513745
+        "lat": 32.50723,
+        "lng": 74.515909
       },
       {
-        "lat": 32.496102,
-        "lng": 74.500998
+        "lat": 32.49582,
+        "lng": 74.506175
       },
       {
-        "lat": 32.480644,
-        "lng": 74.510153
+        "lat": 32.483089,
+        "lng": 74.513166
       },
       {
-        "lat": 32.479042,
-        "lng": 74.532055
+        "lat": 32.48177,
+        "lng": 74.529891
       },
       {
-        "lat": 32.492898,
-        "lng": 74.544802
+        "lat": 32.49318,
+        "lng": 74.539625
       },
       {
-        "lat": 32.508356,
-        "lng": 74.535647
+        "lat": 32.505911,
+        "lng": 74.532634
       },
       {
-        "lat": 32.509958,
-        "lng": 74.513745
+        "lat": 32.50723,
+        "lng": 74.515909
       }
     ],
-    "avg_speed_kmh": 28,
+    "avg_speed_kmh": 30,
     "synthetic": true,
     "publication_status": "synthetic_only",
     "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
-    "dataset_version": "1.0.0"
+    "dataset_version": "2.0.0"
   },
   {
     "id": "SS-UNIT-07",
@@ -281,45 +305,49 @@
     "city_code": "BWP",
     "city_label": "Bahawalpur",
     "officer_name": "Demo Officer 07",
-    "vehicle": "Demo Patrol Van",
-    "status": "standby",
-    "base_lat": 29.407083,
-    "base_lng": 71.667377,
+    "vehicle": "Patrol van",
+    "vehicle_type": "van",
+    "shift": "night",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 29.405056,
+    "base_lng": 71.671212,
     "route": [
       {
-        "lat": 29.407083,
-        "lng": 71.667377
+        "lat": 29.405056,
+        "lng": 71.671212
       },
       {
-        "lat": 29.390485,
-        "lng": 71.662619
+        "lat": 29.391388,
+        "lng": 71.667578
       },
       {
-        "lat": 29.379002,
-        "lng": 71.678842
+        "lat": 29.381931,
+        "lng": 71.679967
       },
       {
-        "lat": 29.384117,
-        "lng": 71.699823
+        "lat": 29.386144,
+        "lng": 71.695988
       },
       {
-        "lat": 29.400715,
-        "lng": 71.704581
+        "lat": 29.399812,
+        "lng": 71.699622
       },
       {
-        "lat": 29.412198,
-        "lng": 71.688358
+        "lat": 29.409269,
+        "lng": 71.687233
       },
       {
-        "lat": 29.407083,
-        "lng": 71.667377
+        "lat": 29.405056,
+        "lng": 71.671212
       }
     ],
-    "avg_speed_kmh": 32,
+    "avg_speed_kmh": 33,
     "synthetic": true,
     "publication_status": "synthetic_only",
     "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
-    "dataset_version": "1.0.0"
+    "dataset_version": "2.0.0"
   },
   {
     "id": "SS-UNIT-08",
@@ -327,44 +355,3080 @@
     "city_code": "SGH",
     "city_label": "Sargodha",
     "officer_name": "Demo Officer 08",
-    "vehicle": "Demo Patrol Van",
+    "vehicle": "Patrol van",
+    "vehicle_type": "van",
+    "shift": "morning",
+    "corridor_code": null,
+    "patrol_kind": "district",
     "status": "on_duty",
-    "base_lat": 32.089295,
-    "base_lng": 72.650371,
+    "base_lat": 32.08829,
+    "base_lng": 72.655271,
     "route": [
       {
-        "lat": 32.089295,
-        "lng": 72.650371
+        "lat": 32.08829,
+        "lng": 72.655271
       },
       {
-        "lat": 32.072576,
-        "lng": 72.654353
+        "lat": 32.074521,
+        "lng": 72.658312
       },
       {
-        "lat": 32.066881,
-        "lng": 72.675082
+        "lat": 32.069831,
+        "lng": 72.674141
       },
       {
-        "lat": 32.077905,
-        "lng": 72.691829
+        "lat": 32.07891,
+        "lng": 72.686929
       },
       {
-        "lat": 32.094624,
-        "lng": 72.687847
+        "lat": 32.092679,
+        "lng": 72.683888
       },
       {
-        "lat": 32.100319,
-        "lng": 72.667118
+        "lat": 32.097369,
+        "lng": 72.668059
       },
       {
-        "lat": 32.089295,
-        "lng": 72.650371
+        "lat": 32.08829,
+        "lng": 72.655271
       }
     ],
-    "avg_speed_kmh": 36,
+    "avg_speed_kmh": 24,
     "synthetic": true,
     "publication_status": "synthetic_only",
     "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
-    "dataset_version": "1.0.0"
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-09",
+    "call_sign": "Safar-09",
+    "city_code": "SHK",
+    "city_label": "Sheikhupura",
+    "officer_name": "Demo Officer 09",
+    "vehicle": "Patrol van",
+    "vehicle_type": "van",
+    "shift": "day",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "standby",
+    "base_lat": 31.715883,
+    "base_lng": 73.968229,
+    "route": [
+      {
+        "lat": 31.715883,
+        "lng": 73.968229
+      },
+      {
+        "lat": 31.704188,
+        "lng": 73.977464
+      },
+      {
+        "lat": 31.705005,
+        "lng": 73.994235
+      },
+      {
+        "lat": 31.717517,
+        "lng": 74.001771
+      },
+      {
+        "lat": 31.729212,
+        "lng": 73.992536
+      },
+      {
+        "lat": 31.728395,
+        "lng": 73.975765
+      },
+      {
+        "lat": 31.715883,
+        "lng": 73.968229
+      }
+    ],
+    "avg_speed_kmh": 27,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-10",
+    "call_sign": "Safar-10",
+    "city_code": "RYK",
+    "city_label": "Rahim Yar Khan",
+    "officer_name": "Demo Officer 10",
+    "vehicle": "Patrol van",
+    "vehicle_type": "van",
+    "shift": "evening",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 28.414005,
+    "base_lng": 70.280134,
+    "route": [
+      {
+        "lat": 28.414005,
+        "lng": 70.280134
+      },
+      {
+        "lat": 28.40623,
+        "lng": 70.294106
+      },
+      {
+        "lat": 28.412425,
+        "lng": 70.309171
+      },
+      {
+        "lat": 28.426395,
+        "lng": 70.310266
+      },
+      {
+        "lat": 28.43417,
+        "lng": 70.296294
+      },
+      {
+        "lat": 28.427975,
+        "lng": 70.281229
+      },
+      {
+        "lat": 28.414005,
+        "lng": 70.280134
+      }
+    ],
+    "avg_speed_kmh": 30,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-11",
+    "call_sign": "Safar-11",
+    "city_code": "DKG",
+    "city_label": "Dera Ghazi Khan",
+    "officer_name": "Demo Officer 11",
+    "vehicle": "Patrol van",
+    "vehicle_type": "van",
+    "shift": "night",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 30.045505,
+    "base_lng": 70.623819,
+    "route": [
+      {
+        "lat": 30.045505,
+        "lng": 70.623819
+      },
+      {
+        "lat": 30.042877,
+        "lng": 70.64032
+      },
+      {
+        "lat": 30.053473,
+        "lng": 70.651301
+      },
+      {
+        "lat": 30.066695,
+        "lng": 70.645781
+      },
+      {
+        "lat": 30.069323,
+        "lng": 70.62928
+      },
+      {
+        "lat": 30.058727,
+        "lng": 70.618299
+      },
+      {
+        "lat": 30.045505,
+        "lng": 70.623819
+      }
+    ],
+    "avg_speed_kmh": 33,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-12",
+    "call_sign": "Safar-12",
+    "city_code": "GJT",
+    "city_label": "Gujrat",
+    "officer_name": "Demo Officer 12",
+    "vehicle": "Patrol van",
+    "vehicle_type": "van",
+    "shift": "morning",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "standby",
+    "base_lat": 32.559778,
+    "base_lng": 74.073737,
+    "route": [
+      {
+        "lat": 32.559778,
+        "lng": 74.073737
+      },
+      {
+        "lat": 32.562713,
+        "lng": 74.090163
+      },
+      {
+        "lat": 32.576035,
+        "lng": 74.095327
+      },
+      {
+        "lat": 32.586422,
+        "lng": 74.084063
+      },
+      {
+        "lat": 32.583487,
+        "lng": 74.067637
+      },
+      {
+        "lat": 32.570165,
+        "lng": 74.062473
+      },
+      {
+        "lat": 32.559778,
+        "lng": 74.073737
+      }
+    ],
+    "avg_speed_kmh": 24,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-13",
+    "call_sign": "Safar-13",
+    "city_code": "LHR",
+    "city_label": "Lahore",
+    "officer_name": "Demo Officer 13",
+    "vehicle": "Four-wheeler",
+    "vehicle_type": "car",
+    "shift": "day",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 31.523107,
+    "base_lng": 74.377623,
+    "route": [
+      {
+        "lat": 31.523107,
+        "lng": 74.377623
+      },
+      {
+        "lat": 31.53541,
+        "lng": 74.365349
+      },
+      {
+        "lat": 31.532703,
+        "lng": 74.346425
+      },
+      {
+        "lat": 31.517693,
+        "lng": 74.339777
+      },
+      {
+        "lat": 31.50539,
+        "lng": 74.352051
+      },
+      {
+        "lat": 31.508097,
+        "lng": 74.370975
+      },
+      {
+        "lat": 31.523107,
+        "lng": 74.377623
+      }
+    ],
+    "avg_speed_kmh": 35,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-14",
+    "call_sign": "Safar-14",
+    "city_code": "FSD",
+    "city_label": "Faisalabad",
+    "officer_name": "Demo Officer 14",
+    "vehicle": "Four-wheeler",
+    "vehicle_type": "car",
+    "shift": "evening",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 31.459034,
+    "base_lng": 73.151164,
+    "route": [
+      {
+        "lat": 31.459034,
+        "lng": 73.151164
+      },
+      {
+        "lat": 31.466383,
+        "lng": 73.134109
+      },
+      {
+        "lat": 31.457749,
+        "lng": 73.117945
+      },
+      {
+        "lat": 31.441766,
+        "lng": 73.118836
+      },
+      {
+        "lat": 31.434417,
+        "lng": 73.135891
+      },
+      {
+        "lat": 31.443051,
+        "lng": 73.152055
+      },
+      {
+        "lat": 31.459034,
+        "lng": 73.151164
+      }
+    ],
+    "avg_speed_kmh": 38,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-15",
+    "call_sign": "Safar-15",
+    "city_code": "RWP",
+    "city_label": "Rawalpindi",
+    "officer_name": "Demo Officer 15",
+    "vehicle": "Four-wheeler",
+    "vehicle_type": "car",
+    "shift": "night",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "standby",
+    "base_lat": 33.578298,
+    "base_lng": 73.027754,
+    "route": [
+      {
+        "lat": 33.578298,
+        "lng": 73.027754
+      },
+      {
+        "lat": 33.579532,
+        "lng": 73.008611
+      },
+      {
+        "lat": 33.566334,
+        "lng": 72.997757
+      },
+      {
+        "lat": 33.551902,
+        "lng": 73.006046
+      },
+      {
+        "lat": 33.550668,
+        "lng": 73.025189
+      },
+      {
+        "lat": 33.563866,
+        "lng": 73.036043
+      },
+      {
+        "lat": 33.578298,
+        "lng": 73.027754
+      }
+    ],
+    "avg_speed_kmh": 41,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-16",
+    "call_sign": "Safar-16",
+    "city_code": "MUL",
+    "city_label": "Multan",
+    "officer_name": "Demo Officer 16",
+    "vehicle": "Four-wheeler",
+    "vehicle_type": "car",
+    "shift": "morning",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 30.173179,
+    "base_lng": 71.528729,
+    "route": [
+      {
+        "lat": 30.173179,
+        "lng": 71.528729
+      },
+      {
+        "lat": 30.168103,
+        "lng": 71.510521
+      },
+      {
+        "lat": 30.152424,
+        "lng": 71.506692
+      },
+      {
+        "lat": 30.141821,
+        "lng": 71.521071
+      },
+      {
+        "lat": 30.146897,
+        "lng": 71.539279
+      },
+      {
+        "lat": 30.162576,
+        "lng": 71.543108
+      },
+      {
+        "lat": 30.173179,
+        "lng": 71.528729
+      }
+    ],
+    "avg_speed_kmh": 32,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-17",
+    "call_sign": "Safar-17",
+    "city_code": "GRW",
+    "city_label": "Gujranwala",
+    "officer_name": "Demo Officer 17",
+    "vehicle": "Four-wheeler",
+    "vehicle_type": "car",
+    "shift": "day",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 32.203384,
+    "base_lng": 74.190701,
+    "route": [
+      {
+        "lat": 32.203384,
+        "lng": 74.190701
+      },
+      {
+        "lat": 32.1928,
+        "lng": 74.176301
+      },
+      {
+        "lat": 32.177116,
+        "lng": 74.180101
+      },
+      {
+        "lat": 32.172016,
+        "lng": 74.198299
+      },
+      {
+        "lat": 32.1826,
+        "lng": 74.212699
+      },
+      {
+        "lat": 32.198284,
+        "lng": 74.208899
+      },
+      {
+        "lat": 32.203384,
+        "lng": 74.190701
+      }
+    ],
+    "avg_speed_kmh": 35,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-18",
+    "call_sign": "Safar-18",
+    "city_code": "SKT",
+    "city_label": "Sialkot",
+    "officer_name": "Demo Officer 18",
+    "vehicle": "Four-wheeler",
+    "vehicle_type": "car",
+    "shift": "evening",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "standby",
+    "base_lat": 32.507713,
+    "base_lng": 74.512071,
+    "route": [
+      {
+        "lat": 32.507713,
+        "lng": 74.512071
+      },
+      {
+        "lat": 32.493291,
+        "lng": 74.503755
+      },
+      {
+        "lat": 32.480079,
+        "lng": 74.514583
+      },
+      {
+        "lat": 32.481287,
+        "lng": 74.533729
+      },
+      {
+        "lat": 32.495709,
+        "lng": 74.542045
+      },
+      {
+        "lat": 32.508921,
+        "lng": 74.531217
+      },
+      {
+        "lat": 32.507713,
+        "lng": 74.512071
+      }
+    ],
+    "avg_speed_kmh": 38,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-19",
+    "call_sign": "Safar-19",
+    "city_code": "BWP",
+    "city_label": "Bahawalpur",
+    "officer_name": "Demo Officer 19",
+    "vehicle": "Four-wheeler",
+    "vehicle_type": "car",
+    "shift": "night",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 29.404256,
+    "base_lng": 71.667452,
+    "route": [
+      {
+        "lat": 29.404256,
+        "lng": 71.667452
+      },
+      {
+        "lat": 29.388274,
+        "lng": 71.666531
+      },
+      {
+        "lat": 29.379618,
+        "lng": 71.682679
+      },
+      {
+        "lat": 29.386944,
+        "lng": 71.699748
+      },
+      {
+        "lat": 29.402926,
+        "lng": 71.700669
+      },
+      {
+        "lat": 29.411582,
+        "lng": 71.684521
+      },
+      {
+        "lat": 29.404256,
+        "lng": 71.667452
+      }
+    ],
+    "avg_speed_kmh": 41,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-20",
+    "call_sign": "Safar-20",
+    "city_code": "SGH",
+    "city_label": "Sargodha",
+    "officer_name": "Demo Officer 20",
+    "vehicle": "Four-wheeler",
+    "vehicle_type": "car",
+    "shift": "morning",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 32.086332,
+    "base_lng": 72.652182,
+    "route": [
+      {
+        "lat": 32.086332,
+        "lng": 72.652182
+      },
+      {
+        "lat": 32.071313,
+        "lng": 72.658802
+      },
+      {
+        "lat": 32.068581,
+        "lng": 72.67772
+      },
+      {
+        "lat": 32.080868,
+        "lng": 72.690018
+      },
+      {
+        "lat": 32.095887,
+        "lng": 72.683398
+      },
+      {
+        "lat": 32.098619,
+        "lng": 72.66448
+      },
+      {
+        "lat": 32.086332,
+        "lng": 72.652182
+      }
+    ],
+    "avg_speed_kmh": 32,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-21",
+    "call_sign": "Safar-21",
+    "city_code": "SHK",
+    "city_label": "Sheikhupura",
+    "officer_name": "Demo Officer 21",
+    "vehicle": "Four-wheeler",
+    "vehicle_type": "car",
+    "shift": "day",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "standby",
+    "base_lat": 31.713077,
+    "base_lng": 73.966299,
+    "route": [
+      {
+        "lat": 31.713077,
+        "lng": 73.966299
+      },
+      {
+        "lat": 31.701392,
+        "lng": 73.979414
+      },
+      {
+        "lat": 31.705015,
+        "lng": 73.998116
+      },
+      {
+        "lat": 31.720323,
+        "lng": 74.003701
+      },
+      {
+        "lat": 31.732008,
+        "lng": 73.990586
+      },
+      {
+        "lat": 31.728385,
+        "lng": 73.971884
+      },
+      {
+        "lat": 31.713077,
+        "lng": 73.966299
+      }
+    ],
+    "avg_speed_kmh": 35,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-22",
+    "call_sign": "Safar-22",
+    "city_code": "RYK",
+    "city_label": "Rahim Yar Khan",
+    "officer_name": "Demo Officer 22",
+    "vehicle": "Four-wheeler",
+    "vehicle_type": "car",
+    "shift": "evening",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 28.410794,
+    "base_lng": 70.279668,
+    "route": [
+      {
+        "lat": 28.410794,
+        "lng": 70.279668
+      },
+      {
+        "lat": 28.404288,
+        "lng": 70.297209
+      },
+      {
+        "lat": 28.413694,
+        "lng": 70.312741
+      },
+      {
+        "lat": 28.429606,
+        "lng": 70.310732
+      },
+      {
+        "lat": 28.436112,
+        "lng": 70.293191
+      },
+      {
+        "lat": 28.426706,
+        "lng": 70.277659
+      },
+      {
+        "lat": 28.410794,
+        "lng": 70.279668
+      }
+    ],
+    "avg_speed_kmh": 38,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-23",
+    "call_sign": "Safar-23",
+    "city_code": "DKG",
+    "city_label": "Dera Ghazi Khan",
+    "officer_name": "Demo Officer 23",
+    "vehicle": "Four-wheeler",
+    "vehicle_type": "car",
+    "shift": "night",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 30.042396,
+    "base_lng": 70.624889,
+    "route": [
+      {
+        "lat": 30.042396,
+        "lng": 70.624889
+      },
+      {
+        "lat": 30.042096,
+        "lng": 70.644086
+      },
+      {
+        "lat": 30.055799,
+        "lng": 70.653997
+      },
+      {
+        "lat": 30.069804,
+        "lng": 70.644711
+      },
+      {
+        "lat": 30.070104,
+        "lng": 70.625514
+      },
+      {
+        "lat": 30.056401,
+        "lng": 70.615603
+      },
+      {
+        "lat": 30.042396,
+        "lng": 70.624889
+      }
+    ],
+    "avg_speed_kmh": 41,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-24",
+    "call_sign": "Safar-24",
+    "city_code": "GJT",
+    "city_label": "Gujrat",
+    "officer_name": "Demo Officer 24",
+    "vehicle": "Four-wheeler",
+    "vehicle_type": "car",
+    "shift": "morning",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "standby",
+    "base_lat": 32.557262,
+    "base_lng": 74.076175,
+    "route": [
+      {
+        "lat": 32.557262,
+        "lng": 74.076175
+      },
+      {
+        "lat": 32.563215,
+        "lng": 74.093997
+      },
+      {
+        "lat": 32.579053,
+        "lng": 74.096722
+      },
+      {
+        "lat": 32.588938,
+        "lng": 74.081625
+      },
+      {
+        "lat": 32.582985,
+        "lng": 74.063803
+      },
+      {
+        "lat": 32.567147,
+        "lng": 74.061078
+      },
+      {
+        "lat": 32.557262,
+        "lng": 74.076175
+      }
+    ],
+    "avg_speed_kmh": 32,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-25",
+    "call_sign": "Safar-25",
+    "city_code": "LHR",
+    "city_label": "Lahore",
+    "officer_name": "Demo Officer 25",
+    "vehicle": "Motorcycle",
+    "vehicle_type": "bike",
+    "shift": "day",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 31.526403,
+    "base_lng": 74.379064,
+    "route": [
+      {
+        "lat": 31.526403,
+        "lng": 74.379064
+      },
+      {
+        "lat": 31.538097,
+        "lng": 74.362643
+      },
+      {
+        "lat": 31.532095,
+        "lng": 74.34228
+      },
+      {
+        "lat": 31.514397,
+        "lng": 74.338336
+      },
+      {
+        "lat": 31.502703,
+        "lng": 74.354757
+      },
+      {
+        "lat": 31.508705,
+        "lng": 74.37512
+      },
+      {
+        "lat": 31.526403,
+        "lng": 74.379064
+      }
+    ],
+    "avg_speed_kmh": 41,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-26",
+    "call_sign": "Safar-26",
+    "city_code": "FSD",
+    "city_label": "Faisalabad",
+    "officer_name": "Demo Officer 26",
+    "vehicle": "Motorcycle",
+    "vehicle_type": "bike",
+    "shift": "evening",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 31.462537,
+    "base_lng": 73.150951,
+    "route": [
+      {
+        "lat": 31.462537,
+        "lng": 73.150951
+      },
+      {
+        "lat": 31.46798,
+        "lng": 73.130362
+      },
+      {
+        "lat": 31.455843,
+        "lng": 73.114411
+      },
+      {
+        "lat": 31.438263,
+        "lng": 73.119049
+      },
+      {
+        "lat": 31.43282,
+        "lng": 73.139638
+      },
+      {
+        "lat": 31.444957,
+        "lng": 73.155589
+      },
+      {
+        "lat": 31.462537,
+        "lng": 73.150951
+      }
+    ],
+    "avg_speed_kmh": 44,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-27",
+    "call_sign": "Safar-27",
+    "city_code": "RWP",
+    "city_label": "Rawalpindi",
+    "officer_name": "Demo Officer 27",
+    "vehicle": "Motorcycle",
+    "vehicle_type": "bike",
+    "shift": "night",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "standby",
+    "base_lat": 33.581455,
+    "base_lng": 73.02592,
+    "route": [
+      {
+        "lat": 33.581455,
+        "lng": 73.02592
+      },
+      {
+        "lat": 33.579787,
+        "lng": 73.004413
+      },
+      {
+        "lat": 33.563432,
+        "lng": 72.995393
+      },
+      {
+        "lat": 33.548745,
+        "lng": 73.00788
+      },
+      {
+        "lat": 33.550413,
+        "lng": 73.029387
+      },
+      {
+        "lat": 33.566768,
+        "lng": 73.038407
+      },
+      {
+        "lat": 33.581455,
+        "lng": 73.02592
+      }
+    ],
+    "avg_speed_kmh": 47,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-28",
+    "call_sign": "Safar-28",
+    "city_code": "MUL",
+    "city_label": "Multan",
+    "officer_name": "Demo Officer 28",
+    "vehicle": "Motorcycle",
+    "vehicle_type": "bike",
+    "shift": "morning",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 30.175491,
+    "base_lng": 71.525565,
+    "route": [
+      {
+        "lat": 30.175491,
+        "lng": 71.525565
+      },
+      {
+        "lat": 30.166976,
+        "lng": 71.506535
+      },
+      {
+        "lat": 30.148984,
+        "lng": 71.50587
+      },
+      {
+        "lat": 30.139509,
+        "lng": 71.524235
+      },
+      {
+        "lat": 30.148024,
+        "lng": 71.543265
+      },
+      {
+        "lat": 30.166016,
+        "lng": 71.54393
+      },
+      {
+        "lat": 30.175491,
+        "lng": 71.525565
+      }
+    ],
+    "avg_speed_kmh": 38,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-29",
+    "call_sign": "Safar-29",
+    "city_code": "GRW",
+    "city_label": "Gujranwala",
+    "officer_name": "Demo Officer 29",
+    "vehicle": "Motorcycle",
+    "vehicle_type": "bike",
+    "shift": "day",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 32.204487,
+    "base_lng": 74.186705,
+    "route": [
+      {
+        "lat": 32.204487,
+        "lng": 74.186705
+      },
+      {
+        "lat": 32.190468,
+        "lng": 74.173157
+      },
+      {
+        "lat": 32.173681,
+        "lng": 74.180952
+      },
+      {
+        "lat": 32.170913,
+        "lng": 74.202295
+      },
+      {
+        "lat": 32.184932,
+        "lng": 74.215843
+      },
+      {
+        "lat": 32.201719,
+        "lng": 74.208048
+      },
+      {
+        "lat": 32.204487,
+        "lng": 74.186705
+      }
+    ],
+    "avg_speed_kmh": 41,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-30",
+    "call_sign": "Safar-30",
+    "city_code": "SKT",
+    "city_label": "Sialkot",
+    "officer_name": "Demo Officer 30",
+    "vehicle": "Motorcycle",
+    "vehicle_type": "bike",
+    "shift": "evening",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "standby",
+    "base_lat": 32.507432,
+    "base_lng": 74.507876,
+    "route": [
+      {
+        "lat": 32.507432,
+        "lng": 74.507876
+      },
+      {
+        "lat": 32.490123,
+        "lng": 74.501948
+      },
+      {
+        "lat": 32.477191,
+        "lng": 74.516972
+      },
+      {
+        "lat": 32.481568,
+        "lng": 74.537924
+      },
+      {
+        "lat": 32.498877,
+        "lng": 74.543852
+      },
+      {
+        "lat": 32.511809,
+        "lng": 74.528828
+      },
+      {
+        "lat": 32.507432,
+        "lng": 74.507876
+      }
+    ],
+    "avg_speed_kmh": 44,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-31",
+    "call_sign": "Safar-31",
+    "city_code": "BWP",
+    "city_label": "Bahawalpur",
+    "officer_name": "Demo Officer 31",
+    "vehicle": "Motorcycle",
+    "vehicle_type": "bike",
+    "shift": "night",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 29.402636,
+    "base_lng": 71.663719,
+    "route": [
+      {
+        "lat": 29.402636,
+        "lng": 71.663719
+      },
+      {
+        "lat": 29.38477,
+        "lng": 71.666347
+      },
+      {
+        "lat": 29.377734,
+        "lng": 71.686229
+      },
+      {
+        "lat": 29.388564,
+        "lng": 71.703481
+      },
+      {
+        "lat": 29.40643,
+        "lng": 71.700853
+      },
+      {
+        "lat": 29.413466,
+        "lng": 71.680971
+      },
+      {
+        "lat": 29.402636,
+        "lng": 71.663719
+      }
+    ],
+    "avg_speed_kmh": 47,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-32",
+    "call_sign": "Safar-32",
+    "city_code": "SGH",
+    "city_label": "Sargodha",
+    "officer_name": "Demo Officer 32",
+    "vehicle": "Motorcycle",
+    "vehicle_type": "bike",
+    "shift": "morning",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 32.083629,
+    "base_lng": 72.6495,
+    "route": [
+      {
+        "lat": 32.083629,
+        "lng": 72.6495
+      },
+      {
+        "lat": 32.068026,
+        "lng": 72.66027
+      },
+      {
+        "lat": 32.067997,
+        "lng": 72.68187
+      },
+      {
+        "lat": 32.083571,
+        "lng": 72.6927
+      },
+      {
+        "lat": 32.099174,
+        "lng": 72.68193
+      },
+      {
+        "lat": 32.099203,
+        "lng": 72.66033
+      },
+      {
+        "lat": 32.083629,
+        "lng": 72.6495
+      }
+    ],
+    "avg_speed_kmh": 38,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-33",
+    "call_sign": "Safar-33",
+    "city_code": "SHK",
+    "city_label": "Sheikhupura",
+    "officer_name": "Demo Officer 33",
+    "vehicle": "Motorcycle",
+    "vehicle_type": "bike",
+    "shift": "day",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "standby",
+    "base_lat": 31.709717,
+    "base_lng": 73.965092,
+    "route": [
+      {
+        "lat": 31.709717,
+        "lng": 73.965092
+      },
+      {
+        "lat": 31.698841,
+        "lng": 73.982303
+      },
+      {
+        "lat": 31.705824,
+        "lng": 74.002211
+      },
+      {
+        "lat": 31.723683,
+        "lng": 74.004908
+      },
+      {
+        "lat": 31.734559,
+        "lng": 73.987697
+      },
+      {
+        "lat": 31.727576,
+        "lng": 73.967789
+      },
+      {
+        "lat": 31.709717,
+        "lng": 73.965092
+      }
+    ],
+    "avg_speed_kmh": 41,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-34",
+    "call_sign": "Safar-34",
+    "city_code": "RYK",
+    "city_label": "Rahim Yar Khan",
+    "officer_name": "Demo Officer 34",
+    "vehicle": "Motorcycle",
+    "vehicle_type": "bike",
+    "shift": "evening",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 28.407308,
+    "base_lng": 70.280126,
+    "route": [
+      {
+        "lat": 28.407308,
+        "lng": 70.280126
+      },
+      {
+        "lat": 28.402875,
+        "lng": 70.301061
+      },
+      {
+        "lat": 28.415768,
+        "lng": 70.316135
+      },
+      {
+        "lat": 28.433092,
+        "lng": 70.310274
+      },
+      {
+        "lat": 28.437525,
+        "lng": 70.289339
+      },
+      {
+        "lat": 28.424632,
+        "lng": 70.274265
+      },
+      {
+        "lat": 28.407308,
+        "lng": 70.280126
+      }
+    ],
+    "avg_speed_kmh": 44,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-35",
+    "call_sign": "Safar-35",
+    "city_code": "DKG",
+    "city_label": "Dera Ghazi Khan",
+    "officer_name": "Demo Officer 35",
+    "vehicle": "Motorcycle",
+    "vehicle_type": "bike",
+    "shift": "night",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 30.039334,
+    "base_lng": 70.626941,
+    "route": [
+      {
+        "lat": 30.039334,
+        "lng": 70.626941
+      },
+      {
+        "lat": 30.042045,
+        "lng": 70.648295
+      },
+      {
+        "lat": 30.058811,
+        "lng": 70.656154
+      },
+      {
+        "lat": 30.072866,
+        "lng": 70.642659
+      },
+      {
+        "lat": 30.070155,
+        "lng": 70.621305
+      },
+      {
+        "lat": 30.053389,
+        "lng": 70.613446
+      },
+      {
+        "lat": 30.039334,
+        "lng": 70.626941
+      }
+    ],
+    "avg_speed_kmh": 47,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-36",
+    "call_sign": "Safar-36",
+    "city_code": "GJT",
+    "city_label": "Gujrat",
+    "officer_name": "Demo Officer 36",
+    "vehicle": "Motorcycle",
+    "vehicle_type": "bike",
+    "shift": "morning",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "standby",
+    "base_lat": 32.555107,
+    "base_lng": 74.079496,
+    "route": [
+      {
+        "lat": 32.555107,
+        "lng": 74.079496
+      },
+      {
+        "lat": 32.564534,
+        "lng": 74.097897
+      },
+      {
+        "lat": 32.582527,
+        "lng": 74.097301
+      },
+      {
+        "lat": 32.591093,
+        "lng": 74.078304
+      },
+      {
+        "lat": 32.581666,
+        "lng": 74.059903
+      },
+      {
+        "lat": 32.563673,
+        "lng": 74.060499
+      },
+      {
+        "lat": 32.555107,
+        "lng": 74.079496
+      }
+    ],
+    "avg_speed_kmh": 38,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-37",
+    "call_sign": "Safar-37",
+    "city_code": "LHR",
+    "city_label": "Lahore",
+    "officer_name": "Demo Officer 37",
+    "vehicle": "Patrol van",
+    "vehicle_type": "van",
+    "shift": "day",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 31.530164,
+    "base_lng": 74.379646,
+    "route": [
+      {
+        "lat": 31.530164,
+        "lng": 74.379646
+      },
+      {
+        "lat": 31.540398,
+        "lng": 74.359026
+      },
+      {
+        "lat": 31.530635,
+        "lng": 74.33808
+      },
+      {
+        "lat": 31.510636,
+        "lng": 74.337754
+      },
+      {
+        "lat": 31.500402,
+        "lng": 74.358374
+      },
+      {
+        "lat": 31.510165,
+        "lng": 74.37932
+      },
+      {
+        "lat": 31.530164,
+        "lng": 74.379646
+      }
+    ],
+    "avg_speed_kmh": 27,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-38",
+    "call_sign": "Safar-38",
+    "city_code": "FSD",
+    "city_label": "Faisalabad",
+    "officer_name": "Demo Officer 38",
+    "vehicle": "Patrol van",
+    "vehicle_type": "van",
+    "shift": "evening",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 31.46619,
+    "base_lng": 73.14973,
+    "route": [
+      {
+        "lat": 31.46619,
+        "lng": 73.14973
+      },
+      {
+        "lat": 31.468925,
+        "lng": 73.125955
+      },
+      {
+        "lat": 31.453135,
+        "lng": 73.111226
+      },
+      {
+        "lat": 31.43461,
+        "lng": 73.12027
+      },
+      {
+        "lat": 31.431875,
+        "lng": 73.144045
+      },
+      {
+        "lat": 31.447665,
+        "lng": 73.158774
+      },
+      {
+        "lat": 31.46619,
+        "lng": 73.14973
+      }
+    ],
+    "avg_speed_kmh": 30,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-39",
+    "call_sign": "Safar-39",
+    "city_code": "RWP",
+    "city_label": "Rawalpindi",
+    "officer_name": "Demo Officer 39",
+    "vehicle": "Patrol van",
+    "vehicle_type": "van",
+    "shift": "night",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "standby",
+    "base_lat": 33.584424,
+    "base_lng": 73.023088,
+    "route": [
+      {
+        "lat": 33.584424,
+        "lng": 73.023088
+      },
+      {
+        "lat": 33.579228,
+        "lng": 72.999912
+      },
+      {
+        "lat": 33.559904,
+        "lng": 72.993724
+      },
+      {
+        "lat": 33.545776,
+        "lng": 73.010712
+      },
+      {
+        "lat": 33.550972,
+        "lng": 73.033888
+      },
+      {
+        "lat": 33.570296,
+        "lng": 73.040076
+      },
+      {
+        "lat": 33.584424,
+        "lng": 73.023088
+      }
+    ],
+    "avg_speed_kmh": 33,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-40",
+    "call_sign": "Safar-40",
+    "city_code": "MUL",
+    "city_label": "Multan",
+    "officer_name": "Demo Officer 40",
+    "vehicle": "Patrol van",
+    "vehicle_type": "van",
+    "shift": "morning",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 30.177307,
+    "base_lng": 71.52157,
+    "route": [
+      {
+        "lat": 30.177307,
+        "lng": 71.52157
+      },
+      {
+        "lat": 30.165,
+        "lng": 71.502651
+      },
+      {
+        "lat": 30.145193,
+        "lng": 71.505981
+      },
+      {
+        "lat": 30.137693,
+        "lng": 71.52823
+      },
+      {
+        "lat": 30.15,
+        "lng": 71.547149
+      },
+      {
+        "lat": 30.169807,
+        "lng": 71.543819
+      },
+      {
+        "lat": 30.177307,
+        "lng": 71.52157
+      }
+    ],
+    "avg_speed_kmh": 24,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-41",
+    "call_sign": "Safar-41",
+    "city_code": "GRW",
+    "city_label": "Gujranwala",
+    "officer_name": "Demo Officer 41",
+    "vehicle": "Patrol van",
+    "vehicle_type": "van",
+    "shift": "day",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 32.204862,
+    "base_lng": 74.182177,
+    "route": [
+      {
+        "lat": 32.204862,
+        "lng": 74.182177
+      },
+      {
+        "lat": 32.187388,
+        "lng": 74.170503
+      },
+      {
+        "lat": 32.170226,
+        "lng": 74.182826
+      },
+      {
+        "lat": 32.170538,
+        "lng": 74.206823
+      },
+      {
+        "lat": 32.188012,
+        "lng": 74.218497
+      },
+      {
+        "lat": 32.205174,
+        "lng": 74.206174
+      },
+      {
+        "lat": 32.204862,
+        "lng": 74.182177
+      }
+    ],
+    "avg_speed_kmh": 27,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-42",
+    "call_sign": "Safar-42",
+    "city_code": "SKT",
+    "city_label": "Sialkot",
+    "officer_name": "Demo Officer 42",
+    "vehicle": "Patrol van",
+    "vehicle_type": "van",
+    "shift": "evening",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "standby",
+    "base_lat": 32.506309,
+    "base_lng": 74.50353,
+    "route": [
+      {
+        "lat": 32.506309,
+        "lng": 74.50353
+      },
+      {
+        "lat": 32.486425,
+        "lng": 74.500943
+      },
+      {
+        "lat": 32.474617,
+        "lng": 74.520313
+      },
+      {
+        "lat": 32.482691,
+        "lng": 74.54227
+      },
+      {
+        "lat": 32.502575,
+        "lng": 74.544857
+      },
+      {
+        "lat": 32.514383,
+        "lng": 74.525487
+      },
+      {
+        "lat": 32.506309,
+        "lng": 74.50353
+      }
+    ],
+    "avg_speed_kmh": 30,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-43",
+    "call_sign": "Safar-43",
+    "city_code": "BWP",
+    "city_label": "Bahawalpur",
+    "officer_name": "Demo Officer 43",
+    "vehicle": "Patrol van",
+    "vehicle_type": "van",
+    "shift": "night",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 29.400191,
+    "base_lng": 71.660241,
+    "route": [
+      {
+        "lat": 29.400191,
+        "lng": 71.660241
+      },
+      {
+        "lat": 29.381037,
+        "lng": 71.66715
+      },
+      {
+        "lat": 29.376447,
+        "lng": 71.690509
+      },
+      {
+        "lat": 29.391009,
+        "lng": 71.706959
+      },
+      {
+        "lat": 29.410163,
+        "lng": 71.70005
+      },
+      {
+        "lat": 29.414753,
+        "lng": 71.676691
+      },
+      {
+        "lat": 29.400191,
+        "lng": 71.660241
+      }
+    ],
+    "avg_speed_kmh": 33,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-44",
+    "call_sign": "Safar-44",
+    "city_code": "SGH",
+    "city_label": "Sargodha",
+    "officer_name": "Demo Officer 44",
+    "vehicle": "Patrol van",
+    "vehicle_type": "van",
+    "shift": "morning",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 32.080248,
+    "base_lng": 72.64744,
+    "route": [
+      {
+        "lat": 32.080248,
+        "lng": 72.64744
+      },
+      {
+        "lat": 32.064848,
+        "lng": 72.662754
+      },
+      {
+        "lat": 32.068201,
+        "lng": 72.686414
+      },
+      {
+        "lat": 32.086952,
+        "lng": 72.69476
+      },
+      {
+        "lat": 32.102352,
+        "lng": 72.679446
+      },
+      {
+        "lat": 32.098999,
+        "lng": 72.655786
+      },
+      {
+        "lat": 32.080248,
+        "lng": 72.64744
+      }
+    ],
+    "avg_speed_kmh": 24,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-45",
+    "call_sign": "Safar-45",
+    "city_code": "SHK",
+    "city_label": "Sheikhupura",
+    "officer_name": "Demo Officer 45",
+    "vehicle": "Patrol van",
+    "vehicle_type": "van",
+    "shift": "day",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "standby",
+    "base_lat": 31.705934,
+    "base_lng": 73.964774,
+    "route": [
+      {
+        "lat": 31.705934,
+        "lng": 73.964774
+      },
+      {
+        "lat": 31.69672,
+        "lng": 73.986075
+      },
+      {
+        "lat": 31.707486,
+        "lng": 74.006301
+      },
+      {
+        "lat": 31.727466,
+        "lng": 74.005226
+      },
+      {
+        "lat": 31.73668,
+        "lng": 73.983925
+      },
+      {
+        "lat": 31.725914,
+        "lng": 73.963699
+      },
+      {
+        "lat": 31.705934,
+        "lng": 73.964774
+      }
+    ],
+    "avg_speed_kmh": 27,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-46",
+    "call_sign": "Safar-46",
+    "city_code": "RYK",
+    "city_label": "Rahim Yar Khan",
+    "officer_name": "Demo Officer 46",
+    "vehicle": "Patrol van",
+    "vehicle_type": "van",
+    "shift": "evening",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 28.40372,
+    "base_lng": 70.281601,
+    "route": [
+      {
+        "lat": 28.40372,
+        "lng": 70.281601
+      },
+      {
+        "lat": 28.402146,
+        "lng": 70.305527
+      },
+      {
+        "lat": 28.418626,
+        "lng": 70.319126
+      },
+      {
+        "lat": 28.43668,
+        "lng": 70.308799
+      },
+      {
+        "lat": 28.438254,
+        "lng": 70.284873
+      },
+      {
+        "lat": 28.421774,
+        "lng": 70.271274
+      },
+      {
+        "lat": 28.40372,
+        "lng": 70.281601
+      }
+    ],
+    "avg_speed_kmh": 30,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-47",
+    "call_sign": "Safar-47",
+    "city_code": "DKG",
+    "city_label": "Dera Ghazi Khan",
+    "officer_name": "Demo Officer 47",
+    "vehicle": "Patrol van",
+    "vehicle_type": "van",
+    "shift": "night",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 30.036508,
+    "base_lng": 70.629976,
+    "route": [
+      {
+        "lat": 30.036508,
+        "lng": 70.629976
+      },
+      {
+        "lat": 30.042823,
+        "lng": 70.652748
+      },
+      {
+        "lat": 30.062414,
+        "lng": 70.657572
+      },
+      {
+        "lat": 30.075692,
+        "lng": 70.639624
+      },
+      {
+        "lat": 30.069377,
+        "lng": 70.616852
+      },
+      {
+        "lat": 30.049786,
+        "lng": 70.612028
+      },
+      {
+        "lat": 30.036508,
+        "lng": 70.629976
+      }
+    ],
+    "avg_speed_kmh": 33,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-48",
+    "call_sign": "Safar-48",
+    "city_code": "GJT",
+    "city_label": "Gujrat",
+    "officer_name": "Demo Officer 48",
+    "vehicle": "Patrol van",
+    "vehicle_type": "van",
+    "shift": "morning",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "standby",
+    "base_lat": 32.553489,
+    "base_lng": 74.083612,
+    "route": [
+      {
+        "lat": 32.553489,
+        "lng": 74.083612
+      },
+      {
+        "lat": 32.566695,
+        "lng": 74.101636
+      },
+      {
+        "lat": 32.586306,
+        "lng": 74.096924
+      },
+      {
+        "lat": 32.592711,
+        "lng": 74.074188
+      },
+      {
+        "lat": 32.579505,
+        "lng": 74.056164
+      },
+      {
+        "lat": 32.559894,
+        "lng": 74.060876
+      },
+      {
+        "lat": 32.553489,
+        "lng": 74.083612
+      }
+    ],
+    "avg_speed_kmh": 24,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-49",
+    "call_sign": "Safar-49",
+    "city_code": "LHR",
+    "city_label": "Lahore",
+    "officer_name": "Demo Officer 49",
+    "vehicle": "Four-wheeler",
+    "vehicle_type": "car",
+    "shift": "day",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 31.534233,
+    "base_lng": 74.379228,
+    "route": [
+      {
+        "lat": 31.534233,
+        "lng": 74.379228
+      },
+      {
+        "lat": 31.542131,
+        "lng": 74.354588
+      },
+      {
+        "lat": 31.528298,
+        "lng": 74.33406
+      },
+      {
+        "lat": 31.506567,
+        "lng": 74.338172
+      },
+      {
+        "lat": 31.498669,
+        "lng": 74.362812
+      },
+      {
+        "lat": 31.512502,
+        "lng": 74.38334
+      },
+      {
+        "lat": 31.534233,
+        "lng": 74.379228
+      }
+    ],
+    "avg_speed_kmh": 35,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-50",
+    "call_sign": "Safar-50",
+    "city_code": "FSD",
+    "city_label": "Faisalabad",
+    "officer_name": "Demo Officer 50",
+    "vehicle": "Four-wheeler",
+    "vehicle_type": "car",
+    "shift": "evening",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 31.469803,
+    "base_lng": 73.147443,
+    "route": [
+      {
+        "lat": 31.469803,
+        "lng": 73.147443
+      },
+      {
+        "lat": 31.469082,
+        "lng": 73.121057
+      },
+      {
+        "lat": 31.449678,
+        "lng": 73.108614
+      },
+      {
+        "lat": 31.430997,
+        "lng": 73.122557
+      },
+      {
+        "lat": 31.431718,
+        "lng": 73.148943
+      },
+      {
+        "lat": 31.451122,
+        "lng": 73.161386
+      },
+      {
+        "lat": 31.469803,
+        "lng": 73.147443
+      }
+    ],
+    "avg_speed_kmh": 38,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-51",
+    "call_sign": "Safar-51",
+    "city_code": "RWP",
+    "city_label": "Rawalpindi",
+    "officer_name": "Demo Officer 51",
+    "vehicle": "Four-wheeler",
+    "vehicle_type": "car",
+    "shift": "night",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "standby",
+    "base_lat": 33.587009,
+    "base_lng": 73.019294,
+    "route": [
+      {
+        "lat": 33.587009,
+        "lng": 73.019294
+      },
+      {
+        "lat": 33.577782,
+        "lng": 72.995328
+      },
+      {
+        "lat": 33.555873,
+        "lng": 72.992934
+      },
+      {
+        "lat": 33.543191,
+        "lng": 73.014506
+      },
+      {
+        "lat": 33.552418,
+        "lng": 73.038472
+      },
+      {
+        "lat": 33.574327,
+        "lng": 73.040866
+      },
+      {
+        "lat": 33.587009,
+        "lng": 73.019294
+      }
+    ],
+    "avg_speed_kmh": 41,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-52",
+    "call_sign": "Safar-52",
+    "city_code": "MUL",
+    "city_label": "Multan",
+    "officer_name": "Demo Officer 52",
+    "vehicle": "Four-wheeler",
+    "vehicle_type": "car",
+    "shift": "morning",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 30.178457,
+    "base_lng": 71.516866,
+    "route": [
+      {
+        "lat": 30.178457,
+        "lng": 71.516866
+      },
+      {
+        "lat": 30.162181,
+        "lng": 71.499104
+      },
+      {
+        "lat": 30.141224,
+        "lng": 71.507138
+      },
+      {
+        "lat": 30.136543,
+        "lng": 71.532934
+      },
+      {
+        "lat": 30.152819,
+        "lng": 71.550696
+      },
+      {
+        "lat": 30.173776,
+        "lng": 71.542662
+      },
+      {
+        "lat": 30.178457,
+        "lng": 71.516866
+      }
+    ],
+    "avg_speed_kmh": 32,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-53",
+    "call_sign": "Safar-53",
+    "city_code": "GRW",
+    "city_label": "Gujranwala",
+    "officer_name": "Demo Officer 53",
+    "vehicle": "Four-wheeler",
+    "vehicle_type": "car",
+    "shift": "day",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 32.204395,
+    "base_lng": 74.177308,
+    "route": [
+      {
+        "lat": 32.204395,
+        "lng": 74.177308
+      },
+      {
+        "lat": 32.18364,
+        "lng": 74.168553
+      },
+      {
+        "lat": 32.166945,
+        "lng": 74.185746
+      },
+      {
+        "lat": 32.171005,
+        "lng": 74.211692
+      },
+      {
+        "lat": 32.19176,
+        "lng": 74.220447
+      },
+      {
+        "lat": 32.208455,
+        "lng": 74.203254
+      },
+      {
+        "lat": 32.204395,
+        "lng": 74.177308
+      }
+    ],
+    "avg_speed_kmh": 35,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-54",
+    "call_sign": "Safar-54",
+    "city_code": "SKT",
+    "city_label": "Sialkot",
+    "officer_name": "Demo Officer 54",
+    "vehicle": "Four-wheeler",
+    "vehicle_type": "car",
+    "shift": "evening",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "standby",
+    "base_lat": 32.504298,
+    "base_lng": 74.499263,
+    "route": [
+      {
+        "lat": 32.504298,
+        "lng": 74.499263
+      },
+      {
+        "lat": 32.482341,
+        "lng": 74.500899
+      },
+      {
+        "lat": 32.472542,
+        "lng": 74.524536
+      },
+      {
+        "lat": 32.484702,
+        "lng": 74.546537
+      },
+      {
+        "lat": 32.506659,
+        "lng": 74.544901
+      },
+      {
+        "lat": 32.516458,
+        "lng": 74.521264
+      },
+      {
+        "lat": 32.504298,
+        "lng": 74.499263
+      }
+    ],
+    "avg_speed_kmh": 38,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-55",
+    "call_sign": "Safar-55",
+    "city_code": "BWP",
+    "city_label": "Bahawalpur",
+    "officer_name": "Demo Officer 55",
+    "vehicle": "Four-wheeler",
+    "vehicle_type": "car",
+    "shift": "night",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 29.396954,
+    "base_lng": 71.65725,
+    "route": [
+      {
+        "lat": 29.396954,
+        "lng": 71.65725
+      },
+      {
+        "lat": 29.377261,
+        "lng": 71.669018
+      },
+      {
+        "lat": 29.375906,
+        "lng": 71.695368
+      },
+      {
+        "lat": 29.394246,
+        "lng": 71.70995
+      },
+      {
+        "lat": 29.413939,
+        "lng": 71.698182
+      },
+      {
+        "lat": 29.415294,
+        "lng": 71.671832
+      },
+      {
+        "lat": 29.396954,
+        "lng": 71.65725
+      }
+    ],
+    "avg_speed_kmh": 41,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-56",
+    "call_sign": "Safar-56",
+    "city_code": "SGH",
+    "city_label": "Sargodha",
+    "officer_name": "Demo Officer 56",
+    "vehicle": "Four-wheeler",
+    "vehicle_type": "car",
+    "shift": "morning",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 32.076296,
+    "base_lng": 72.646197,
+    "route": [
+      {
+        "lat": 32.076296,
+        "lng": 72.646197
+      },
+      {
+        "lat": 32.061976,
+        "lng": 72.666239
+      },
+      {
+        "lat": 32.06928,
+        "lng": 72.691142
+      },
+      {
+        "lat": 32.090904,
+        "lng": 72.696003
+      },
+      {
+        "lat": 32.105224,
+        "lng": 72.675961
+      },
+      {
+        "lat": 32.09792,
+        "lng": 72.651058
+      },
+      {
+        "lat": 32.076296,
+        "lng": 72.646197
+      }
+    ],
+    "avg_speed_kmh": 32,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-57",
+    "call_sign": "Safar-57",
+    "city_code": "SHK",
+    "city_label": "Sheikhupura",
+    "officer_name": "Demo Officer 57",
+    "vehicle": "Four-wheeler",
+    "vehicle_type": "car",
+    "shift": "day",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "standby",
+    "base_lat": 31.701892,
+    "base_lng": 73.965476,
+    "route": [
+      {
+        "lat": 31.701892,
+        "lng": 73.965476
+      },
+      {
+        "lat": 31.695206,
+        "lng": 73.990627
+      },
+      {
+        "lat": 31.710014,
+        "lng": 74.010151
+      },
+      {
+        "lat": 31.731508,
+        "lng": 74.004524
+      },
+      {
+        "lat": 31.738194,
+        "lng": 73.979373
+      },
+      {
+        "lat": 31.723386,
+        "lng": 73.959849
+      },
+      {
+        "lat": 31.701892,
+        "lng": 73.965476
+      }
+    ],
+    "avg_speed_kmh": 35,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-58",
+    "call_sign": "Safar-58",
+    "city_code": "RYK",
+    "city_label": "Rahim Yar Khan",
+    "officer_name": "Demo Officer 58",
+    "vehicle": "Four-wheeler",
+    "vehicle_type": "car",
+    "shift": "evening",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 28.400225,
+    "base_lng": 70.284137,
+    "route": [
+      {
+        "lat": 28.400225,
+        "lng": 70.284137
+      },
+      {
+        "lat": 28.402229,
+        "lng": 70.310428
+      },
+      {
+        "lat": 28.422204,
+        "lng": 70.32149
+      },
+      {
+        "lat": 28.440175,
+        "lng": 70.306263
+      },
+      {
+        "lat": 28.438171,
+        "lng": 70.279972
+      },
+      {
+        "lat": 28.418196,
+        "lng": 70.26891
+      },
+      {
+        "lat": 28.400225,
+        "lng": 70.284137
+      }
+    ],
+    "avg_speed_kmh": 38,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-59",
+    "call_sign": "Safar-59",
+    "city_code": "DKG",
+    "city_label": "Dera Ghazi Khan",
+    "officer_name": "Demo Officer 59",
+    "vehicle": "Four-wheeler",
+    "vehicle_type": "car",
+    "shift": "night",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "on_duty",
+    "base_lat": 30.034112,
+    "base_lng": 70.633945,
+    "route": [
+      {
+        "lat": 30.034112,
+        "lng": 70.633945
+      },
+      {
+        "lat": 30.044489,
+        "lng": 70.657224
+      },
+      {
+        "lat": 30.066477,
+        "lng": 70.658079
+      },
+      {
+        "lat": 30.078088,
+        "lng": 70.635655
+      },
+      {
+        "lat": 30.067711,
+        "lng": 70.612376
+      },
+      {
+        "lat": 30.045723,
+        "lng": 70.611521
+      },
+      {
+        "lat": 30.034112,
+        "lng": 70.633945
+      }
+    ],
+    "avg_speed_kmh": 41,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-60",
+    "call_sign": "Safar-60",
+    "city_code": "GJT",
+    "city_label": "Gujrat",
+    "officer_name": "Demo Officer 60",
+    "vehicle": "Four-wheeler",
+    "vehicle_type": "car",
+    "shift": "morning",
+    "corridor_code": null,
+    "patrol_kind": "district",
+    "status": "standby",
+    "base_lat": 32.55257,
+    "base_lng": 74.088388,
+    "route": [
+      {
+        "lat": 32.55257,
+        "lng": 74.088388
+      },
+      {
+        "lat": 32.569682,
+        "lng": 74.104979
+      },
+      {
+        "lat": 32.590212,
+        "lng": 74.095492
+      },
+      {
+        "lat": 32.59363,
+        "lng": 74.069412
+      },
+      {
+        "lat": 32.576518,
+        "lng": 74.052821
+      },
+      {
+        "lat": 32.555988,
+        "lng": 74.062308
+      },
+      {
+        "lat": 32.55257,
+        "lng": 74.088388
+      }
+    ],
+    "avg_speed_kmh": 32,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-61",
+    "call_sign": "Safar-61",
+    "city_code": "LHR",
+    "city_label": "Lahore",
+    "officer_name": "Demo Officer 61",
+    "vehicle": "Motorcycle",
+    "vehicle_type": "bike",
+    "shift": "day",
+    "corridor_code": "LHR-FSD",
+    "patrol_kind": "intercity",
+    "status": "on_duty",
+    "base_lat": 31.5204,
+    "base_lng": 74.3587,
+    "route": [
+      {
+        "lat": 31.5204,
+        "lng": 74.3587
+      },
+      {
+        "lat": 31.7167,
+        "lng": 73.985
+      },
+      {
+        "lat": 31.785,
+        "lng": 73.925
+      },
+      {
+        "lat": 31.4504,
+        "lng": 73.135
+      }
+    ],
+    "avg_speed_kmh": 41,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-62",
+    "call_sign": "Safar-62",
+    "city_code": "FSD",
+    "city_label": "Faisalabad",
+    "officer_name": "Demo Officer 62",
+    "vehicle": "Motorcycle",
+    "vehicle_type": "bike",
+    "shift": "evening",
+    "corridor_code": "LHR-RWP",
+    "patrol_kind": "intercity",
+    "status": "on_duty",
+    "base_lat": 33.5651,
+    "base_lng": 73.0169,
+    "route": [
+      {
+        "lat": 33.5651,
+        "lng": 73.0169
+      },
+      {
+        "lat": 32.9454,
+        "lng": 73.7325
+      },
+      {
+        "lat": 32.1877,
+        "lng": 74.1945
+      },
+      {
+        "lat": 31.7167,
+        "lng": 73.985
+      },
+      {
+        "lat": 31.5204,
+        "lng": 74.3587
+      }
+    ],
+    "avg_speed_kmh": 44,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-63",
+    "call_sign": "Safar-63",
+    "city_code": "RWP",
+    "city_label": "Rawalpindi",
+    "officer_name": "Demo Officer 63",
+    "vehicle": "Motorcycle",
+    "vehicle_type": "bike",
+    "shift": "night",
+    "corridor_code": "LHR-MUL",
+    "patrol_kind": "intercity",
+    "status": "standby",
+    "base_lat": 31.5204,
+    "base_lng": 74.3587,
+    "route": [
+      {
+        "lat": 31.5204,
+        "lng": 74.3587
+      },
+      {
+        "lat": 31.2345,
+        "lng": 74.4443
+      },
+      {
+        "lat": 30.8039,
+        "lng": 73.4567
+      },
+      {
+        "lat": 30.6637,
+        "lng": 73.0987
+      },
+      {
+        "lat": 30.1575,
+        "lng": 71.5249
+      }
+    ],
+    "avg_speed_kmh": 47,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-64",
+    "call_sign": "Safar-64",
+    "city_code": "MUL",
+    "city_label": "Multan",
+    "officer_name": "Demo Officer 64",
+    "vehicle": "Motorcycle",
+    "vehicle_type": "bike",
+    "shift": "morning",
+    "corridor_code": "FSD-MUL",
+    "patrol_kind": "intercity",
+    "status": "on_duty",
+    "base_lat": 30.1575,
+    "base_lng": 71.5249,
+    "route": [
+      {
+        "lat": 30.1575,
+        "lng": 71.5249
+      },
+      {
+        "lat": 30.5745,
+        "lng": 72.2356
+      },
+      {
+        "lat": 30.9727,
+        "lng": 72.4875
+      },
+      {
+        "lat": 31.4504,
+        "lng": 73.135
+      }
+    ],
+    "avg_speed_kmh": 38,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-65",
+    "call_sign": "Safar-65",
+    "city_code": "GRW",
+    "city_label": "Gujranwala",
+    "officer_name": "Demo Officer 65",
+    "vehicle": "Motorcycle",
+    "vehicle_type": "bike",
+    "shift": "day",
+    "corridor_code": "RWP-GJT",
+    "patrol_kind": "intercity",
+    "status": "on_duty",
+    "base_lat": 33.5651,
+    "base_lng": 73.0169,
+    "route": [
+      {
+        "lat": 33.5651,
+        "lng": 73.0169
+      },
+      {
+        "lat": 32.9454,
+        "lng": 73.7325
+      },
+      {
+        "lat": 32.5731,
+        "lng": 74.0789
+      }
+    ],
+    "avg_speed_kmh": 41,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-66",
+    "call_sign": "Safar-66",
+    "city_code": "SKT",
+    "city_label": "Sialkot",
+    "officer_name": "Demo Officer 66",
+    "vehicle": "Motorcycle",
+    "vehicle_type": "bike",
+    "shift": "evening",
+    "corridor_code": "GRW-SKT",
+    "patrol_kind": "intercity",
+    "status": "standby",
+    "base_lat": 32.4945,
+    "base_lng": 74.5229,
+    "route": [
+      {
+        "lat": 32.4945,
+        "lng": 74.5229
+      },
+      {
+        "lat": 32.4222,
+        "lng": 74.1324
+      },
+      {
+        "lat": 32.1877,
+        "lng": 74.1945
+      }
+    ],
+    "avg_speed_kmh": 44,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-67",
+    "call_sign": "Safar-67",
+    "city_code": "BWP",
+    "city_label": "Bahawalpur",
+    "officer_name": "Demo Officer 67",
+    "vehicle": "Motorcycle",
+    "vehicle_type": "bike",
+    "shift": "night",
+    "corridor_code": "SKT-GJT",
+    "patrol_kind": "intercity",
+    "status": "on_duty",
+    "base_lat": 32.4945,
+    "base_lng": 74.5229,
+    "route": [
+      {
+        "lat": 32.4945,
+        "lng": 74.5229
+      },
+      {
+        "lat": 32.5462,
+        "lng": 74.2859
+      },
+      {
+        "lat": 32.5731,
+        "lng": 74.0789
+      }
+    ],
+    "avg_speed_kmh": 47,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-68",
+    "call_sign": "Safar-68",
+    "city_code": "SGH",
+    "city_label": "Sargodha",
+    "officer_name": "Demo Officer 68",
+    "vehicle": "Motorcycle",
+    "vehicle_type": "bike",
+    "shift": "morning",
+    "corridor_code": "MUL-BWP",
+    "patrol_kind": "intercity",
+    "status": "on_duty",
+    "base_lat": 29.3956,
+    "base_lng": 71.6836,
+    "route": [
+      {
+        "lat": 29.3956,
+        "lng": 71.6836
+      },
+      {
+        "lat": 29.5291,
+        "lng": 71.6505
+      },
+      {
+        "lat": 30.1575,
+        "lng": 71.5249
+      }
+    ],
+    "avg_speed_kmh": 38,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-69",
+    "call_sign": "Safar-69",
+    "city_code": "SHK",
+    "city_label": "Sheikhupura",
+    "officer_name": "Demo Officer 69",
+    "vehicle": "Motorcycle",
+    "vehicle_type": "bike",
+    "shift": "day",
+    "corridor_code": "BWP-RYK",
+    "patrol_kind": "intercity",
+    "status": "standby",
+    "base_lat": 29.3956,
+    "base_lng": 71.6836,
+    "route": [
+      {
+        "lat": 29.3956,
+        "lng": 71.6836
+      },
+      {
+        "lat": 28.3173,
+        "lng": 70.2986
+      },
+      {
+        "lat": 28.4202,
+        "lng": 70.2952
+      }
+    ],
+    "avg_speed_kmh": 41,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-70",
+    "call_sign": "Safar-70",
+    "city_code": "RYK",
+    "city_label": "Rahim Yar Khan",
+    "officer_name": "Demo Officer 70",
+    "vehicle": "Motorcycle",
+    "vehicle_type": "bike",
+    "shift": "evening",
+    "corridor_code": "MUL-DKG",
+    "patrol_kind": "intercity",
+    "status": "on_duty",
+    "base_lat": 30.0561,
+    "base_lng": 70.6348,
+    "route": [
+      {
+        "lat": 30.0561,
+        "lng": 70.6348
+      },
+      {
+        "lat": 30.5314,
+        "lng": 71.2055
+      },
+      {
+        "lat": 30.1575,
+        "lng": 71.5249
+      }
+    ],
+    "avg_speed_kmh": 44,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-71",
+    "call_sign": "Safar-71",
+    "city_code": "DKG",
+    "city_label": "Dera Ghazi Khan",
+    "officer_name": "Demo Officer 71",
+    "vehicle": "Motorcycle",
+    "vehicle_type": "bike",
+    "shift": "night",
+    "corridor_code": "SGH-FSD",
+    "patrol_kind": "intercity",
+    "status": "on_duty",
+    "base_lat": 32.0836,
+    "base_lng": 72.6711,
+    "route": [
+      {
+        "lat": 32.0836,
+        "lng": 72.6711
+      },
+      {
+        "lat": 31.5846,
+        "lng": 73.0293
+      },
+      {
+        "lat": 31.4504,
+        "lng": 73.135
+      }
+    ],
+    "avg_speed_kmh": 47,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
+  },
+  {
+    "id": "SS-UNIT-72",
+    "call_sign": "Safar-72",
+    "city_code": "GJT",
+    "city_label": "Gujrat",
+    "officer_name": "Demo Officer 72",
+    "vehicle": "Motorcycle",
+    "vehicle_type": "bike",
+    "shift": "morning",
+    "corridor_code": "SHK-GRW",
+    "patrol_kind": "intercity",
+    "status": "standby",
+    "base_lat": 32.1877,
+    "base_lng": 74.1945,
+    "route": [
+      {
+        "lat": 32.1877,
+        "lng": 74.1945
+      },
+      {
+        "lat": 32.0182,
+        "lng": 74.1138
+      },
+      {
+        "lat": 31.7167,
+        "lng": 73.985
+      }
+    ],
+    "avg_speed_kmh": 38,
+    "synthetic": true,
+    "publication_status": "synthetic_only",
+    "disclaimer": "SYNTHETIC PATROL UNIT — NOT A REAL OFFICER, VEHICLE, OR DEPLOYMENT",
+    "dataset_version": "2.0.0"
   }
 ]

@@ -23,9 +23,12 @@ import {
   ASSISTANCE_STATUS_LABELS,
   ASSISTANCE_STATUS_TONE,
   ROLE_LABELS,
+  SHIFT_LABELS,
+  VEHICLE_TYPE_LABELS,
 } from "@/lib/catalog";
 import { formatDateTime, timeAgo } from "@/lib/format";
 import type { AssistanceCategory, AssistanceStatus } from "@/lib/demo/types";
+import type { PatrolUnit } from "@/lib/synthetic/types";
 
 const CATEGORY_ICON: Record<AssistanceCategory, IconName> = {
   medical: "heart",
@@ -63,6 +66,18 @@ export default function MyAssistancePage() {
     () => universe.patrolUnits.find((unit) => unit.city_code === state.profile.city_code) ?? universe.patrolUnits[0],
     [universe.patrolUnits, state.profile.city_code],
   );
+
+  const unitByDistrict = useMemo(() => {
+    const unitsByCode = new Map<string, PatrolUnit[]>();
+    for (const unit of universe.patrolUnits) {
+      const list = unitsByCode.get(unit.city_code) ?? [];
+      list.push(unit);
+      unitsByCode.set(unit.city_code, list);
+    }
+    return universe.districts
+      .map((district) => ({ district, units: unitsByCode.get(district.code) ?? [] }))
+      .filter((group) => group.units.length > 0);
+  }, [universe.patrolUnits, universe.districts]);
 
   const requests = useMemo(
     () => [...state.assistance].sort((a, b) => b.created_at.localeCompare(a.created_at)),
@@ -220,10 +235,15 @@ export default function MyAssistancePage() {
                                 onChange={(event) => setUnitChoices((prev) => ({ ...prev, [request.id]: event.target.value }))}
                                 className="py-2 text-xs"
                               >
-                                {universe.patrolUnits.map((unit) => (
-                                  <option key={unit.id} value={unit.call_sign}>
-                                    {unit.call_sign} · {unit.city_label}
-                                  </option>
+                                {unitByDistrict.map(({ district, units }) => (
+                                  <optgroup key={district.code} label={district.label}>
+                                    {units.map((unit) => (
+                                      <option key={unit.id} value={unit.call_sign}>
+                                        {unit.call_sign} · {VEHICLE_TYPE_LABELS[unit.vehicle_type]} · {SHIFT_LABELS[unit.shift]} shift
+                                        {unit.corridor_code ? ` · ${unit.corridor_code}` : ""}
+                                      </option>
+                                    ))}
+                                  </optgroup>
                                 ))}
                               </SelectInput>
                             </div>

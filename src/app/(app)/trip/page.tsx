@@ -600,7 +600,7 @@ export default function TripPage() {
                   </div>
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line/70 bg-white/60 px-4 py-3 text-[11px] text-inkMuted">
-                  <span>Map tiles © OpenStreetMap contributors &amp; CARTO · {plan.sourceLabel}</span>
+                  <span>Map tiles © OpenStreetMap contributors · {plan.sourceLabel}</span>
                   <span>Checkpoints are illustrative progress marks only</span>
                 </div>
               </Card>

@@ -69,7 +69,7 @@ const FEATURES: {
     icon: "globe",
     kicker: "Punjab explorer",
     title: "Twelve districts, one honest demo",
-    body: "144 fictional scenarios and matching illustrative points explore how district-level filtering works — with no safety scores or rankings.",
+    body: "288 fictional scenarios, 12 approximate corridors and matching illustrative points explore how district-level filtering works — with no safety scores or rankings.",
     accent: "from-marigold-soft to-paper",
   },
   {
@@ -201,7 +201,7 @@ export default function StartPage() {
             className="mt-8 flex flex-wrap gap-x-8 gap-y-3"
           >
             {[
-              { k: "Synthetic records", v: total ? total.toLocaleString("en-PK") : "848" },
+              { k: "Synthetic records", v: total ? total.toLocaleString("en-PK") : "2,214" },
               { k: "Punjab districts", v: "12" },
               { k: "Real incident reports", v: "0" },
               { k: "Setup required", v: "None" },

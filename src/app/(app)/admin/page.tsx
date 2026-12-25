@@ -32,7 +32,7 @@ const SHORTCUTS: { href: string; label: string; icon: IconName; body: string; to
   { href: "/admin/patrol", label: "Patrol board", icon: "map", body: "Watch synthetic units glide along generated routes.", tone: "bg-emerald-soft text-emerald" },
   { href: "/admin/team", label: "Team", icon: "users", body: "Add, edit, and remove fictional team members.", tone: "bg-teal-soft text-teal" },
   { href: "/admin/audit", label: "Audit log", icon: "file", body: "Trace every simulated action in the workspace.", tone: "bg-sky-soft text-sky" },
-  { href: "/admin/data", label: "Data console", icon: "database", body: "Inspect the nine validated synthetic datasets.", tone: "bg-sand text-inkSoft" },
+  { href: "/admin/data", label: "Data console", icon: "database", body: "Inspect the twelve validated demo datasets.", tone: "bg-sand text-inkSoft" },
   { href: "/admin/scoring", label: "Scoring gates", icon: "target", body: "Readiness gates only — no area safety scores.", tone: "bg-rose-soft text-rose-deep" },
 ];
 

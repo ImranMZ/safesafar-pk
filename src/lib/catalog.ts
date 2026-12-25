@@ -14,7 +14,10 @@ import type {
   ExhibitionGroup,
   FacilityCategory,
   HazardCategory,
+  PatrolVehicleType,
+  PoiCategory,
   Severity,
+  Shift,
   TimeWindow,
 } from "./synthetic/types";
 
@@ -190,6 +193,8 @@ export const EXHIBITION_GROUPS: { key: ExhibitionGroup; label: string; glyph: st
   { key: "moderation", label: "Moderation", glyph: "8" },
   { key: "notification", label: "Notification", glyph: "9" },
   { key: "admin", label: "Admin", glyph: "10" },
+  { key: "corridor", label: "Corridor", glyph: "11" },
+  { key: "place", label: "Place", glyph: "12" },
 ];
 
 export const EXHIBITION_GROUP_LABELS = Object.fromEntries(
@@ -202,10 +207,46 @@ export const DATASET_LABELS: Record<keyof DatasetMeta["record_counts"], string> 
   punjab_scenarios: "Punjab district scenarios",
   punjab_map_points: "Punjab illustrative map points",
   hazards: "Hazard scenarios",
-  exhibition: "Exhibition workflow records",
+  corridors: "Approximate intercity corridors",
+  corridor_hotspots: "Synthetic corridor hotspots",
   facilities: "Synthetic facilities",
+  points_of_interest: "Public reference places",
   patrol_units: "Synthetic patrol units",
+  exhibition: "Exhibition workflow records",
   notifications: "Synthetic notifications",
+};
+
+export const POI_CATEGORIES: { key: PoiCategory; label: string; glyph: string }[] = [
+  { key: "university", label: "Universities", glyph: "U" },
+  { key: "landmark", label: "Landmarks", glyph: "L" },
+  { key: "transit", label: "Transit", glyph: "T" },
+  { key: "market", label: "Markets", glyph: "M" },
+  { key: "park", label: "Parks", glyph: "P" },
+  { key: "civic", label: "Civic areas", glyph: "C" },
+  { key: "hospital", label: "Hospitals", glyph: "H" },
+];
+
+export const POI_CATEGORY_LABELS = Object.fromEntries(
+  POI_CATEGORIES.map((category) => [category.key, category.label]),
+) as Record<PoiCategory, string>;
+
+export const VEHICLE_TYPE_LABELS: Record<PatrolVehicleType, string> = {
+  bike: "Motorcycle",
+  car: "Four-wheeler",
+  van: "Patrol van",
+};
+
+export const VEHICLE_TYPE_GLYPHS: Record<PatrolVehicleType, string> = {
+  bike: "B",
+  car: "4",
+  van: "V",
+};
+
+export const SHIFT_LABELS: Record<Shift, string> = {
+  morning: "Morning",
+  day: "Day",
+  evening: "Evening",
+  night: "Night",
 };
 
 export const DISTRICT_CODES = ["LHR", "FSD", "RWP", "MUL", "GRW", "SKT", "BWP", "SGH", "SHK", "RYK", "DKG", "GJT"] as const;

@@ -7,10 +7,10 @@ import type { MapMarker, MapViewProps, MapTone } from "./types";
 
 const TILE_URL =
   process.env.NEXT_PUBLIC_MAP_TILES_URL ??
-  "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
+  "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 
 const ATTRIBUTION =
-  '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noreferrer">CARTO</a>';
+  '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> contributors';
 
 function escapeHtml(value: string): string {
   return value
@@ -31,7 +31,7 @@ function buildIcon(marker: MapMarker): L.DivIcon {
     const standby = marker.tone === "ink" || marker.tone === "hollow";
     return L.divIcon({
       className: "ss-marker",
-      html: `<div class="ss-patrol ${standby ? "ss-patrol--standby" : ""}">${marker.pulse ? '<span class="ss-patrol-ring"></span>' : ""}<span style="position:relative">${glyph}</span></div>`,
+      html: `<div class="ss-patrol ss-patrol--${marker.vehicle ?? "van"} ${standby ? "ss-patrol--standby" : ""}">${marker.pulse ? '<span class="ss-patrol-ring"></span>' : ""}<span style="position:relative">${glyph}</span></div>`,
       iconSize: [38, 38],
       iconAnchor: [19, 19],
       popupAnchor: [0, -18],
@@ -116,7 +116,7 @@ export default function MapCanvas({
   // frequently) keep the same icon instance and never restart their entrance animation.
   const iconCacheRef = useRef<Map<string, L.DivIcon>>(new Map());
   const iconFor = useCallback((marker: MapMarker): L.DivIcon => {
-    const key = `${marker.kind ?? "pin"}|${marker.tone ?? "teal"}|${marker.glyph ?? "•"}|${marker.pulse ? 1 : 0}`;
+    const key = `${marker.kind ?? "pin"}|${marker.tone ?? "teal"}|${marker.vehicle ?? "-"}|${marker.glyph ?? "•"}|${marker.pulse ? 1 : 0}`;
     const cache = iconCacheRef.current;
     let icon = cache.get(key);
     if (!icon) {
@@ -137,7 +137,7 @@ export default function MapCanvas({
       className={className}
       attributionControl
     >
-      <TileLayer url={TILE_URL} attribution={ATTRIBUTION} subdomains="abcd" maxZoom={20} />
+      <TileLayer url={TILE_URL} attribution={ATTRIBUTION} maxZoom={20} />
       <MapController
         center={center}
         zoom={zoom}

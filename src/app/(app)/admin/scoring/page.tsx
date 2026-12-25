@@ -77,7 +77,24 @@ const REFUSAL_KEYWORDS = [
 
 export default function AdminScoringPage() {
   const universe = useUniverse();
-  const { meta, hazards, facilities, patrolUnits, cityMapPoints, punjabMapPoints, cityScenarios, punjabScenarios, exhibition, notifications } = universe;
+  const {
+    meta,
+    hazards,
+    corridors,
+    corridorHotspots,
+    facilities,
+    pointsOfInterest,
+    patrolUnits,
+    cityMapPoints,
+    punjabMapPoints,
+    cityScenarios,
+    punjabScenarios,
+    exhibition,
+    notifications,
+  } = universe;
+  const countValues = Object.values(meta.record_counts);
+  const recordTotal = countValues.reduce((sum, value) => sum + value, 0);
+  const datasetCount = countValues.length;
 
   const allDisclaimed = useMemo(() => {
     const groups: { disclaimer?: string }[][] = [
@@ -86,42 +103,80 @@ export default function AdminScoringPage() {
       punjabScenarios,
       punjabMapPoints,
       hazards,
+      corridors,
+      corridorHotspots,
       exhibition,
       facilities,
+      pointsOfInterest,
       patrolUnits,
       notifications,
     ];
     return groups.every((group) => group.every((record) => typeof record.disclaimer === "string" && record.disclaimer.length > 12));
-  }, [cityScenarios, cityMapPoints, punjabScenarios, punjabMapPoints, hazards, exhibition, facilities, patrolUnits, notifications]);
+  }, [cityScenarios, cityMapPoints, punjabScenarios, punjabMapPoints, hazards, corridors, corridorHotspots, exhibition, facilities, pointsOfInterest, patrolUnits, notifications]);
 
   const allSynthetic = useMemo(() => {
-    const groups: { synthetic?: unknown }[][] = [cityScenarios, cityMapPoints, punjabScenarios, punjabMapPoints, hazards, exhibition, facilities, patrolUnits, notifications];
+    const groups: { synthetic?: unknown }[][] = [
+      cityScenarios,
+      cityMapPoints,
+      punjabScenarios,
+      punjabMapPoints,
+      hazards,
+      corridors,
+      corridorHotspots,
+      exhibition,
+      facilities,
+      pointsOfInterest,
+      patrolUnits,
+      notifications,
+    ];
     return groups.every((group) => group.every((record) => record.synthetic === true));
-  }, [cityScenarios, cityMapPoints, punjabScenarios, punjabMapPoints, hazards, exhibition, facilities, patrolUnits, notifications]);
+  }, [cityScenarios, cityMapPoints, punjabScenarios, punjabMapPoints, hazards, corridors, corridorHotspots, exhibition, facilities, pointsOfInterest, patrolUnits, notifications]);
 
   const coordinatesOk = useMemo(() => {
     const points: { latitude: number; longitude: number }[] = [
       ...cityMapPoints,
       ...punjabMapPoints,
       ...hazards,
+      ...corridorHotspots,
       ...facilities,
+      ...pointsOfInterest,
+      ...corridors.flatMap((corridor) => corridor.path.map(([latitude, longitude]) => ({ latitude, longitude }))),
     ];
-    const routeCoords = patrolUnits.flatMap((unit) => [{ latitude: unit.base_lat, longitude: unit.base_lng }, ...unit.route.map((p) => ({ latitude: p.lat, longitude: p.lng }))]);
+    const routeCoords = patrolUnits.flatMap((unit) => [
+      { latitude: unit.base_lat, longitude: unit.base_lng },
+      ...unit.route.map((point) => ({ latitude: point.lat, longitude: point.lng })),
+    ]);
     return [...points, ...routeCoords].every((point) => isPakistanCoordinate(point.latitude, point.longitude));
-  }, [cityMapPoints, punjabMapPoints, hazards, facilities, patrolUnits]);
+  }, [cityMapPoints, punjabMapPoints, hazards, corridors, corridorHotspots, facilities, pointsOfInterest, patrolUnits]);
 
   const versionsConsistent = useMemo(() => {
-    const hazardsOk = hazards.every((record) => record.dataset_version === "safety-punjab-1.0.0");
-    const othersOk = [...cityScenarios, ...cityMapPoints, ...punjabScenarios, ...punjabMapPoints, ...exhibition, ...facilities, ...patrolUnits, ...notifications].every(
-      (record) => record.dataset_version === "1.0.0",
-    );
+    const hazardsOk = hazards.every((record) => record.dataset_version === "safety-punjab-2.0.0");
+    const othersOk = [
+      ...cityScenarios,
+      ...cityMapPoints,
+      ...punjabScenarios,
+      ...punjabMapPoints,
+      ...corridors,
+      ...corridorHotspots,
+      ...exhibition,
+      ...facilities,
+      ...pointsOfInterest,
+      ...patrolUnits,
+      ...notifications,
+    ].every((record) => record.dataset_version === "2.0.0");
     return hazardsOk && othersOk;
-  }, [cityScenarios, cityMapPoints, punjabScenarios, punjabMapPoints, hazards, exhibition, facilities, patrolUnits, notifications]);
+  }, [cityScenarios, cityMapPoints, punjabScenarios, punjabMapPoints, hazards, corridors, corridorHotspots, exhibition, facilities, pointsOfInterest, patrolUnits, notifications]);
 
   const districtsCovered = useMemo(() => {
     const codes = new Set(meta.districts.map((district) => district.code));
-    return meta.districts.length === 12 && hazards.every((hazard) => codes.has(hazard.city_code)) && punjabScenarios.every((scenario) => codes.has(scenario.city_code));
-  }, [meta.districts, hazards, punjabScenarios]);
+    return (
+      meta.districts.length === 12 &&
+      hazards.every((hazard) => codes.has(hazard.city_code)) &&
+      punjabScenarios.every((scenario) => codes.has(scenario.city_code)) &&
+      pointsOfInterest.every((place) => codes.has(place.city_code)) &&
+      patrolUnits.every((unit) => codes.has(unit.city_code))
+    );
+  }, [meta.districts, hazards, punjabScenarios, pointsOfInterest, patrolUnits]);
 
   const gates: Gate[] = useMemo(
     () => [
@@ -136,47 +191,47 @@ export default function AdminScoringPage() {
       {
         id: "synthetic",
         title: "Every record is flagged synthetic",
-        description: "No record can be mistaken for a real incident, facility, patrol, or person because each carries synthetic: true.",
+        description: "No safety record can be mistaken for a real incident, facility, patrol, or person; reference places are explicitly marked reference-only.",
         status: allSynthetic ? "pass" : "fail",
-        evidence: allSynthetic ? "All 848 records carry synthetic: true" : "At least one record is missing the synthetic flag",
+        evidence: allSynthetic ? `All ${recordTotal.toLocaleString("en-PK")} demo records carry synthetic: true` : "At least one record is missing the synthetic flag",
         icon: "shield",
       },
       {
         id: "disclaimer",
         title: "Visible disclaimer on every record",
-        description: "Each record includes its own disclaimer string, and every surface that displays records shows a synthetic notice.",
+        description: "Each dataset records its own disclaimer string, and every surface that displays records shows that context.",
         status: allDisclaimed ? "pass" : "fail",
-        evidence: allDisclaimed ? "9 of 9 datasets carry per-record disclaimers" : "At least one record lacks a disclaimer",
+        evidence: allDisclaimed ? `${datasetCount} of ${datasetCount} datasets carry per-record disclaimers` : "At least one record lacks a disclaimer",
         icon: "flag",
       },
       {
         id: "districts",
         title: "Punjab-only district scope is complete",
-        description: "Twelve Punjab districts are covered in metadata, and no scenario or hazard points outside those codes.",
+        description: "Twelve Punjab districts are covered in metadata, scenarios, hazards, reference places, and patrol units.",
         status: districtsCovered ? "pass" : "fail",
-        evidence: `${meta.districts.length} districts · ${punjabScenarios.length} Punjab scenarios · ${hazards.length} hazards`,
+        evidence: `${meta.districts.length} districts · ${punjabScenarios.length} scenarios · ${hazards.length} hazards · ${pointsOfInterest.length} reference places`,
         icon: "pin",
       },
       {
         id: "coords",
         title: "All coordinates are inside Pakistan bounds",
-        description: "Illustrative points and routes are sanity-checked to fall within Pakistan’s approximate bounding box.",
+        description: "Illustrative points, corridors, hotspots, places, and routes are sanity-checked inside Pakistan’s approximate bounding box.",
         status: coordinatesOk ? "pass" : "fail",
-        evidence: coordinatesOk ? "Checked every point, hazard, facility, and patrol waypoint" : "A coordinate fell outside Pakistan bounds",
+        evidence: coordinatesOk ? `Checked ${corridors.length} corridor alignments and every point, place, hazard, facility, and patrol waypoint` : "A coordinate fell outside Pakistan bounds",
         icon: "map",
       },
       {
         id: "versions",
         title: "Dataset version labels are consistent",
-        description: "Hazards use their own version series while every other dataset shares 1.0.0, making provenance easy to audit.",
+        description: "Hazards use their own version series while every other dataset shares 2.0.0, making provenance easy to audit.",
         status: versionsConsistent ? "pass" : "fail",
-        evidence: "hazards: safety-punjab-1.0.0 · other datasets: 1.0.0",
+        evidence: "hazards: safety-punjab-2.0.0 · other datasets: 2.0.0",
         icon: "layers",
       },
       {
         id: "validator",
         title: "Independent validator script passes",
-        description: "scripts/validate-synthetic-dataset.mjs checks counts, IDs, disclaimers, and coordinate bounds before commits.",
+        description: "scripts/validate-synthetic-dataset.mjs checks counts, IDs, disclaimers, reference safeguards, and coordinate bounds before commits.",
         status: "manual",
         evidence: "Run npm run validate:synthetic locally or in CI",
         icon: "clipboard",
@@ -190,7 +245,22 @@ export default function AdminScoringPage() {
         icon: "eye",
       },
     ],
-    [meta.seed, meta.generated_at, meta.districts.length, allSynthetic, allDisclaimed, districtsCovered, coordinatesOk, versionsConsistent, punjabScenarios.length, hazards.length],
+    [
+      meta.seed,
+      meta.generated_at,
+      meta.districts.length,
+      recordTotal,
+      datasetCount,
+      allSynthetic,
+      allDisclaimed,
+      districtsCovered,
+      coordinatesOk,
+      versionsConsistent,
+      punjabScenarios.length,
+      hazards.length,
+      pointsOfInterest.length,
+      corridors.length,
+    ],
   );
 
   const autoGates = gates.filter((gate) => gate.status !== "manual");
@@ -459,7 +529,7 @@ export default function AdminScoringPage() {
             <div className="grid gap-2.5 sm:grid-cols-2">
               {[
                 { href: "/data-methodology", label: "Data methodology", body: "Pipeline, prohibited uses, and disclaimers.", icon: "book" as IconName },
-                { href: "/admin/data", label: "Data console", body: "Inspect all nine synthetic datasets.", icon: "database" as IconName },
+                { href: "/admin/data", label: "Data console", body: "Inspect all twelve demo datasets.", icon: "database" as IconName },
                 { href: "/punjab-demo", label: "Punjab explorer", body: "Browse counts without rankings.", icon: "layers" as IconName },
                 { href: "/exhibition", label: "Exhibition records", body: "100 workflow records with payloads.", icon: "sparkles" as IconName },
               ].map((item) => (

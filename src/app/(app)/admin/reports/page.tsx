@@ -349,7 +349,7 @@ export default function AdminReportsPage() {
                 </div>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line/70 bg-white/60 px-4 py-2.5 text-[11px] text-inkMuted">
-                <span>Map tiles © OpenStreetMap contributors &amp; CARTO · Pins are synthetic demo reports</span>
+                <span>Map tiles © OpenStreetMap contributors · Pins are synthetic demo reports</span>
                 <span className="flex flex-wrap items-center gap-2">
                   {(["pending", "under_review", "approved", "rejected"] as ReportStatus[]).map((status) => (
                     <span key={status} className="inline-flex items-center gap-1">
